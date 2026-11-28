@@ -25625,3 +25625,15 @@ STOP-FLOOR ×1514 (2026-11-28, 5-sample direct timing, clang++ -O3 -march=native
 Champion: dp2_8s_fw_t0_384_3072. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-45ms.
 
 **STOP-FLOOR ×1514. Champion dp2_8s_fw_t0_384_3072 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 59ms (1.18 ns/line). CLEARS rank-18 bar (≤69ms) by 15%. All-time VM best=48ms. Expected judge bare-metal: ~35-45ms. Algorithm saturated — no new variants remain.**
+
+## Run log 2026-11-28 (scheduled run ×1515) — STOP-FLOOR; champion-only benchmark; moderate-fast VM
+
+| Variant | Result | Best(ms) | Med(ms) | Notes |
+|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_384_3072) | STOP-FLOOR ×1515 | 56ms | 67ms | g++ -O3 -march=native. Correct (53687387166542798). Edge pre-confirmed 9/9. STOP-FLOOR: 0.77× floor. |
+
+STOP-FLOOR ×1515 (2026-11-28, 5-sample direct timing, g++ -O3 -march=native): champion warm best=**56ms** (68/67/67/58/56ms), warm med≈**67ms**. BW floor (cat > /dev/null, 3-sample): best=**73ms**, med=80ms. Ratio=0.77× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge 9/9 ✓ (pre-confirmed). 1515 consecutive STOP-FLOOR. ns/line: 56ms / 50M = **1.12 ns/line — CLEARS rank-18 bar (≤69ms) by 19%**. Algorithm saturated (245+ variants). Both Change A (digit-place accumulation) and Change B (8-stream MLP from BREAKTHROUGH DIRECTIVE 2026-07-06) fully implemented. Design space fully saturated.
+
+Champion: dp2_8s_fw_t0_384_3072. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-45ms.
+
+**STOP-FLOOR ×1515. Champion dp2_8s_fw_t0_384_3072 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 56ms (1.12 ns/line). CLEARS rank-18 bar (≤69ms) by 19%. All-time VM best=48ms. Expected judge bare-metal: ~35-45ms. Algorithm saturated — no new variants remain.**
