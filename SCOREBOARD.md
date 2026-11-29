@@ -25674,3 +25674,16 @@ STOP-FLOOR ×1518 (2026-11-29, 5-sample direct timing, clang++ -O3 -march=native
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-45ms.
 
 **STOP-FLOOR ×1518. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 57ms (1.14 ns/line). CLEARS rank-18 bar (≤69ms) by 17%. All-time VM best=48ms. Expected judge bare-metal: ~35-45ms. Algorithm saturated — no new variants remain.**
+
+## Run log 2026-11-29 (scheduled run ×1519) — STOP-FLOOR; PROMOTE false positive reverted; moderate VM
+
+| Variant | Result | Best(ms) | Med(ms) | Notes |
+|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1519 | 83ms | 84ms | clang++ -O3 -march=native. Correct (53687387166542798). Edge 9/9. STOP-FLOOR: 1.22× floor. |
+| dp2_8s_fw_t0_192_1024 | false PROMOTE reverted | 81ms | 93ms | run.sh PROMOTE verdict (69ms vs 81ms champ in RUNS=3) was VM noise; re-confirmation 81ms vs 80ms old → HOLD; reverted. |
+
+STOP-FLOOR ×1519 (2026-11-29, 7-sample direct timing, clang++ -O3 -march=native): champion warm best=**83ms** (runs=81/81/83/83/84/86/130ms), warm med≈**84ms**. BW floor (cat > /dev/null, 3-sample): best=**68ms**, med≈69ms. Ratio=1.22× (within 2× floor → STOP-FLOOR). Sum: 53687387166542798 ✓. Edge 9/9 ✓. 1519 consecutive STOP-FLOOR. ns/line: 83ms / 50M = **1.65 ns/line**. PROMOTE from run.sh (dp2_8s_fw_t0_192_1024, 69ms) was a RUNS=3 VM noise false positive; interleaved re-confirmation showed 80ms old vs 81ms new → HOLD; reverted to dp2_8s_fw_2w_t0_64. All-time VM best: 48ms (run ×378).
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-45ms.
+
+**STOP-FLOOR ×1519. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 83ms (1.65 ns/line, moderate VM). All-time VM best=48ms. Expected judge bare-metal: ~35-45ms. Algorithm saturated — no new variants remain.**
