@@ -25699,3 +25699,15 @@ STOP-FLOOR ×1520 (2026-11-29, 5-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-45ms.
 
 **STOP-FLOOR ×1520. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 49ms (0.98 ns/line). CLEARS rank-18 bar (≤69ms) by 29%. All-time VM best=48ms. Expected judge bare-metal: ~35-45ms. Algorithm saturated — no new variants remain.**
+
+## Run log 2026-11-29 (scheduled run ×271) — STOP-FLOOR; fast VM (52ms champion, 0.63× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×271 | 0.052 | 0.054 | — | Fast VM (floor=0.082s min). Ratio=0.634× — champion BEATS `cat` due to mmap MAP_POPULATE pre-faulting. Correct ✓ (53687387166542798). |
+
+VM state: fast (floor=0.082s, 1-sample). Champion 5-sample direct (g++ -O3 -march=native): best=0.052s med=0.054s. Champion BEATS bandwidth floor (0.634×) — mmap+MAP_POPULATE pre-faults pages so data is warm in cache. Design space fully saturated: 191+ cpp + 1 rs variants exhausted.
+
+ns/line: 0.052s / 50M = 1.04 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar on fast VM. Expected judge bare-metal: ~50-65ms.
+
+**STOP-FLOOR ×271. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.052s (0.634× floor — mmap pre-faulting effect). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms).**
