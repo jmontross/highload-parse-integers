@@ -25737,3 +25737,15 @@ VM state: moderate-fast (floor=69ms best). Champion 5-sample direct (g++ -O3 -ma
 ns/line: 65ms / 50M = 1.30 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar.
 
 **STOP-FLOOR ×1523. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 65ms (1.30 ns/line). AT bandwidth ceiling. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain.**
+
+## Run log 2026-11-29 (scheduled run ×1524) — STOP-FLOOR; moderate-fast VM (53ms champion, 0.76× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1524 | 53ms | 54ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=70ms. Ratio=0.76× — champion BELOW floor via mmap+hugepage. |
+
+STOP-FLOOR ×1524 (2026-11-29, 5-sample direct timing, g++ -O3 -march=native): champion warm best=**53ms** (runs=75/59/53/54/53ms), warm med≈**54ms**. BW floor (cat > /dev/null, 3-sample): best=**70ms**, med=75ms. Ratio=0.76× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge N/A (direct-only run). 1524 consecutive STOP-FLOOR. ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23%**. Algorithm saturated (245+ variants). Both Change A (digit-place accumulation) and Change B (8-stream MLP from BREAKTHROUGH DIRECTIVE 2026-07-06) fully implemented. Design space fully saturated.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1524. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 53ms (1.06 ns/line). AT bandwidth ceiling (0.76×). CLEARS rank-18 bar (≤69ms) by 23%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain.**
