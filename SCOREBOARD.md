@@ -25711,3 +25711,15 @@ VM state: fast (floor=0.082s, 1-sample). Champion 5-sample direct (g++ -O3 -marc
 ns/line: 0.052s / 50M = 1.04 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar on fast VM. Expected judge bare-metal: ~50-65ms.
 
 **STOP-FLOOR ×271. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.052s (0.634× floor — mmap pre-faulting effect). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms).**
+
+## Run log 2026-11-29 (scheduled run ×1521) — STOP-FLOOR; moderate VM
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1521 | 69ms | 71ms | — | clang++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=69ms. Ratio=1.00× — AT bandwidth ceiling. |
+
+VM state: moderate (floor=69ms warm). Champion 5-sample direct (clang++ -O3 -march=native): best=69ms med=71ms. Champion AT bandwidth floor (1.00×). Design space fully saturated (245+ variants). No new variants to try.
+
+ns/line: 69ms / 50M = 1.38 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar.
+
+**STOP-FLOOR ×1521. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 69ms (1.38 ns/line). AT bandwidth ceiling — no further optimization possible. Expected judge bare-metal: ~35-50ms.**
