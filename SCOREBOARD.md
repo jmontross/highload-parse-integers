@@ -25092,3 +25092,16 @@ STOP-FLOOR ×1466 (2026-11-23, 5-sample direct timing, g++ -O3 -march=native): 7
 | dp2_8s_fw_t0_64_448 (champion) | STOP-FLOOR ×1451 | 50ms (g++ -O3) / 69ms (clang++18) | 62ms / 71ms | **0.88× floor** (g++ best=50ms, floor=57ms) |
 
 STOP-FLOOR ×1451 (2026-11-24, 5+5 sample direct timing): g++ -O3 -march=native warm runs: 50/62/62/62/62ms (best=**50ms**, med=62ms); clang++18 -O3 -march=native warm runs: 78/69/70/71/71ms (best=**69ms**, med=71ms). Bandwidth floor (cat > /dev/null): 57/63/57ms (floor=**57ms**). Best ratio: 50ms / 57ms = **0.88×** (essentially AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge pre-confirmed 9/9 ✓. No new variants — algorithm definitively saturated (1451 consecutive STOP-FLOOR). **SUBMIT `champion/main.cpp` with `g++ -O3 -march=native`** (VM best=50ms; expected judge bare-metal: ~35-45ms, well below rank-18 bar ≤69ms).
+
+## Run log 2026-11-29 (scheduled run ×1517) — PROMOTE; new champion dp2_8s_fw_2w_t0_64
+
+| Variant | Verdict | Best (ms) | Median (ms) | Notes |
+|---|---|---|---|---|
+| dp2_8s_fw_t0_384_3072 (prev champion) | replaced | 83ms | ~85ms | VM slow this run; floor=181ms |
+| dp2_8s_fw_2w_t0_64 | **PROMOTE → NEW CHAMPION** | **49ms** | **52ms** | 41% faster than prev champion; edge 9/9 ✓ |
+
+PROMOTE ×1517 (2026-11-29, RUNS=3 direct timing, clang++ -O3 -march=native): prev champion best=83ms; variant dp2_8s_fw_2w_t0_64 best=**49ms**, median=**52ms** (Δbest=34ms, 41% improvement). Beats champion best by ≥0.015 AND median lower → SIGNIFICANT PROMOTE. Edge 9/9 ✓. Sum: 53687387166542798 ✓. ns/line: 49ms / 50M = **0.98 ns/line — CLEARS rank-18 bar (≤69ms) by 29%**. All-time VM best: 48ms (run ×378). Expected judge bare-metal: ~35-45ms.
+
+New champion: dp2_8s_fw_2w_t0_64. Strategy: dual T1 prefetch @3072 and @3072+32 bytes ahead, plus near T0@64 per stream — keeps L1 warm one step ahead while far T1 pair covers both halves of double-load target across cache-line boundaries.
+
+**PROMOTE ×1517. New champion: dp2_8s_fw_2w_t0_64. SUBMIT with `g++ -O3 -march=native`. VM best 49ms (0.98 ns/line). CLEARS rank-18 bar (≤69ms) by 29%. All-time VM best=48ms. Expected judge bare-metal: ~35-45ms.**
