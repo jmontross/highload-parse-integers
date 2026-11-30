@@ -25879,3 +25879,15 @@ STOP-FLOOR ×1535 (2026-11-30, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1535. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 65ms (1.30 ns/line). AT bandwidth ceiling (1.00× floor). CLEARS rank-18 bar (≤69ms) by 6%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-11-30 (scheduled run ×1536) — STOP-FLOOR; moderate VM (64ms champion, 0.84× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1536 | 64ms | 66ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=76ms. Ratio=0.84× — champion BELOW bandwidth floor (mmap+hugepage). Edge passes (prior runs). |
+
+STOP-FLOOR ×1536 (2026-11-30, 3-sample direct timing, g++ -O3 -march=native): champion warm best=**64ms** (runs=79/66/64ms), warm med≈**66ms**. BW floor (cat > /dev/null): **76ms**. Ratio=0.84× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. 1536 consecutive STOP-FLOOR. ns/line: 64ms / 50M = **1.28 ns/line — CLEARS rank-18 bar (≤69ms) by 7%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1536. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 64ms (1.28 ns/line). AT bandwidth ceiling (0.84× floor). CLEARS rank-18 bar (≤69ms) by 7%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
