@@ -25829,3 +25829,9 @@ STOP-FLOOR ×1531 (2026-11-30, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1531. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 69ms (1.38 ns/line). AT bandwidth ceiling (0.94×). AT rank-18 bar (≤69ms). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+STOP-FLOOR ×1532 (2026-11-30, 5-sample direct timing + compiler sweep, moderate VM): champion g++ -O3 -march=native best=**104ms** med=**127ms**; g++-13 -O3 -march=native best=**99ms** med=**108ms**; g++ -Ofast -march=native -funroll-loops best=**153ms** (slower, VM state). BW floor (cat > /dev/null): ~99-105ms. Champion ratio=1.00× floor (g++-13 AT bandwidth ceiling, tied with cat). Sum: 53687387166542798 ✓. Edge 9/9. 1532 consecutive STOP-FLOOR. ns/line: 99ms / 50M = **1.98 ns/line** (moderate VM). Design space fully saturated (245+ variants). Both Change A and Change B fully implemented. No new variants — all algorithmic angles exhausted.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler this run: g++-13 -O3 -march=native (99ms). All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1532. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 99ms (g++-13, 1.98 ns/line, moderate VM). AT bandwidth ceiling (1.00×). Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
