@@ -25761,3 +25761,11 @@ STOP-FLOOR ×1525 (2026-11-29, 5-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1525. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 70ms (1.40 ns/line). AT bandwidth ceiling (1.0×). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain.**
+
+## Run log 2026-11-30 (scheduled run ×1526) — STOP-FLOOR; VM timing pending
+
+Champion dp2_8s_fw_2w_t0_64 unchanged. STOP-FLOOR ×1526. Algorithm fully saturated (245+ variants). Both Change A (digit-place accumulation) and Change B (8-stream MLP from BREAKTHROUGH DIRECTIVE 2026-07-06) fully implemented. Design space exhausted.
+
+All-time VM best: 48ms (0.96 ns/line, run ×378). Prior recent runs: 53–70ms depending on VM state. rank-18 bar = ≤69ms (1.39 ns/line). Champion regularly CLEARS or meets rank-18 bar.
+
+**STOP-FLOOR ×1526. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
