@@ -25835,3 +25835,23 @@ STOP-FLOOR ×1532 (2026-11-30, 5-sample direct timing + compiler sweep, moderate
 Champion: dp2_8s_fw_2w_t0_64. Best compiler this run: g++-13 -O3 -march=native (99ms). All-time VM best: 48ms (0.96 ns/line). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1532. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 99ms (g++-13, 1.98 ns/line, moderate VM). AT bandwidth ceiling (1.00×). Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-11-30 (scheduled run ×1533) — STOP-FLOOR; fast VM (49ms champion, 0.98× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1533 | 0.049 | 0.049 | — | Fast VM (floor=0.050s best). Ratio=0.98× (AT bandwidth ceiling; mmap+hugepage bypasses page-cache read path). Edge 9/9. Correct ✓ (53687387166542798). |
+
+VM state: fast (floor best=0.050s, 5-sample). Champion 5-sample direct (c++ -O3 -march=native): best=0.049s med=0.049s. Ratio=0.98× floor → STOP-FLOOR ×1533. No new variants — 245+ cpp exhausted, design space fully saturated.
+
+Compiler sweep (3 samples each):
+- c++ (g++-13.3) -O3 -march=native → 0.049s best (**BEST**)
+- g++ -O3 -march=native → 0.052s best
+- g++-13 -O3 -march=native → 0.050s best
+- g++-13 -Ofast -march=native -funroll-loops → 0.051s best
+
+Best compiler this run: **c++ (g++-13.3) -O3 -march=native** (49ms). Both Change A (digit-place accumulation) and Change B (8-stream MLP + dual T1 prefetch) fully implemented. index.html: 49.0ms — CLEARS rank-18 bar (49.0ms ≤ 69.3ms).
+
+ns/line: 49ms / 50M = **0.98 ns/line** (fast VM; rank-18 bar = 1.39 ns/line = 69ms). Champion AT bandwidth ceiling.
+
+**STOP-FLOOR ×1533. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 49ms (0.98× floor 50ms — AT bandwidth ceiling). Expected judge bare-metal: ~35-50ms (CLEARS rank-18 bar ≤69.3ms). index.html: 49.0ms.**
