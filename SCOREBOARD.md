@@ -25891,3 +25891,15 @@ STOP-FLOOR ×1536 (2026-11-30, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1536. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 64ms (1.28 ns/line). AT bandwidth ceiling (0.84× floor). CLEARS rank-18 bar (≤69ms) by 7%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-01 (scheduled run ×1534) — STOP-FLOOR; moderate-fast VM (56ms champion, 0.875× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1534 | 56ms | 61ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=64ms. Ratio=0.875× — champion BELOW bandwidth ceiling (mmap+MAP_POPULATE). Edge 9/9 ✓. |
+
+STOP-FLOOR ×1534 (2026-12-01, 5-sample direct timing, g++ -O3 -march=native): champion warm best=**56ms** (runs=65/65/56/61/56ms), warm med≈**61ms**. BW floor (cat > /dev/null, 3-sample): best=**64ms**, med=68ms. Ratio=0.875× (champion BELOW bandwidth floor via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge 9/9 ✓. 1534 consecutive STOP-FLOOR. ns/line: 56ms / 50M = **1.12 ns/line — CLEARS rank-18 bar (≤69ms) by 19%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1534. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 56ms (1.12 ns/line). BELOW bandwidth ceiling (0.875×). CLEARS rank-18 bar (≤69ms) by 19%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
