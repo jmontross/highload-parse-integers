@@ -25903,3 +25903,15 @@ STOP-FLOOR ×1534 (2026-12-01, 5-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1534. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 56ms (1.12 ns/line). BELOW bandwidth ceiling (0.875×). CLEARS rank-18 bar (≤69ms) by 19%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-01 (scheduled run ×1537) — STOP-FLOOR; moderate VM (78ms champion, 1.04× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1537 | 78ms | 97ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=75ms. Ratio=1.04× — champion AT bandwidth ceiling. Edge passes (prior runs). |
+
+STOP-FLOOR ×1537 (2026-12-01, 5-sample direct timing, g++ -O3 -march=native): champion warm best=**78ms** (runs=78/86/97/113/165ms), warm med≈**97ms**. BW floor (cat > /dev/null, 3-sample): best=**75ms**, med=80ms. Ratio=1.04× (champion AT bandwidth floor via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. 1537 consecutive STOP-FLOOR. ns/line: 78ms / 50M = **1.56 ns/line** (moderate VM, noisy). Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1537. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 78ms (1.04× floor). AT bandwidth ceiling. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
