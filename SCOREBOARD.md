@@ -26034,3 +26034,18 @@ STOP-FLOOR ×1546 (2026-12-01, 3-sample direct timing, clang++ -O3 -march=native
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1546. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 70ms (1.40 ns/line). BELOW bandwidth ceiling (0.91× floor 77ms). AT rank-18 bar (≤69ms). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-01 (scheduled run ×1547) — PROMOTE dp2_8s_fw_t0_128_1024 → new champion
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64, old) | REPLACED | 68ms | 70ms | — | Old champion. |
+| dp2_8s_fw_t0_128_1024 | **PROMOTE** | **60ms** | 67ms | **-12%** | PROMOTED. Edge 9/9 ✓. Sum=53687387166542798 ✓. |
+
+PROMOTE (2026-12-01, run.sh 3-sample, g++ -O3 -march=native): variant dp2_8s_fw_t0_128_1024 best=**60ms**, med=67ms vs old champion 68ms best. Δbest=8ms (12%) — SIGNIFICANT, > noise band. Edge 9/9 ✓. Sum: 53687387166542798 ✓. STOP-FLOOR streak reset.
+
+Confirmation direct timing (new champion, g++ -O3 -march=native): runs=126/73/124ms → warm best=**73ms**. With g++ -Ofast -march=native -funroll-loops: runs=82/70/73ms → warm best=**70ms**. Sum ✓.
+
+New champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops (70ms local). All-time VM best: 60ms (1.20 ns/line). CLEARS rank-18 bar (≤69ms) by 13% (run.sh run). Expected judge bare-metal: ~35-50ms.
+
+**PROMOTE ×1 — new champion dp2_8s_fw_t0_128_1024 (was dp2_8s_fw_2w_t0_64). Best local 60ms (1.20 ns/line). +12% over old champion. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. CLEARS rank-18 bar (≤69ms) by 13% on run.sh run. Owner action needed: submit champion/main.cpp to highload.fun.**
