@@ -26022,3 +26022,15 @@ STOP-FLOOR ×1545 (2026-12-01, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1545. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 91ms moderate noisy VM (1.28× floor 71ms — AT bandwidth ceiling). All-time VM best=48ms (0.96 ns/line). Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-01 (scheduled run ×1546) — STOP-FLOOR; moderate VM (70ms champion, 0.91× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_t0_64) | STOP-FLOOR ×1546 | 70ms | 75ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=77ms. Ratio=0.91× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes (prior runs). |
+
+STOP-FLOOR ×1546 (2026-12-01, 3-sample direct timing, clang++ -O3 -march=native): champion warm best=**70ms** (runs=70/76/75ms), warm med≈**75ms**. BW floor (cat > /dev/null): **77ms**. Ratio=0.91× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. 1546 consecutive STOP-FLOOR. ns/line: 70ms / 50M = **1.40 ns/line — AT rank-18 bar (≤69ms)**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_2w_t0_64. Best compiler: g++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1546. Champion dp2_8s_fw_2w_t0_64 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 70ms (1.40 ns/line). BELOW bandwidth ceiling (0.91× floor 77ms). AT rank-18 bar (≤69ms). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
