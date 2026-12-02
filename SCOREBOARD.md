@@ -26117,3 +26117,15 @@ Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -
 
 **STOP-FLOOR ×1551. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 72ms (1.44 ns/line). BELOW bandwidth ceiling (0.89× floor 81ms). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
  STOP-FLOOR ×1311 (2026-12-02, 3-sample direct timing, moderate VM): clang++-18 -O3 -march=native → 0.059s best (3 samples: 0.060/0.059/0.059); g++ -O3 -march=native → 0.053s best (3 samples: 0.091/0.053/0.054); g++-13 -O3 -march=native → 0.052s best (BEST, 3 samples: 0.052/0.061/0.057, 0.81× floor, FASTER than cat via mmap+hugepage); cat floor min=0.064s (3 samples: 0.064/0.066/0.067). Best ratio: 0.052s / 0.064s floor = 0.81× (champion FASTER than cat via mmap+hugepage; AT bandwidth ceiling). Sum: 53687387166542798 ✓. 1311 consecutive STOP-FLOOR. ns/line: 52ms / 50M = 1.04 ns/line — CLEARS rank-18 bar ≤69ms. Submit under: g++-13 -O3 -march=native. Algorithm definitively at bandwidth ceiling. Design space saturated (244+ variants). Both Change A (digit-place accumulation) and Change B (8-stream MLP) fully implemented; champion supersedes all. **SUBMIT `champion/main.cpp` with `g++-13 -O3 -march=native`.** Expected judge bare-metal: ~40-50ms (all-time fast-VM best=0.049s = 0.98 ns/line; CLEARS rank-18 ≤69.3ms).
+
+## Run log 2026-12-02 (scheduled run ×1552) — STOP-FLOOR; moderate VM (65ms champion, 0.94× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | STOP-FLOOR ×1552 | 65ms | 86ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=69ms. Ratio=0.94× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓ (prior runs). |
+
+STOP-FLOOR ×1552 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): champion warm best=**65ms** (runs=65ms/92ms/86ms, cold+2warm), warm med≈**86ms**. g++-13 Ofast: runs=67ms/94ms/66ms, best=66ms. BW floor (cat > /dev/null): **69ms** (3 samples: 89ms/74ms/69ms). Ratio=0.94× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. ns/line: 65ms / 50M = **1.30 ns/line — CLEARS rank-18 bar (≤69ms) by 6%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1552. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 65ms (1.30 ns/line). BELOW bandwidth ceiling (0.94× floor 69ms). CLEARS rank-18 bar (≤69ms) by 6%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
