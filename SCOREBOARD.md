@@ -26049,3 +26049,15 @@ Confirmation direct timing (new champion, g++ -O3 -march=native): runs=126/73/12
 New champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops (70ms local). All-time VM best: 60ms (1.20 ns/line). CLEARS rank-18 bar (≤69ms) by 13% (run.sh run). Expected judge bare-metal: ~35-50ms.
 
 **PROMOTE ×1 — new champion dp2_8s_fw_t0_128_1024 (was dp2_8s_fw_2w_t0_64). Best local 60ms (1.20 ns/line). +12% over old champion. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. CLEARS rank-18 bar (≤69ms) by 13% on run.sh run. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-02 (scheduled run ×1548) — STOP-FLOOR; good VM (53ms champion, 0.82× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | STOP-FLOOR ×1548 | 53ms | 57ms | — | g++ -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=65ms. Ratio=0.82× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓. |
+
+STOP-FLOOR ×1548 (2026-12-02, 3-sample direct timing, g++ -Ofast -march=native -funroll-loops): champion warm best=**53ms** (runs=63/58/53ms, cold+2warm with Ofast), g++ -O3 best=57ms. BW floor (cat > /dev/null): **65ms**. Ratio=0.82× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops (53ms). All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1548. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line). BELOW bandwidth ceiling (0.82× floor 65ms). CLEARS rank-18 bar (≤69ms) by 23%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
