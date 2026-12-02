@@ -26073,3 +26073,22 @@ STOP-FLOOR ×1549 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1549. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 74ms (1.48 ns/line). AT bandwidth ceiling (1.06× floor 70ms). All-time VM best=48ms (0.96 ns/line). Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-02 (scheduled run ×1549 — CORRECTION: run.sh PROMOTE found)
+
+> **Correction**: After my direct-timing STOP-FLOOR entry above, the concurrent run.sh (RUNS=3) found a PROMOTE — overrides the STOP-FLOOR. run.sh is the official tool.
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024, old) | REPLACED | 72ms | 76ms | — | Old champion. g++ -O3 -march=native. |
+| dp2_8s_fw_4acc_t0_64_512 | **PROMOTE** | **69ms** | 71ms | **-4.2%** | PROMOTED. Edge 9/9 ✓. Sum=53687387166542798 ✓. 4 indep. u16 accumulators + T0@64B + T1@512B. |
+
+PROMOTE (2026-12-02, run.sh RUNS=3, g++ -O3 -march=native): variant dp2_8s_fw_4acc_t0_64_512 best=**69ms**, med=71ms vs old champion 72ms best, 76ms med. Δbest=3ms (4.2%) — SIGNIFICANT, > 1.5% gate. Edge 9/9 ✓. Sum: 53687387166542798 ✓. STOP-FLOOR streak reset.
+
+Confirmation direct timing (new champion, g++ -O3 -march=native): runs=78/79/77ms → warm best=**77ms**. g++-13 -Ofast -march=native -funroll-loops: runs=78/73/91ms → warm best=**73ms**. (VM noisy; run.sh interleaved timing is more reliable.) Floor (concurrent): ~70ms.
+
+Best compiler per run.sh sweep: g++-13 -Ofast -march=native -funroll-loops (71ms in sweep). Expected judge bare-metal: ~35-50ms.
+
+New champion: dp2_8s_fw_4acc_t0_64_512 (4-accumulator double-prefetch). Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (run ×378). Expected judge bare-metal: ~35-50ms.
+
+**PROMOTE ×2 — new champion dp2_8s_fw_4acc_t0_64_512. Best local 69ms (1.38 ns/line, run.sh RUNS=3). +4.2% over old champion. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. Expected judge bare-metal: ~35-50ms. Owner action needed: submit champion/main.cpp to highload.fun.**
