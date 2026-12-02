@@ -26061,3 +26061,15 @@ STOP-FLOOR ×1548 (2026-12-02, 3-sample direct timing, g++ -Ofast -march=native 
 Champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops (53ms). All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1548. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line). BELOW bandwidth ceiling (0.82× floor 65ms). CLEARS rank-18 bar (≤69ms) by 23%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-02 (scheduled run ×1549) — STOP-FLOOR; moderate VM (74ms champion, 1.06× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | STOP-FLOOR ×1549 | 74ms | 76ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=70ms. Ratio=1.06× — champion AT bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓ (prior runs). |
+
+STOP-FLOOR ×1549 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): champion warm best=**74ms** (runs=122/74/76ms, cold+2warm), warm med≈**76ms**. Ofast: runs=102/75/92ms, best=75ms. BW floor (cat > /dev/null): **70ms**. Ratio=1.06× (champion AT bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 74ms / 50M = **1.48 ns/line**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1549. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 74ms (1.48 ns/line). AT bandwidth ceiling (1.06× floor 70ms). All-time VM best=48ms (0.96 ns/line). Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
