@@ -26104,3 +26104,15 @@ STOP-FLOOR ×1550 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): c
 Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1550. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line). AT bandwidth ceiling (0.98× floor 54ms). CLEARS rank-18 bar (≤69ms) by 23%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-02 (scheduled run ×1551) — STOP-FLOOR; moderate VM (72ms champion, 0.89× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | STOP-FLOOR ×1551 | 72ms | 73ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=81ms. Ratio=0.89× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). |
+
+STOP-FLOOR ×1551 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): champion warm best=**72ms** (runs=116/75/72ms, cold+2warm), warm med≈**73ms**. g++-13 Ofast: runs=74/72/78ms, best=72ms. BW floor (cat > /dev/null): **81ms**. Ratio=0.89× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. ns/line: 72ms / 50M = **1.44 ns/line**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1551. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 72ms (1.44 ns/line). BELOW bandwidth ceiling (0.89× floor 81ms). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
