@@ -26092,3 +26092,15 @@ Best compiler per run.sh sweep: g++-13 -Ofast -march=native -funroll-loops (71ms
 New champion: dp2_8s_fw_4acc_t0_64_512 (4-accumulator double-prefetch). Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (run ×378). Expected judge bare-metal: ~35-50ms.
 
 **PROMOTE ×2 — new champion dp2_8s_fw_4acc_t0_64_512. Best local 69ms (1.38 ns/line, run.sh RUNS=3). +4.2% over old champion. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. Expected judge bare-metal: ~35-50ms. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-02 (scheduled run ×1550) — STOP-FLOOR; excellent VM (53ms champion, 0.98× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | STOP-FLOOR ×1550 | 53ms | 53ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=54ms. Ratio=0.98× — champion AT bandwidth ceiling. |
+
+STOP-FLOOR ×1550 (2026-12-02, 3-sample direct timing, g++ -O3 -march=native): champion warm best=**53ms** (runs=53/53/91ms, 2 warm), warm med≈**53ms**. BW floor (cat > /dev/null): **54ms**. Ratio=0.98× (champion AT bandwidth ceiling — mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1550. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line). AT bandwidth ceiling (0.98× floor 54ms). CLEARS rank-18 bar (≤69ms) by 23%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
