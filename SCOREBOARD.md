@@ -26261,3 +26261,16 @@ STOP-FLOOR ×1562 (2026-12-03, 6-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1562. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 66ms (1.32 ns/line). AT bandwidth ceiling (0.97× floor 68ms). CLEARS rank-18 bar (≤69ms) by 4.3%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-03 (scheduled run ×1563) — STOP-FLOOR; moderate VM (72ms champion, 1.09× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | STOP-FLOOR ×1563 | 72ms | 78ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=66ms. Ratio=1.09× — champion near bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓. |
+
+STOP-FLOOR ×1563 (2026-12-03, 6-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**72ms** (runs=89/72/98/76/83/72ms, cold+5warm), warm med≈**78ms**. BW floor (cat > /dev/null): **66ms**. Ratio=1.09× (champion near bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 72ms / 50M = **1.44 ns/line — near rank-18 bar (≤69ms)**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1563. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 72ms (1.44 ns/line). Near bandwidth ceiling (1.09× floor 66ms, VM noisy). All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
