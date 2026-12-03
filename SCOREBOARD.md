@@ -26189,3 +26189,15 @@ STOP-FLOOR ×1556 (2026-12-03, 3-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1556. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 59ms (1.18 ns/line). AT bandwidth ceiling (0.91× floor 65ms). CLEARS rank-18 bar (≤69ms) by 14.5%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-03 (scheduled run ×1557) — STOP-FLOOR; moderate VM (59ms champion, 0.76× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | STOP-FLOOR ×1557 | 59ms | 63ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=78ms. Ratio=0.76× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓ (prior runs). |
+
+STOP-FLOOR ×1557 (2026-12-03, 3-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**59ms** (runs=63/63/59ms, 3 runs), warm med≈**63ms**. BW floor (cat > /dev/null): **78ms** (3 samples: 78/84/90ms). Ratio=0.76× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 59ms / 50M = **1.18 ns/line — CLEARS rank-18 bar (≤69ms) by 14.5%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1557. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 59ms (1.18 ns/line). AT bandwidth ceiling (0.76× floor 78ms). CLEARS rank-18 bar (≤69ms) by 14.5%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
