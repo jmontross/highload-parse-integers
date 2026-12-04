@@ -26494,3 +26494,26 @@ STOP-FLOOR ×1581 (2026-12-04, 5-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1581. Champion dp2_8s_fw_4acc_t0_192_768 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 60ms (1.2 ns/line, 13% under rank-18 bar). AT bandwidth ceiling (0.82× floor 73ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-04 (scheduled run ×1582) — PROMOTE dp2_8s_fw_t0_64_768
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_192_768) | baseline | 73ms | 96ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. |
+| dp2_8s_fw_t0_64_768 | PROMOTE | 67ms | 69ms | -6ms best, -27ms med | PROMOTED — edge 9/9 ✓. |
+
+PROMOTE ×1582 (2026-12-04): dp2_8s_fw_t0_64_768 best=**67ms** (1.34 ns/line) vs champion 73ms. Median 69ms vs 96ms. Edge 9/9 ✓. Promoted to champion/main.cpp.
+
+Champion: dp2_8s_fw_t0_64_768. All-time VM best: 48ms (0.96 ns/line, run ×378).
+
+## Run log 2026-12-04 (scheduled run ×1583) — PROMOTE dp2_8s_4acc_fw_t0_192_768 (confirmation cascade)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | baseline | 86ms | 101ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. Floor=357ms. |
+| dp2_8s_4acc_fw_t0_192_768 | PROMOTE | 69ms | 72ms | -17ms best, -29ms med | PROMOTED — edge 9/9 ✓. |
+
+PROMOTE ×1583 (2026-12-04): dp2_8s_4acc_fw_t0_192_768 best=**69ms** (1.38 ns/line) vs champion 86ms. Median 72ms vs 101ms. Edge 9/9 ✓. Promoted to champion/main.cpp.
+
+Champion: dp2_8s_4acc_fw_t0_192_768 (pending confirmation). All-time VM best: 48ms (0.96 ns/line, run ×378).
+
