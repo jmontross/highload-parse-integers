@@ -26470,3 +26470,15 @@ STOP-FLOOR ×1579 (2026-12-04, 7-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1579. Champion dp2_8s_fw_4acc_t0_192_768 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 80ms (all-time best=48ms, 0.96 ns/line). Within 2× of bandwidth ceiling (1.15× floor 69ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-04 (scheduled run ×1580) — STOP-FLOOR; champion dp2_8s_fw_4acc_t0_192_768 at 53ms best
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_192_768) | STOP-FLOOR ×1580 | 53ms | 54ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=67ms (3-sample). Ratio=0.79× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓ (prior runs). |
+
+STOP-FLOOR ×1580 (2026-12-04, 5-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**53ms** (runs=54/54/54/53/66ms), warm med≈**54ms**. BW floor (cat > /dev/null): **67ms** best (3 samples: 88/64/67ms). Ratio=0.79× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23.2%**. Design space fully saturated (245+ variants). Both Change A (digit-place) and Change B (8-stream) fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378).
+
+**STOP-FLOOR ×1580. Champion dp2_8s_fw_4acc_t0_192_768 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line, 23% under rank-18 bar). AT bandwidth ceiling (0.79× floor 67ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
