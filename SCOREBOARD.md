@@ -26529,3 +26529,16 @@ PROMOTE ×1584 (2026-12-04): dp2_8s_fw_t0_64_768 best=**68ms** (1.36 ns/line) vs
 
 Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
+
+## Run log 2026-12-04 (scheduled run ×1585) — STOP-FLOOR; direct timing, champion dp2_8s_fw_t0_64_768
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | STOP-FLOOR ×1585 | 72ms | 76ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=63ms. Ratio=1.14× — champion AT bandwidth ceiling. Edge 9/9 ✓. Cold run=69ms (matches rank-18 bar exactly). |
+
+STOP-FLOOR ×1585 (2026-12-04, 7-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**72ms** (runs=111/76/90/72/72/73ms after cold), cold=69ms. BW floor (cat > /dev/null): **63ms** (3 samples: 65/63/63ms). Ratio=1.14× (champion AT bandwidth ceiling, within 2× floor). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 72ms / 50M = **1.44 ns/line**. Cold run 69ms = rank-18 bar exactly. Design space fully saturated. Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1585. Champion dp2_8s_fw_t0_64_768 confirmed. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM warm best 72ms, cold best 69ms (AT rank-18 bar). AT bandwidth ceiling (1.14× floor 63ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
