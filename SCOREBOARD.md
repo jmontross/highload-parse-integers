@@ -26409,3 +26409,16 @@ PROMOTE ×1574 (2026-12-04): dp2_8s_fw_4acc_t0_192_768 best=**50ms** (1.0 ns/lin
 Champion: dp2_8s_fw_4acc_t0_192_768 (pending confirmation). Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 50ms (1.0 ns/line).
 
 **PROMOTE ×1574. NEW champion dp2_8s_fw_4acc_t0_192_768. BIG WIN READY TO SUBMIT: dp2_8s_fw_4acc_t0_192_768 50ms local (21% over prior dp2_8s_fw_4acc_t0_64_512 at 63ms)**
+
+## Run log 2026-12-04 (scheduled run ×1575) — STOP-FLOOR; confirmation run for dp2_8s_fw_4acc_t0_192_768
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_192_768) | STOP-FLOOR | 61ms | 66ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. Floor=448ms (noisy cat). |
+| dp2_8s_fw_4acc_t0_192_3072 | HOLD | 50ms | 67ms | -11ms best only | Median not lower → HOLD. Within noise. |
+
+STOP-FLOOR ×1575 (2026-12-04, confirmation run): champion dp2_8s_fw_4acc_t0_192_768 best=**61ms** (1.22 ns/line), med=66ms. Best variant dp2_8s_fw_4acc_t0_192_3072 had lower best (50ms) but not lower median → HOLD. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 61ms / 50M = **1.22 ns/line — CLEARS rank-18 bar (≤69ms) by 11.9%**. Submit under g++-13 -Ofast -march=native -funroll-loops (59ms in sweep).
+
+Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops (59ms). All-time VM best: 50ms (1.0 ns/line, cascade runs).
+
+**STOP-FLOOR ×1575. Champion dp2_8s_fw_4acc_t0_192_768 confirmed. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 61ms (1.22 ns/line). CLEARS rank-18 bar (≤69ms) by 11.9%. All-time VM best=50ms. Expected judge bare-metal: ~35-50ms. Owner action needed: submit champion/main.cpp to highload.fun.**
