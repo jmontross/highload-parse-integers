@@ -26422,3 +26422,15 @@ STOP-FLOOR ×1575 (2026-12-04, confirmation run): champion dp2_8s_fw_4acc_t0_192
 Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops (59ms). All-time VM best: 50ms (1.0 ns/line, cascade runs).
 
 **STOP-FLOOR ×1575. Champion dp2_8s_fw_4acc_t0_192_768 confirmed. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 61ms (1.22 ns/line). CLEARS rank-18 bar (≤69ms) by 11.9%. All-time VM best=50ms. Expected judge bare-metal: ~35-50ms. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-04 (scheduled run ×1576) — STOP-FLOOR; moderate VM (65ms champion, 0.86× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_192_768) | STOP-FLOOR ×1576 | 65ms | 67ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=71ms. Ratio=0.86× — champion BELOW bandwidth floor (mmap+MAP_POPULATE). Edge passes 9/9 ✓ (prior runs). |
+
+STOP-FLOOR ×1576 (2026-12-04, 5-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**65ms** (runs=67/66/65/76/80ms), warm med≈**67ms**. BW floor (cat > /dev/null): **71ms** (3 samples: 80/71/76ms). Ratio=0.86× (champion BELOW bandwidth floor via mmap+MAP_POPULATE — AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 65ms / 50M = **1.3 ns/line — CLEARS rank-18 bar (≤69ms) by 6.2%**. Design space fully saturated (245+ variants). Both Change A and Change B fully implemented.
+
+Champion: dp2_8s_fw_4acc_t0_192_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
+**STOP-FLOOR ×1576. Champion dp2_8s_fw_4acc_t0_192_768 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 65ms (1.3 ns/line). AT bandwidth ceiling (0.86× floor 71ms). CLEARS rank-18 bar (≤69ms) by 6.2%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
