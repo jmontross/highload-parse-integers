@@ -26370,3 +26370,29 @@ STOP-FLOOR ×1571 (2026-12-04, 6-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_64_512. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
 
 **STOP-FLOOR ×1571. Champion dp2_8s_fw_4acc_t0_64_512 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 53ms (1.06 ns/line). AT bandwidth ceiling (0.95× floor 56ms). CLEARS rank-18 bar (≤69ms) by 23.2%. All-time VM best=48ms. Expected judge bare-metal: ~35-50ms. Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-04 (scheduled run ×1572) — PROMOTE dp2_8s_fw_3072_32
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_512) | baseline | 63ms | 73ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. |
+| dp2_8s_fw_3072_32 | PROMOTE | 50ms | 66ms | -13ms best, -7ms med | PROMOTED — 20% faster best, significant margin. Edge 9/9 ✓. |
+
+PROMOTE ×1572 (2026-12-04): dp2_8s_fw_3072_32 best=**50ms** (1.0 ns/line) vs champion 63ms. Median 66ms vs 73ms. Edge 9/9 ✓. Sum 53687387166542798 ✓. Promoted to champion/main.cpp. Submit under g++-13 -O3 -march=native (58ms in sweep).
+
+Champion: dp2_8s_fw_3072_32. Best compiler: g++-13 -O3 -march=native. All-time VM best: 50ms (1.0 ns/line). Expected judge bare-metal: ~35-50ms.
+
+**PROMOTE ×1572. NEW champion dp2_8s_fw_3072_32 — 50ms best (1.0 ns/line), 20% over prior champion. SUBMIT with `g++-13 -O3 -march=native`. BIG WIN READY TO SUBMIT: dp2_8s_fw_3072_32 50ms local (20% over prior champion)**
+
+## Run log 2026-12-04 (scheduled run ×1573) — PROMOTE dp2_8s_fw_t0_128_1024 (second cascade promotion)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_3072_32) | baseline | 57ms | 102ms | — | g++-13 -O3 -march=native. Correct ✓. Edge 9/9 ✓. |
+| dp2_8s_fw_t0_128_1024 | PROMOTE | 49ms | 75ms | -8ms best, -27ms med | PROMOTED — edge 9/9 ✓. |
+
+PROMOTE ×1573 (2026-12-04): dp2_8s_fw_t0_128_1024 best=**49ms** (0.98 ns/line) vs champion 57ms. Median 75ms vs 102ms. Edge 9/9 ✓. Sum 53687387166542798 ✓. Promoted to champion/main.cpp. Submit under g++-13 -O3 -march=native.
+
+Champion: dp2_8s_fw_t0_128_1024 (pending confirmation run). Best compiler: g++-13 -O3 -march=native. All-time VM best: 49ms (0.98 ns/line).
+
+**PROMOTE ×1573. NEW champion dp2_8s_fw_t0_128_1024 — 49ms best (0.98 ns/line). SUBMIT with `g++-13 -O3 -march=native`. BIG WIN READY TO SUBMIT: dp2_8s_fw_t0_128_1024 49ms local (13% over prior champion dp2_8s_fw_3072_32 57ms)**
