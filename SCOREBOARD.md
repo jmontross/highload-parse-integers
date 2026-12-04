@@ -26517,3 +26517,15 @@ PROMOTE ×1583 (2026-12-04): dp2_8s_4acc_fw_t0_192_768 best=**69ms** (1.38 ns/li
 
 Champion: dp2_8s_4acc_fw_t0_192_768 (pending confirmation). All-time VM best: 48ms (0.96 ns/line, run ×378).
 
+
+## Run log 2026-12-04 (scheduled run ×1584) — PROMOTE dp2_8s_fw_t0_64_768 (stable champion, oscillation resolved)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_4acc_fw_t0_192_768) | baseline | 75ms | 106ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. Floor=445ms. |
+| dp2_8s_fw_t0_64_768 | PROMOTE | 68ms | 70ms | -7ms best, -36ms med | PROMOTED — edge 9/9 ✓. More consistent than dp2_8s_4acc_fw_t0_192_768. |
+
+PROMOTE ×1584 (2026-12-04): dp2_8s_fw_t0_64_768 best=**68ms** (1.36 ns/line) vs champion 75ms. Median 70ms vs 106ms. Edge 9/9 ✓. Consistently lower and tighter than dp2_8s_4acc_fw_t0_192_768. Promoted as stable champion.
+
+Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Expected judge bare-metal: ~35-50ms.
+
