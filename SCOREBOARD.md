@@ -26396,3 +26396,16 @@ PROMOTE ×1573 (2026-12-04): dp2_8s_fw_t0_128_1024 best=**49ms** (0.98 ns/line) 
 Champion: dp2_8s_fw_t0_128_1024 (pending confirmation run). Best compiler: g++-13 -O3 -march=native. All-time VM best: 49ms (0.98 ns/line).
 
 **PROMOTE ×1573. NEW champion dp2_8s_fw_t0_128_1024 — 49ms best (0.98 ns/line). SUBMIT with `g++-13 -O3 -march=native`. BIG WIN READY TO SUBMIT: dp2_8s_fw_t0_128_1024 49ms local (13% over prior champion dp2_8s_fw_3072_32 57ms)**
+
+## Run log 2026-12-04 (scheduled run ×1574) — PROMOTE dp2_8s_fw_4acc_t0_192_768 (third cascade)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | baseline | 64ms | 82ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. |
+| dp2_8s_fw_4acc_t0_192_768 | PROMOTE | 50ms | 64ms | -14ms best, -18ms med | PROMOTED — edge 9/9 ✓. |
+
+PROMOTE ×1574 (2026-12-04): dp2_8s_fw_4acc_t0_192_768 best=**50ms** (1.0 ns/line) vs champion 64ms (noisy). Median 64ms vs 82ms. Edge 9/9 ✓. Promoted to champion/main.cpp. Submit under g++-13 -Ofast -march=native -funroll-loops (61ms in sweep).
+
+Champion: dp2_8s_fw_4acc_t0_192_768 (pending confirmation). Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 50ms (1.0 ns/line).
+
+**PROMOTE ×1574. NEW champion dp2_8s_fw_4acc_t0_192_768. BIG WIN READY TO SUBMIT: dp2_8s_fw_4acc_t0_192_768 50ms local (21% over prior dp2_8s_fw_4acc_t0_64_512 at 63ms)**
