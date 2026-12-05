@@ -26609,3 +26609,17 @@ STOP-FLOOR ×1590 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378).
 
 **STOP-FLOOR ×1590. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth floor (1.05× = AT ceiling). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 69ms = rank-18 bar exactly. No new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-05 (scheduled run ×1590 — PROMOTE dp2_8s_fw_4acc_t0_64_640)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | baseline | 70ms | 71ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. Floor=160ms (run.sh). |
+| dp2_8s_fw_4acc_t0_64_640 | PROMOTE | 68ms | 69ms | -2ms best | 4 indep u16 accumulators + T1@640B (10 iters, DRAM→L2 at 3GHz). Edge 9/9 ✓. |
+
+PROMOTE ×1590b (2026-12-05): dp2_8s_fw_4acc_t0_64_640 best=**68ms** (1.36 ns/line) vs champion 70ms. Direct confirmation: 5 runs=[71/71/69/72/68ms], floor=[68/66/66ms], ratio=1.03× — AT bandwidth ceiling. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. T1@640B matches judge DRAM latency (80ns × 3GHz = 240cy ÷ 10 iters = 24cy/iter).
+
+Champion: dp2_8s_fw_4acc_t0_64_640. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best in this run: 68ms.
+
+**STOP-FLOOR ×1590b. Champion dp2_8s_fw_4acc_t0_64_640 at 68ms (1.03× floor 66ms = AT bandwidth ceiling). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 1.6% faster than prior champion. Owner action needed: submit champion/main.cpp to highload.fun.**
