@@ -26596,3 +26596,16 @@ STOP-FLOOR ×1589 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378).
 
 **STOP-FLOOR ×1589. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth ceiling. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 62ms (1.24 ns/line, 10.1% under rank-18 bar). AT bandwidth ceiling (0.98× floor 63ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-05 (scheduled run ×1590) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | STOP-FLOOR ×1590 | 69ms | 90ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=66ms. Ratio=1.05× — champion AT bandwidth ceiling. |
+
+STOP-FLOOR ×1590 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**69ms** (runs=69/98/102/90/78ms). BW floor (cat > /dev/null): **66ms** best (3 samples: 66/69/68ms). Ratio=1.05× (champion AT bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 69ms / 50M = **1.38 ns/line — AT rank-18 bar (≤69ms)**. Both Change A (digit-place accumulation, back-to-front, no multiply) and Change B (8-way memory parallelism, T0@64B + T1@768B prefetch) are ALREADY IMPLEMENTED in the champion. The BREAKTHROUGH DIRECTIVE describes an architecture that the champion has already achieved. stuchlik_digitplace/stuchlik_8stream were confirmed DEAD in run ×1586 (575ms/158ms vs 69ms). Design space fully saturated (245+ variants).
+
+Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378).
+
+**STOP-FLOOR ×1590. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth floor (1.05× = AT ceiling). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 69ms = rank-18 bar exactly. No new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
