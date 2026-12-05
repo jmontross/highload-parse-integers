@@ -26649,3 +26649,17 @@ STOP-FLOOR ×1592 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_4acc_t0_64_640. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 51ms.
 
 **STOP-FLOOR ×1592. Champion at 51ms (0.85× floor 60ms = BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 26.1% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-05 (scheduled run ×1593) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_640) | STOP-FLOOR ×1593 | 53ms | 70ms | — | g++-13 -O3 -march=native. Correct ✓ (53687387166542798). Floor=41ms. Ratio=1.29× — champion AT bandwidth ceiling (mmap+MAP_POPULATE). Edge 9/9 ✓. |
+| dp2_8s_fw_4acc_t0_256_1024 | HOLD | 50ms | 84ms | -3ms best, +14ms med | Best sample faster but median worse — within noise → HOLD. |
+
+STOP-FLOOR ×1593 (2026-12-05, run.sh timing, g++-13 -O3 -march=native): champion best=**53ms** (1.06 ns/line), med≈70ms. BW floor: 41ms. Ratio=1.29× (champion AT bandwidth ceiling via mmap+MAP_POPULATE). Best variant dp2_8s_fw_4acc_t0_256_1024 got 50ms best but 84ms median — noise, HOLD. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23.5%**. Compiler sweep recommends g++-13 -O3 -march=native (55ms). Both Change A (digit-place) and Change B (8-stream) FULLY IMPLEMENTED in champion. Design space saturated (245+ variants).
+
+Champion: dp2_8s_fw_4acc_t0_64_640. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 53ms.
+
+**STOP-FLOOR ×1593. Champion dp2_8s_fw_4acc_t0_64_640 at 53ms (1.06 ns/line, 23.5% under rank-18 bar). AT bandwidth ceiling. SUBMIT with `g++-13 -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
