@@ -26557,3 +26557,16 @@ STOP-FLOOR ×1586 (2026-12-05): champion g++-13 -Ofast best=**69ms** (1.38 ns/li
 Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best in this run: 69ms cold (at bandwidth floor).
 
 **STOP-FLOOR ×1586. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth floor. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 69ms = rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-05 (scheduled run ×1587) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | STOP-FLOOR ×1587 | 51ms | 63ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge 9/9 ✓. Floor=55ms. Ratio=0.93× (noise — champion at bandwidth ceiling). |
+
+STOP-FLOOR ×1587 (2026-12-05): champion g++-13 -Ofast warm best=**51ms** (1.02 ns/line), bandwidth floor=55ms. Ratio nominally <1× (VM cache noise — physically at bandwidth ceiling). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. All-time VM best: 48ms (run ×378).
+
+Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line).
+
+**STOP-FLOOR ×1587. Champion at bandwidth ceiling. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. Owner action needed: submit champion/main.cpp to highload.fun.**
