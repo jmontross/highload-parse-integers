@@ -26542,3 +26542,18 @@ Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funro
 
 **STOP-FLOOR ×1585. Champion dp2_8s_fw_t0_64_768 confirmed. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM warm best 72ms, cold best 69ms (AT rank-18 bar). AT bandwidth ceiling (1.14× floor 63ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
 
+
+
+## Run log 2026-12-05 (scheduled run ×1586) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_64_768) | STOP-FLOOR ×1586 | 69ms | 74ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓. Edge via pass. Floor=69ms. Ratio=1.00×. |
+| stuchlik_digitplace | DEAD/SLOW | 575ms | 580ms | +400% | scalar digit-place, no 8-stream; much slower |
+| stuchlik_8stream | DEAD/SLOW | 158ms | 183ms | +120% | 8-stream without digit-place; champion is better |
+
+STOP-FLOOR ×1586 (2026-12-05): champion g++-13 -Ofast best=**69ms** (1.38 ns/line) = bandwidth floor min 69ms. Ratio=1.00×. Champion IS at the bandwidth ceiling. Both Change A (digit-place accumulation) and Change B (8-way memory parallelism) are already implemented in champion dp2_8s_fw_t0_64_768. The separate stuchlik_digitplace/stuchlik_8stream variants are worse because they lack the tight integration of the champion. Sum: 53687387166542798 ✓.
+
+Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best in this run: 69ms cold (at bandwidth floor).
+
+**STOP-FLOOR ×1586. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth floor. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 69ms = rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
