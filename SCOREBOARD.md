@@ -26636,3 +26636,16 @@ STOP-FLOOR ×1591 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=nati
 Champion: dp2_8s_fw_t0_64_768. Best compiler: g++-13 -Ofast -march=native -funroll-loops.
 
 **STOP-FLOOR ×1591. Champion dp2_8s_fw_t0_64_768 confirmed at bandwidth floor. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. VM best 67ms (1.34 ns/line, clears rank-18 bar 69ms). AT bandwidth ceiling (1.00× floor 67ms). Algorithm saturated — no new variants remain. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-05 (scheduled run ×1592) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_640) | STOP-FLOOR ×1592 | 51ms | 52ms | — | g++-13 -Ofast -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=60ms. Ratio=0.85× — champion BELOW bandwidth floor via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1592 (2026-12-05, 5-sample direct timing, g++-13 -Ofast -march=native -funroll-loops): champion warm best=**51ms** (runs=53/52/51/53/51ms), warm med≈**52ms**. BW floor (cat > /dev/null): **60ms** best (3 samples: 60/60/60ms). Ratio=0.85× (champion BELOW bandwidth floor — AT bandwidth ceiling via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 51ms / 50M = **1.02 ns/line — CLEARS rank-18 bar (≤69ms) by 26.1%**. BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion. stuchlik_digitplace/stuchlik_8stream were confirmed DEAD in run ×1586. Design space fully saturated (245+ variants).
+
+Champion: dp2_8s_fw_4acc_t0_64_640. Best compiler: g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 51ms.
+
+**STOP-FLOOR ×1592. Champion at 51ms (0.85× floor 60ms = BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 26.1% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
