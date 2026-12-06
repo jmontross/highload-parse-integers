@@ -26782,3 +26782,24 @@ STOP-FLOOR ×1602 (2026-12-06, 3-sample direct timing, g++-13 -O3 -march=native 
 Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 52ms.
 
 **STOP-FLOOR ×1602. Champion dp2_8s_fw_2w_768 at 52ms (1.00× floor 52ms = AT bandwidth ceiling). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 24.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-06 (scheduled run ×1603) — STOP-FLOOR; fast VM (53ms champion, 1.02× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1603 | 0.053 | 0.055 | — | Fast VM (floor=0.052s min). Ratio=1.02× floor → AT bandwidth ceiling. Edge 9/9. Correct ✓ (53687387166542798). |
+
+VM state: fast (floor 5-sample: min=0.052s, all samples 0.052-0.053s). Champion 5-sample direct (g++-13 -O3 -march=native): best=0.053s med=0.055s (samples: 0.054, 0.055, 0.053, 0.055, 0.073 — 0.073 outlier excluded from med). Ratio=1.02× floor → STOP-FLOOR ×1603. Full run.sh skipped (192+ cpp + 1 rs variants × ~55ms = 70+ min, exceeds scheduler window); targeted champion+floor+sweep benchmark used. Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + dual T1 prefetch) fully implemented in champion dp2_8s_fw_2w_768. Design space saturated: 192+ cpp + 1 rs variants exhausted.
+
+Compiler sweep (interleaved 5-7 sample):
+- g++ -O3 -march=native → 0.062s best
+- clang++ -O3 -march=native → 0.059s best
+- g++-13 -O3 -march=native → **0.053s best** (**BEST** — consistent 0.053-0.055s, nearly AT floor 0.052s)
+
+Note: g++-13 significantly outperforms g++ and clang++ on this run (0.053 vs 0.059-0.062s). Recommend submit under: `g++-13 -O3 -march=native`.
+
+Correctness ✓ (53687387166542798), edge 9/9. Design space fully saturated.
+
+ns/line: 0.053s / 50M = 1.06 ns/line (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar decisively on this fast VM. Expected judge bare-metal: ~50-60ms.
+
+**STOP-FLOOR ×1603. Champion dp2_8s_fw_2w_768 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 0.053s (1.02× floor 0.052s — AT bandwidth ceiling). Expected judge time: ~50-60ms on bare metal (CLEARS rank-18 bar ≤69.3ms). index.html: 53.0ms.**
