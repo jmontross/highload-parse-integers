@@ -26755,3 +26755,17 @@ STOP-FLOOR ×1600 (2026-12-06, 3-sample direct timing, g++-13 -O3 -march=native)
 Champion: dp2_8s_fw_4acc_t0_nta_448. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 60ms.
 
 **STOP-FLOOR ×1600. Champion dp2_8s_fw_4acc_t0_nta_448 at 60ms (0.76× floor 79ms = BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 13.0% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-06 (scheduled run ×1601) — PROMOTE dp2_8s_fw_2w_768
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_nta_448) | old baseline | 59ms | 79ms | — | run.sh interleaved 5-sample. |
+| dp2_8s_fw_2w_768 | **PROMOTE** | 52ms | 53ms | -7ms best, -26ms med | run.sh verdict PROMOTE; edge 9/9 ✓. NEW CHAMPION. |
+
+PROMOTE ×1601 (2026-12-06, run.sh interleaved timing + direct confirm, g++-13 -O3 -march=native): run.sh reported dp2_8s_fw_2w_768 best=**52ms**, median=53ms vs old champion best=59ms/med=79ms. Direct confirm (3 warm samples): 65ms/54ms → warm best=**54ms** (1.08 ns/line). Compiler sweep: g++-13 -O3 -march=native=57ms best, g++=58ms, Ofast=58ms, clang++=60ms. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. Margin vs old champion: (59ms→52ms) = **11.9% improvement** — qualifies as BIG WIN (≥10%). BW floor this run: 155ms (run.sh). ns/line: 54ms / 50M = **1.08 ns/line — CLEARS rank-18 bar (≤69ms) by 21.7%**.
+
+Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 52ms.
+
+**PROMOTE ×1601. Champion dp2_8s_fw_2w_768 at 52ms (11.9% faster than old champion). SUBMIT with `g++-13 -O3 -march=native`. 24.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
