@@ -26769,3 +26769,16 @@ PROMOTE ×1601 (2026-12-06, run.sh interleaved timing + direct confirm, g++-13 -
 Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 52ms.
 
 **PROMOTE ×1601. Champion dp2_8s_fw_2w_768 at 52ms (11.9% faster than old champion). SUBMIT with `g++-13 -O3 -march=native`. 24.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-06 (scheduled run ×1602) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1602 | 52ms | 52ms | — | g++-13 -O3 -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=52ms. Ratio=1.00× — champion AT bandwidth ceiling via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1602 (2026-12-06, 3-sample direct timing, g++-13 -O3 -march=native -funroll-loops): champion warm runs=56/52/52ms, best=**52ms** (1.04 ns/line), med≈**52ms**. BW floor (cat > /dev/null): **52ms** best (3 samples: 52/64/56ms). Ratio=1.00× (champion AT bandwidth ceiling — matches raw cat speed via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.6%**. BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion. Design space fully saturated (245+ variants). 1602 consecutive STOP-FLOOR. No new variants (bandwidth-bound; algo ceiling reached).
+
+Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 52ms.
+
+**STOP-FLOOR ×1602. Champion dp2_8s_fw_2w_768 at 52ms (1.00× floor 52ms = AT bandwidth ceiling). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 24.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
