@@ -1,8 +1,9 @@
-// dp2_8s_fw_4acc_t0_64_640.cpp — 4 independent per-pair u16 accumulators + T0@64+T1@640.
-// Judge tuning: T0@64B (1 iter, L2→L1) + T1@640B (10 iters ahead, DRAM→L2).
-// Judge (~80ns DRAM, 3GHz): 80ns × 3GHz = 240cy; 10 iters × ~24cy/iter = 240cy → exact match.
-// Gap between tried T1@512B (champion) and T1@2048B; 640B is first unexplored step.
-// Overflow: each accum gets 1 pair/iter × max 108/lane × 100 iters = 10,800 < 65,535.
+// dp2_8s_fw_4acc_t0_nta_448.cpp — 8 streams, T0=NTA@64B + T1@448B, 4 accumulators.
+// Hypothesis: PREFETCHNTA for the immediate next cache line (T0 range) bypasses L2/L3,
+// keeping those caches free for T1 data. Sequential per-stream access means each cache line
+// is read once; NTA's "no L2/L3 pollution" property should reduce cache pressure vs T0.
+// Result vs champion: if NTA frees LFB/cache bandwidth for T1, this should be faster.
+// If HW prefetcher already covers sequential access just as well, NTA adds no benefit.
 
 #include <cstdio>
 #include <cstdint>
@@ -231,25 +232,26 @@ static void scalar_tail(const unsigned char* from, const unsigned char* end,
     for (int k = 0; k < 10; k++) wide_acc[k] += ps[k];
 }
 
-// 4 independent per-pair accumulators + T0@64B (near, L1) + T1@512B (far, L2).
-// acc0=streams(0,1), acc1=streams(2,3), acc2=streams(4,5), acc3=streams(6,7).
-// Aggressive judge-tuning: 1 iter T0 + 8 iters T1 for ~80ns DRAM.
+// 8 streams + T0=NTA@64B (bypasses L2/L3, reduces cache pollution) + T1@448B.
+// NTA = non-temporal: data loaded into L1 only, evicted directly without L2 staging.
+// For sequential once-only access, NTA avoids polluting L2/L3 with T0 data,
+// leaving cache hierarchy available for T1 traffic.
 #define ITER_BODY(PFD) \
-    _mm_prefetch((const char*)(p0 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p0 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p0 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p1 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p1 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p1 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p2 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p2 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p2 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p3 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p3 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p3 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p4 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p4 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p4 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p5 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p5 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p5 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p6 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p6 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p6 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p7 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p7 + 64), _MM_HINT_NTA); \
     _mm_prefetch((const char*)(p7 + (PFD)), _MM_HINT_T1); \
     { \
     uint64_t m0 = nl_mask64(p0); \
@@ -328,19 +330,17 @@ static uint64_t solve(const unsigned char* data, size_t size) {
         __m256i acc2 = _mm256_setzero_si256();
         __m256i acc3 = _mm256_setzero_si256();
 
-        // Double-loop: outer iterates widen groups, inner exactly 100 iters.
-        // Per-acc overflow: 1 pair × max 108/lane × 100 iters = 10,800 < 65,535.
         size_t groups = safe_iters / 100;
         size_t remain = safe_iters % 100;
 
         for (size_t g = groups; __builtin_expect(g > 0, 1); --g) {
             for (int k = 100; --k >= 0;) {
-                ITER_BODY(640)
+                ITER_BODY(448)
             }
             widen_4acc(acc0, acc1, acc2, acc3, wide_acc);
         }
         for (size_t k = remain; k-- > 0;) {
-            ITER_BODY(640)
+            ITER_BODY(448)
         }
         widen_4acc(acc0, acc1, acc2, acc3, wide_acc);
 

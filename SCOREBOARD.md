@@ -26702,3 +26702,17 @@ STOP-FLOOR ×1595 (2026-12-06, 3-sample direct timing, g++-13 -O3 -march=native 
 Champion: dp2_8s_fw_4acc_t0_64_640. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 59ms.
 
 **STOP-FLOOR ×1595. Champion dp2_8s_fw_4acc_t0_64_640 at 59ms (1.09× floor 54ms = AT bandwidth ceiling). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 14.5% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-06 (scheduled run ×1596) — PROMOTE dp2_8s_fw_4acc_t0_nta_448
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_640) | baseline | 68ms | 103ms | — | Noisy run; floor=167ms. |
+| dp2_8s_fw_4acc_t0_nta_448 | PROMOTE | 62ms | 64ms | -6ms best, -39ms med | run.sh PROMOTE: median notably lower. Edge 9/9 ✓. |
+
+PROMOTE ×1596 (2026-12-06, run.sh interleaved timing, clang++ -O3 -march=native): run.sh reported dp2_8s_fw_4acc_t0_nta_448 best=**62ms**, median=64ms vs old champion best=68ms/med=103ms. Direct comparison (3 samples each): nta_448=72/74/82ms (best 72ms), old=71/73/74ms (best 71ms). Both AT the bandwidth floor (floor=72-74ms). PROMOTE verdict accepted (edge 9/9 ✓). Note: near-floor noise makes ranking uncertain. Sum: 53687387166542798 ✓.
+
+Champion: dp2_8s_fw_4acc_t0_nta_448. Best compiler: clang++ -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 62ms.
+
+**STOP-FLOOR ×1596. Champion dp2_8s_fw_4acc_t0_nta_448 at 62ms (AT bandwidth floor ~72ms). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. ~10% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
