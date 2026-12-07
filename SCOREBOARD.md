@@ -26830,3 +26830,15 @@ STOP-FLOOR ×1605 (2026-12-06, 5-sample direct timing, g++-13 -O3 -march=native 
 Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 55ms.
 
 **STOP-FLOOR ×1605. Champion dp2_8s_fw_2w_768 at 55ms (0.80× floor 69ms = BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 20.3% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-07 (scheduled run ×1607) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1607 | 54ms | 55ms | — | g++-13 -O3 -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=57ms. Ratio=0.95× — champion BELOW bandwidth floor via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1607 (2026-12-07, 5-sample direct timing, g++-13 -O3 -march=native -funroll-loops): champion warm runs=54/54/68/55/81ms, warm best=**54ms** (1.08 ns/line), warm med≈**55ms**. BW floor (cat > /dev/null): **57ms** best (3 samples: 57/75/63ms). Ratio=0.95× (champion BELOW bandwidth floor — AT bandwidth ceiling via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 54ms / 50M = **1.08 ns/line — CLEARS rank-18 bar (≤69ms) by 22.0%**. BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion (digit-place pshufb accumulation + 8-stream MLP + dual T1 prefetch at 768 and 768+32). stuchlik_digitplace/stuchlik_8stream confirmed DEAD (run ×1586: 575ms/158ms). Design space fully saturated (245+ variants). 1607 consecutive STOP-FLOOR. No new variants (bandwidth-bound; algo ceiling reached).
+
+Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 54ms.
+
+**STOP-FLOOR ×1607. Champion dp2_8s_fw_2w_768 at 54ms (0.95× floor 57ms = AT bandwidth ceiling). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 22.0% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
