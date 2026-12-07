@@ -26926,3 +26926,15 @@ VM state: fast (floor best=0.063s, 5-sample). Champion 7-sample direct (g++ -O3 
 ns/line: 0.055s / 50M = 1.10 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar (55ms ≤ 69ms; 20.3% margin).
 
 **STOP-FLOOR ×1614. Champion dp2_8s_fw_2w_768 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.055s (0.873× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms).**
+
+## Run log 2026-12-07 (scheduled run ×1615) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1615 | 66ms | 70ms | — | g++-13 -O3 -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=76ms. Ratio=0.87× — champion BELOW bandwidth floor via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1615 (2026-12-07, 5-sample direct timing, g++-13 -O3 -march=native -funroll-loops): champion warm runs=66/68/71/74/72ms, warm best=**66ms** (1.32 ns/line), warm med≈**70ms**. BW floor (cat > /dev/null): **76ms** best (3 samples: 85/76/82ms). Ratio=0.87× (champion BELOW bandwidth floor — AT bandwidth ceiling via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 66ms / 50M = **1.32 ns/line — CLEARS rank-18 bar (≤69ms) by 4.3%** (moderate VM; all-time best 48ms on fast VM). BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion (digit-place pshufb accumulation + 8-stream MLP + dual T1 prefetch at 768 and 768+32). stuchlik_digitplace/stuchlik_8stream confirmed DEAD (run ×1586: 575ms/158ms). Design space fully saturated (245+ variants). 1615 consecutive STOP-FLOOR. No new variants (bandwidth-bound; algo ceiling reached).
+
+Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 66ms (moderate VM).
+
+**STOP-FLOOR ×1615. Champion dp2_8s_fw_2w_768 at 66ms (0.87× floor 76ms = BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. 4.3% under rank-18 bar (moderate VM; all-time best 48ms). Owner action needed: submit champion/main.cpp to highload.fun.**
