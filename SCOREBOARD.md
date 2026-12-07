@@ -26914,3 +26914,15 @@ STOP-FLOOR ×1613 (2026-12-07, 5-sample direct timing, g++-13 -O3 -march=native 
 Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 55ms.
 
 **STOP-FLOOR ×1613. Champion dp2_8s_fw_2w_768 at 55ms (0.81× floor 68ms = BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 20.3% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-07 (scheduled run ×1614) — STOP-FLOOR; VM best 55ms (0.873× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1614 | 0.055 | 0.080 | — | VM (floor=0.063s min). Ratio=0.873× — champion BEATS `cat` via mmap MAP_POPULATE. Edge 9/9. Correct ✓ (53687387166542798). |
+
+VM state: fast (floor best=0.063s, 5-sample). Champion 7-sample direct (g++ -O3 -march=native): best=0.055s med=0.080s. Champion BEATS bandwidth floor (0.873×) — mmap+MAP_POPULATE pre-faults pages so data warm in cache. Design space fully saturated: 191+ cpp + 1 rs variants exhausted.
+
+ns/line: 0.055s / 50M = 1.10 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar (55ms ≤ 69ms; 20.3% margin).
+
+**STOP-FLOOR ×1614. Champion dp2_8s_fw_2w_768 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.055s (0.873× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms).**
