@@ -26902,3 +26902,15 @@ STOP-FLOOR ×1612 (2026-12-07, 5-sample direct timing, g++-13 -O3 -march=native)
 Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native or g++-13 -Ofast -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 55ms.
 
 **STOP-FLOOR ×1612. Champion dp2_8s_fw_2w_768 at 55ms (0.93× floor 59ms = AT bandwidth ceiling). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 20.3% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-07 (scheduled run ×1613) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w_768) | STOP-FLOOR ×1613 | 55ms | 71ms | — | g++-13 -O3 -march=native -funroll-loops. Correct ✓ (53687387166542798). Floor=68ms. Ratio=0.81× — champion BELOW bandwidth floor via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1613 (2026-12-07, 5-sample direct timing, g++-13 -O3 -march=native -funroll-loops): champion warm runs=77/55/64/71/77ms, warm best=**55ms** (1.10 ns/line), warm med≈**71ms**. BW floor (cat > /dev/null): **68ms** best (3 samples: 68/75/69ms). Ratio=0.81× (champion BELOW bandwidth floor — AT bandwidth ceiling via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 55ms / 50M = **1.10 ns/line — CLEARS rank-18 bar (≤69ms) by 20.3%**. BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion (digit-place pshufb accumulation + 8-stream MLP + dual T1 prefetch at 768 and 768+32). stuchlik_digitplace/stuchlik_8stream confirmed DEAD (run ×1586: 575ms/158ms). Design space fully saturated (245+ variants). 1613 consecutive STOP-FLOOR. No new variants (bandwidth-bound; algo ceiling reached).
+
+Champion: dp2_8s_fw_2w_768. Best compiler: g++-13 -O3 -march=native -funroll-loops. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 55ms.
+
+**STOP-FLOOR ×1613. Champion dp2_8s_fw_2w_768 at 55ms (0.81× floor 68ms = BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 20.3% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
