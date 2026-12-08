@@ -27084,3 +27084,17 @@ Compiler sweep (3 samples each):
 ns/line: 56ms / 50M = **1.12 ns/line — CLEARS rank-18 bar (≤69ms) by 19.2%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247 variants, 365+ STOP-FLOOR verdicts).
 
 **STOP-FLOOR ×1625. Champion dp2_8s_fw_2560_32 at 56ms (0.77× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 19.2% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1626) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1626 | 59ms | 63ms | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=81ms. Ratio=0.73× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+STOP-FLOOR confirmed (2026-12-08, run ×1626): champion best=**59ms** (1.18 ns/line), BW floor=**81ms** best. Ratio=0.73× (BELOW bandwidth floor). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space saturated (247 variants, 366+ STOP-FLOOR verdicts).
+
+Samples: 61/63/59/72/68ms → best=59ms, med=63ms, max=72ms. Floor: 87/83/81ms → best=81ms.
+
+ns/line: 59ms / 50M = **1.18 ns/line — CLEARS rank-18 bar (≤69ms) by 14.5%**. All-time VM best: 48ms (run ×378). Design space fully saturated.
+
+**STOP-FLOOR ×1626. Champion dp2_8s_fw_2560_32 at 59ms (0.73× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 14.5% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
