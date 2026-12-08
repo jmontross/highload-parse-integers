@@ -27050,3 +27050,15 @@ Compiler sweep (5-run best, g++ -O3 -march=native → 67ms; g++-13 -O3 → 72ms;
 ns/line: 73ms / 50M = 1.46 ns/line (this moderate VM; rank-18 bar = 1.39 ns/line = 69ms). Champion doesn't clear rank-18 bar on this VM; on fast VMs consistently 65-67ms (CLEARS). All-time VM best: 60ms (run ×1620). Design space: 247 variants, fully saturated.
 
 **STOP-FLOOR ×1623 (false PROMOTE reverted). Champion dp2_8s_fw_2560_32 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 73ms (this run, moderate VM, 0.97× floor). Fast-VM best ×1620: 60ms (CLEARS rank-18 bar ≤69ms). All-time best: 48ms (run ×378). Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1624) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR | 61ms | 62ms | — | clang++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=84ms. Ratio=0.73× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+STOP-FLOOR confirmed (2026-12-08, run ×1624): champion best=**61ms** (1.22 ns/line), BW floor=**84ms** best. Ratio=0.73× (BELOW bandwidth floor due to MAP_POPULATE page prefaulting). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space saturated (247 variants). Champion clears rank-18 bar (≤69ms) by 11.6% on this VM.
+
+ns/line: 61ms / 50M = **1.22 ns/line — CLEARS rank-18 bar (≤69ms) by 11.6%**. All-time VM best: 60ms (run ×1620). Design space fully saturated.
+
+**STOP-FLOOR ×1624. Champion dp2_8s_fw_2560_32 at 61ms (0.73× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native` or `clang++ -O3 -march=native`. 11.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
