@@ -27027,3 +27027,26 @@ HOLD (2026-12-08, 17-sample interleaved, g++ -O3 -march=native): champion warm b
 Champion: dp2_8s_fw_2560_32. Best compiler: g++ -O3 -march=native (70ms on compiler sweep; best 62ms in raw loop). Design space: 247 variants total. 2816_32 and 2560_64 added.
 
 **HOLD ×1622. Champion dp2_8s_fw_2560_32 at 62ms best (0.86× floor 72ms = BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 10.1% under rank-18 bar (best this VM). Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1623) — FALSE-PROMOTE reverted → HOLD; STOP-FLOOR
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | false PROMOTE → HOLD | 73ms | 75ms | — | VM oscillation false PROMOTE. Warm best=73ms, floor=75ms. Ratio=0.97× — AT bandwidth floor. |
+| dp2_8s_fw_4acc_t0_64_1024 | false PROMOTE (reverted) | 65ms | 71ms | Δbest=2ms, Δmed=1ms | Gate fired PROMOTE during 247-variant sweep (champion measured 118ms vs candidate 60ms, floor=186ms — heavy VM). Confirmation 12-sample interleaved: candidate 65ms/71ms vs champion 67ms/72ms → Δbest=2ms < noise band (~7ms) → false PROMOTE. HOLD, reverted. |
+
+Full 247-variant RUNS=3 sweep completed (run ×1623, 2026-12-08). Gate issued PROMOTE for dp2_8s_fw_4acc_t0_64_1024 (60ms vs champion 118ms in sweep, floor=186ms — heavily loaded VM with 247-variant interleaved context causing cache/TLB thrashing). Confirmation 12-sample interleaved (direct, fresh benchmarks): candidate (4acc_t0_64_1024) best=65ms/med=71ms vs old champion (2560_32) best=67ms/72ms → Δbest=2ms, Δmedian=1ms, well within noise band of 7ms → FALSE PROMOTE, REVERTED. Champion dp2_8s_fw_2560_32 unchanged.
+
+Historical precedent: same false-PROMOTE pattern documented in runs ×114, ×115, ×126, ×131, ×133, ×219-220, ×251-252, ×263, ×273-274, ×291, ×293, etc.
+
+Direct confirmation (12 interleaved, g++ -O3 -march=native):
+- candidate (4acc_t0_64_1024): 72/114/67/69/72/67/68/76/74/74/74/65 → warm best=65ms, warm med=71ms
+- old champ (2560_32): 115/111/70/68/92/72/78/74/80/73/69/67 → warm best=67ms, warm med=72ms
+
+Post-revert champion 5-sample (g++ -O3 -march=native): 118/98/73/75/87ms → warm best=73ms, warm med=75ms. BW floor: 75/77/80ms, floor best=75ms. Ratio=0.97× (champion AT/BELOW bandwidth floor). STOP-FLOOR ×1623.
+
+Compiler sweep (5-run best, g++ -O3 -march=native → 67ms; g++-13 -O3 → 72ms; g++ -Ofast -funroll-loops → 71ms; g++-13 -Ofast -funroll-loops → 68ms). Best: g++ -O3 -march=native (67ms in sweep).
+
+ns/line: 73ms / 50M = 1.46 ns/line (this moderate VM; rank-18 bar = 1.39 ns/line = 69ms). Champion doesn't clear rank-18 bar on this VM; on fast VMs consistently 65-67ms (CLEARS). All-time VM best: 60ms (run ×1620). Design space: 247 variants, fully saturated.
+
+**STOP-FLOOR ×1623 (false PROMOTE reverted). Champion dp2_8s_fw_2560_32 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 73ms (this run, moderate VM, 0.97× floor). Fast-VM best ×1620: 60ms (CLEARS rank-18 bar ≤69ms). All-time best: 48ms (run ×378). Owner action needed: submit champion/main.cpp to highload.fun.**
