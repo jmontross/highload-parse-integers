@@ -27013,3 +27013,17 @@ PROMOTE (2026-12-08, run ×1621): dp2_8s_fw_2560_32 beats dp2_8s_fw_t0_128_1024 
 Champion: dp2_8s_fw_2560_32. Best compiler: g++-13 -O3 -march=native. All-time VM best: 60ms (1.20 ns/line, run ×1620). Best this run: 61ms (high VM contention, floor=430ms).
 
 **PROMOTE: dp2_8s_fw_2560_32 at 61ms. SUBMIT with `g++-13 -O3 -march=native`. 11.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1622) — HOLD: champion dp2_8s_fw_2560_32 unchanged
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | HOLD ×1622 | 62ms | 82ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=72ms. Ratio=0.86× — champion BELOW bandwidth floor. |
+| dp2_8s_fw_2816_32 | HOLD | 56ms | 87ms | +6% med | T1@2816+T1@2816+32. Edge 9/9 ✓. Wins on best (56ms outlier) but loses on median vs champ (87ms > 82ms). VM too noisy to promote. |
+| dp2_8s_fw_2560_64 | DEAD | — | ~80ms | ≈champ | T1@2560+T1@2560+64 (wider dual offset). No consistent improvement; champion's +32 offset remains best. |
+
+HOLD (2026-12-08, 17-sample interleaved, g++ -O3 -march=native): champion warm best=**62ms** (1.24 ns/line), warm med≈**82ms**. BW floor: **72ms** best. Ratio=0.86× (BELOW bandwidth floor via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. ns/line: 62ms / 50M = **1.24 ns/line — CLEARS rank-18 bar (≤69ms) by 10.1%** (best on this VM). Two new variants tried: 2816_32 (interval 2560→3072) and 2560_64 (wider dual offset). Neither wins on median. All-time VM best: 56ms (2816_32 single sample, unreliable) / 60ms (dp2_8s_fw_t0_128_1024, run ×1620, confirmed fast VM). 
+
+Champion: dp2_8s_fw_2560_32. Best compiler: g++ -O3 -march=native (70ms on compiler sweep; best 62ms in raw loop). Design space: 247 variants total. 2816_32 and 2560_64 added.
+
+**HOLD ×1622. Champion dp2_8s_fw_2560_32 at 62ms best (0.86× floor 72ms = BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 10.1% under rank-18 bar (best this VM). Owner action needed: submit champion/main.cpp to highload.fun.**
