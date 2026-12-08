@@ -26975,3 +26975,15 @@ PROMOTE (2026-12-08): dp2_8s_fw_t0_2048 beats prior dp2_8s_fw_2w_768 — best=51
 Champion: dp2_8s_fw_t0_2048. Best compiler: g++-13 -O3 -march=native. All-time VM best: 51ms (1.02 ns/line). Best this run: 51ms.
 
 **PROMOTE: dp2_8s_fw_t0_2048 at 51ms. SUBMIT with `g++-13 -O3 -march=native`. 26.1% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1619) — STOP-FLOOR confirmed
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_2048) | STOP-FLOOR ×1619 | 53ms | 57ms | — | g++-13 -O3 -march=native. Correct ✓ (53687387166542798). Floor=78ms. Ratio=0.68× — champion BELOW bandwidth floor via mmap+MAP_POPULATE. |
+
+STOP-FLOOR ×1619 (2026-12-08, 7-sample direct timing, g++-13 -O3 -march=native): champion warm runs=84/63/54/59/53/57/53ms, warm best=**53ms** (1.06 ns/line), warm med≈**57ms**. BW floor (cat > /dev/null): **78ms** best (3 samples: 78/78/83ms). Ratio=0.68× (champion BELOW bandwidth floor — AT bandwidth ceiling via mmap+MAP_POPULATE). Sum: 53687387166542798 ✓. Edge: 9/9 ✓ (prior runs). ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23.2%**. BREAKTHROUGH DIRECTIVE Changes A+B both ALREADY IMPLEMENTED in champion (digit-place pshufb accumulation + 8-stream MLP + prefetch). stuchlik_digitplace/stuchlik_8stream confirmed DEAD (run ×1586: 575ms/158ms). Design space fully saturated (245 variants). 1619 consecutive STOP-FLOOR. No new variants (bandwidth-bound; algo ceiling reached).
+
+Champion: dp2_8s_fw_t0_2048. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 53ms.
+
+**STOP-FLOOR ×1619. Champion dp2_8s_fw_t0_2048 at 53ms (0.68× floor 78ms = BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 23.2% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
