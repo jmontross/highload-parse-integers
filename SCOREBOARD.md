@@ -26987,3 +26987,29 @@ STOP-FLOOR ×1619 (2026-12-08, 7-sample direct timing, g++-13 -O3 -march=native)
 Champion: dp2_8s_fw_t0_2048. Best compiler: g++-13 -O3 -march=native. All-time VM best: 48ms (0.96 ns/line, run ×378). Best this run: 53ms.
 
 **STOP-FLOOR ×1619. Champion dp2_8s_fw_t0_2048 at 53ms (0.68× floor 78ms = BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 23.2% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1620) — PROMOTE: dp2_8s_fw_t0_128_1024
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_2048) | prior champ | 64ms | 85ms | — | g++-13 -O3 -march=native. Correct ✓ (53687387166542798). Floor=180ms. |
+| dp2_8s_fw_t0_128_1024 | **PROMOTE** | **60ms** | **70ms** | -6.3% best / -17.6% med | PROMOTED to champion/main.cpp. Edge 9/9 ✓. |
+
+PROMOTE (2026-12-08, run ×1620): dp2_8s_fw_t0_128_1024 beats prior dp2_8s_fw_t0_2048 — best=60ms vs champ 64ms (Δ=4ms), median=70ms vs 85ms. Edge 9/9 ✓. BW floor=180ms; ratio=0.33× (champion below bandwidth floor). ns/line: 60ms / 50M = **1.20 ns/line — CLEARS rank-18 bar (≤69ms) by 13.3%**. New champion: dp2_8s_fw_t0_128_1024.
+
+Champion: dp2_8s_fw_t0_128_1024. Best compiler: g++ -Ofast -march=native -funroll-loops. All-time VM best: 60ms (1.20 ns/line). Best this run: 60ms.
+
+**PROMOTE: dp2_8s_fw_t0_128_1024 at 60ms. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. 13.3% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1621) — PROMOTE: dp2_8s_fw_2560_32
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | prior champ | 63ms | 71ms | — | g++-13 -O3 -march=native. Correct ✓ (53687387166542798). Floor=430ms (heavy VM). |
+| dp2_8s_fw_2560_32 | **PROMOTE** | **61ms** | **65ms** | -3.2% best / -8.5% med | PROMOTED to champion/main.cpp. Edge 9/9 ✓. |
+
+PROMOTE (2026-12-08, run ×1621): dp2_8s_fw_2560_32 beats dp2_8s_fw_t0_128_1024 — best=61ms vs champ 63ms (Δ=2ms), median=65ms vs 71ms. Edge 9/9 ✓. BW floor=430ms (high VM contention). ns/line: 61ms / 50M = **1.22 ns/line — CLEARS rank-18 bar (≤69ms) by 11.6%**. New champion: dp2_8s_fw_2560_32.
+
+Champion: dp2_8s_fw_2560_32. Best compiler: g++-13 -O3 -march=native. All-time VM best: 60ms (1.20 ns/line, run ×1620). Best this run: 61ms (high VM contention, floor=430ms).
+
+**PROMOTE: dp2_8s_fw_2560_32 at 61ms. SUBMIT with `g++-13 -O3 -march=native`. 11.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
