@@ -27062,3 +27062,25 @@ STOP-FLOOR confirmed (2026-12-08, run ×1624): champion best=**61ms** (1.22 ns/l
 ns/line: 61ms / 50M = **1.22 ns/line — CLEARS rank-18 bar (≤69ms) by 11.6%**. All-time VM best: 60ms (run ×1620). Design space fully saturated.
 
 **STOP-FLOOR ×1624. Champion dp2_8s_fw_2560_32 at 61ms (0.73× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native` or `clang++ -O3 -march=native`. 11.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-08 (scheduled run ×1625) — STOP-FLOOR; fast VM; champion 0.77× floor; rank-18 CLEARS 19%
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1625 | 56ms | 64ms | — | g++-13 -O3 -march=native, 9-sample. Correct ✓ (53687387166542798). Floor=73ms. Ratio=0.77× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+STOP-FLOOR confirmed (2026-12-08, run ×1625): champion best=**56ms** (1.12 ns/line), BW floor=**73ms** best. Ratio=0.77× (BELOW bandwidth floor due to MAP_POPULATE+hugepage THP bypass). Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space saturated (247 variants). Champion clears rank-18 bar (≤69ms) by 19.2% on this VM.
+
+VM state: fast (floor min=73ms, med=75ms; 5-sample cat). Champion 9-sample g++-13 -O3: 78, 84, 59, 73, 57, 59, 56, 74, 64ms → best=56ms, med=64ms, max=84ms.
+
+Compiler sweep (3 samples each):
+- **g++ -O3 -march=native → 55ms best** (TODAY's sweep winner; consistent 55/57/55ms)
+- g++-13 -O3 -march=native → 61ms best
+- g++ -Ofast -march=native -funroll-loops → 60ms best (high variance: 60/105/94ms)
+- clang++ -O3 -march=native → 64ms best
+- clang++-18 -O3 -march=native → 65ms best
+→ **submit under: g++ -O3 -march=native** (today's sweep winner, 55ms; g++-13 at 61ms; both clear rank-18 bar)
+
+ns/line: 56ms / 50M = **1.12 ns/line — CLEARS rank-18 bar (≤69ms) by 19.2%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247 variants, 365+ STOP-FLOOR verdicts).
+
+**STOP-FLOOR ×1625. Champion dp2_8s_fw_2560_32 at 56ms (0.77× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 19.2% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
