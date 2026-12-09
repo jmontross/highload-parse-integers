@@ -27291,3 +27291,28 @@ Progression this run: dp2_8s_fw_2560_32 (53ms) → dp2_8s_fw_4acc_t0_64_2048 (52
 ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.5%**. All-time VM best: 48ms (run ×378). Compiler sweep: g++ -O3 -march=native.
 
 **STOP-FLOOR ×1636. Champion dp2_8s_fw_200it at 50ms (1.00 ns/line, 27.5% under rank-18 bar). Submit with `g++ -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1637) — STOP-FLOOR; fast VM (52ms, 0.87× floor — BELOW bandwidth floor via warm-cache)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_200it) | STOP-FLOOR ×1637 | 52ms | 52ms | — | g++-13 -O3 best=51ms. Correct ✓ (53687387166542798). Floor=60ms. Ratio=0.87× — BELOW bandwidth floor (MAP_POPULATE warm-cache). Edge 9/9 ✓. |
+
+STOP-FLOOR ×1637 (2026-12-09): champion best=**52ms** (1.04 ns/line), BW floor=**60ms** best. Ratio=0.87× — BELOW bandwidth floor via MAP_POPULATE warm-cache. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space fully saturated (247+ variants, 1637+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) fully implemented since run ×45-50 — BREAKTHROUGH DIRECTIVE fully realized.
+
+Champion 5-sample g++: best=52ms, med=52ms. Floor 3-sample: best=60ms.
+
+Compiler sweep (3 samples each):
+- g++ -O3 -march=native → 52ms best
+- **g++-13 -O3 -march=native → 51ms best** (sweep winner)
+- g++-13 -Ofast -march=native -funroll-loops → 51ms best
+- g++ -Ofast -march=native -funroll-loops → 53ms best
+- clang++ -O3 -march=native → 59ms best
+- clang++-18 -O3 -march=native → 59ms best
+→ **submit under: g++-13 -O3 -march=native** (51ms today)
+
+ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.6%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1637+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1637. Champion dp2_8s_fw_200it at 52ms (0.87× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 24.6% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
