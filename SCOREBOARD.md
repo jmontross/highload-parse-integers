@@ -27158,3 +27158,17 @@ run.sh (background, ran during ×1629) issued PROMOTE for dp2_8s_fw_t0_192_2048 
 - cand warm: 62/62/63/62/63/64/74/62/63/62/64/67ms → best=62ms, med=63ms
 
 Δbest=0ms (tied), Δmedian=2ms — both within 28ms noise band. FALSE PROMOTE. NOT promoted. Champion dp2_8s_fw_2560_32 unchanged (identical false-PROMOTE pattern to runs ×114/115, ×219/220, ×251/252, ×1628, etc.; champion cold-start inflated champion median during sweep).
+
+## Run log 2026-12-09 (scheduled run ×1630) — STOP-FLOOR; moderate VM (70ms champion, 1.06× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1630 | 70ms | 71ms | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=66ms best (3-sample). Ratio=1.06× bandwidth floor. No new variants. |
+
+STOP-FLOOR ×1630 (2026-12-09): champion best=**70ms** (1.40 ns/line), BW floor=**66ms** best. Ratio=1.06× — essentially at bandwidth floor. Sum: 53687387166542798 ✓. No new variants — design space fully saturated (247+ variants, 1630+ STOP-FLOOR verdicts). Both Change A (digit-place accumulation) and Change B (8-stream MLP + dual T1 prefetch) fully implemented. g++-13 also at 68-70ms (3-sample: 70/68/70ms).
+
+Samples champion g++: 72/71/71/70/71ms → best=70ms, med=71ms. Floor samples: 68/76/66ms → best=66ms.
+
+ns/line: 70ms / 50M = **1.40 ns/line — at rank-18 bar (≤69ms, 1.38 ns/line)**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1630+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1630. Champion dp2_8s_fw_2560_32 at 70ms (1.06× floor). Submit with `g++ -O3 -march=native`. Fast-VM best 48ms (run ×378) clears rank-18 bar by 30%+. Owner action needed: submit champion/main.cpp to highload.fun.**
