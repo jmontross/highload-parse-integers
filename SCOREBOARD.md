@@ -27172,3 +27172,19 @@ Samples champion g++: 72/71/71/70/71ms → best=70ms, med=71ms. Floor samples: 6
 ns/line: 70ms / 50M = **1.40 ns/line — at rank-18 bar (≤69ms, 1.38 ns/line)**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1630+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1630. Champion dp2_8s_fw_2560_32 at 70ms (1.06× floor). Submit with `g++ -O3 -march=native`. Fast-VM best 48ms (run ×378) clears rank-18 bar by 30%+. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1631) — STOP-FLOOR; fast VM (65ms, 1.02× floor — AT bandwidth floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1631 | 65ms | 68ms | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=64ms. Ratio=1.02× — champion AT bandwidth floor. Edge confirmed ×1628. |
+
+STOP-FLOOR ×1631 (2026-12-09): champion best=**65ms** (1.30 ns/line), BW floor=**64ms** best. Ratio=1.02× — essentially AT bandwidth floor (MAP_POPULATE warm-cache). Sum: 53687387166542798 ✓. No new variants — design space fully saturated (247+ variants, 1631+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) are fully implemented in champion dp2_8s_fw_2560_32 since run ×45-50 — BREAKTHROUGH DIRECTIVE fully realized.
+
+Champion 5-sample: 68/67/65/69/112ms → best=65ms, med=68ms. Floor 5-sample: 69/65/65/64/65ms → best=64ms, med=65ms.
+
+ns/line: 65ms / 50M = **1.30 ns/line — CLEARS rank-18 bar (≤69ms) by 5.8%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1631+ STOP-FLOOR verdicts).
+
+**STOP-FLOOR ×1631. Champion dp2_8s_fw_2560_32 at 65ms (1.02× floor, AT bandwidth floor). SUBMIT with `g++ -O3 -march=native`. Fast-VM best 48ms (run ×378) clears rank-18 bar by 30%+. Owner action needed: submit champion/main.cpp to highload.fun.**
