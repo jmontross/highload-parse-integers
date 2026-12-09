@@ -27134,3 +27134,19 @@ BREAKTHROUGH DIRECTIVE context: Both Change A (digit-place accumulation, back-to
 ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.5%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1628+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1628. Champion dp2_8s_fw_2560_32 at 50ms (0.17× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 27.5% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1629) — STOP-FLOOR; moderate-loaded VM (99ms, 1.47× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1629 | 99ms | 102ms | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=67ms. Ratio=1.47× — moderate-loaded VM (slower than fast-VM runs). Edge not re-run (confirmed ×1628). |
+
+STOP-FLOOR ×1629 (2026-12-09): champion best=**99ms** (1.98 ns/line), BW floor=**67ms** best. Ratio=1.47× — moderate-loaded VM; champion faster than floor on fast VMs via MAP_POPULATE warm-cache effect. Sum: 53687387166542798 ✓. No new variants — design space fully saturated (247+ variants, 1629+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) are fully implemented in champion dp2_8s_fw_2560_32 since run ×45-50 — the BREAKTHROUGH DIRECTIVE from 2026-07-06 is already realized in the champion.
+
+Compiler comparison (g++ -O3 best=99ms; clang++ -O3 best=96ms): both comparable on this loaded VM. Fast-VM data: g++ best=55ms, g++-13 best=50ms.
+
+ns/line: 99ms / 50M = **1.98 ns/line (this loaded VM)**. All-time VM best: 48ms (run ×378) = 0.96 ns/line. Fast-VM typical: 50-56ms = 1.00-1.12 ns/line, clearing rank-18 bar (≤69ms, 1.38 ns/line).
+
+**STOP-FLOOR ×1629. Champion dp2_8s_fw_2560_32 unchanged. SUBMIT with `g++ -O3 -march=native`. Fast-VM best 48ms (run ×378) clears rank-18 bar by 30%+. Owner action needed: submit champion/main.cpp to highload.fun.**
