@@ -27150,3 +27150,11 @@ Compiler comparison (g++ -O3 best=99ms; clang++ -O3 best=96ms): both comparable 
 ns/line: 99ms / 50M = **1.98 ns/line (this loaded VM)**. All-time VM best: 48ms (run ×378) = 0.96 ns/line. Fast-VM typical: 50-56ms = 1.00-1.12 ns/line, clearing rank-18 bar (≤69ms, 1.38 ns/line).
 
 **STOP-FLOOR ×1629. Champion dp2_8s_fw_2560_32 unchanged. SUBMIT with `g++ -O3 -march=native`. Fast-VM best 48ms (run ×378) clears rank-18 bar by 30%+. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run ×1629 addendum — false PROMOTE reverted (dp2_8s_fw_t0_192_2048)
+
+run.sh (background, ran during ×1629) issued PROMOTE for dp2_8s_fw_t0_192_2048 (62ms/65ms vs champion 67ms/77ms in sweep). 12-sample interleaved head-to-head:
+- champion warm: 62/78/77/64/75/66/90/64/64/65/65ms → best=62ms, med=65ms, noise=28ms
+- cand warm: 62/62/63/62/63/64/74/62/63/62/64/67ms → best=62ms, med=63ms
+
+Δbest=0ms (tied), Δmedian=2ms — both within 28ms noise band. FALSE PROMOTE. NOT promoted. Champion dp2_8s_fw_2560_32 unchanged (identical false-PROMOTE pattern to runs ×114/115, ×219/220, ×251/252, ×1628, etc.; champion cold-start inflated champion median during sweep).
