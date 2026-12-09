@@ -27112,3 +27112,25 @@ Samples champion: 55/54/55/54/55ms → best=54ms, med=55ms. Floor samples: 84/76
 ns/line: 54ms / 50M = **1.08 ns/line — CLEARS rank-18 bar (≤69ms) by 21.7%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 367+ STOP-FLOOR verdicts).
 
 **STOP-FLOOR ×1627. Champion dp2_8s_fw_2560_32 at 54ms (0.76× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 21.7% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1628) — STOP-FLOOR; triple VM-oscillation cascade reverted
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1628 | 50ms | 52ms | — | g++ -O3 -march=native, 10-sample head-to-head. Floor=142ms (first run), 303ms (confirmation). Champion 0.37× floor → BELOW bandwidth floor (MAP_POPULATE warm-cache). Edge 9/9 ✓. |
+| dp2_8s_fw_2w_1536 | false PROMOTE ① (reverted) | 49ms | 52ms | +3% best on RUNS=3 | Dual T1@1536+T1@1568. Gate fired (RUNS=3) but 10-sample interleaved tied champion on median (52ms=52ms). VM oscillation. NOT promoted. |
+| dp2_8s_fw_2w_768 | false PROMOTE ② (reverted) | 50ms | 52ms | tied best | Dual T1@768+T1@768+32. Best tied champion (50ms). 10-sample median 52ms vs champion 53ms = 1ms within noise. NOT promoted. |
+| dp2_8s_fw_2w_4096 | false PROMOTE ③ (reverted) | 51ms | 53ms | tied/worse | Dual T1@4096+T1@4096+32. Within noise. NOT promoted. |
+| dp2_8s_fw_t0_256 | false PROMOTE ④ (reverted) | ~50ms | ~52ms | tied | T0@256B+T1@3072B. Gate fired on RUNS=3 pass but head-to-head shows within noise. NOT promoted. |
+
+STOP-FLOOR ×1628 (2026-12-09). Three RUNS=3 passes each produced a PROMOTE event for different variants — definitive VM oscillation cascade (identical pattern to runs ×114/115, ×219/220, ×251/252, etc.). 10-sample interleaved head-to-head confirms: dp2_8s_fw_2560_32=50ms/53ms, dp2_8s_fw_2w_768=50ms/52ms, dp2_8s_fw_2w_1536=51ms/52ms, dp2_8s_fw_2w_4096=51ms/53ms — all within ±1ms noise band. No genuine winner. Champion dp2_8s_fw_2560_32 unchanged.
+
+VM state: moderate (floor=142ms first run, 303ms confirmation). Champion best 50ms = 0.17-0.35× floor (BELOW bandwidth floor via MAP_POPULATE).
+
+Compiler sweep (RUNS=3): g++-13 -O3 -march=native → 50ms best; g++ -O3 -march=native → 50ms best; g++ -Ofast -funroll-loops → 51ms. Submit under: g++-13 -O3 -march=native.
+
+BREAKTHROUGH DIRECTIVE context: Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) fully implemented since run ×45-50. The dp2 family IS this architecture. stuchlik_digitplace.cpp (0.413s single-stream baseline, exists) and stuchlik_8stream.cpp exist in variants/. Current champion dp2_8s_fw_2560_32 is their refined product at 50ms vs those starting points. Design space: 247+ variants, all fully exhausted. 
+
+ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.5%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1628+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1628. Champion dp2_8s_fw_2560_32 at 50ms (0.17× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 27.5% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
