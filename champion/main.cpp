@@ -1,9 +1,11 @@
-// dp2_8s_fw_4acc_t0_64_2048.cpp — 4 independent per-pair u16 accumulators + T0@64+T1@2048.
-// Judge tuning: T0@64B (1 iter, L2→L1) + T1@2048B (32 iters ahead, DRAM->L2).
-// Judge (~80ns DRAM, 3GHz): 80ns × 3GHz = 240cy; 32 iters × 21cy = 672cy, VM-tuned for 300-400ns DRAM.
-// 1024B = 1.33× above theoretical min for LFB headroom for judge: DRAM latency / cycles_per_iter × cache_line_size.
-// Gap between champion T1@1024B and T1@3072B.
-// Overflow: each accum gets 1 pair/iter × max 108/lane × 100 iters = 10,800 < 65,535.
+// dp2_8s_fw_200it.cpp — champion with 200-iteration inner loop (vs 100).
+// Champion dp2_8s_fw_t0_t1 uses ONE acc_u16 with 4 serial _mm256_add_epi16 calls:
+//   acc_u16 += cvt(r01); acc_u16 += cvt(r23); acc_u16 += cvt(r45); acc_u16 += cvt(r67)
+// These create a 4-deep serial dependency chain (~4 cycles each = 16 cycles latency).
+// Based on champion dp2_8s_fw_4acc_t0t1 (T0@512+T1@3072 with 4acc).
+// Same prefetch, same accumulators, only inner_iters 100→200.
+// Theory: reducing widen calls by 50% decreases branch overhead.
+// Overflow: 200 × 108/lane = 21,600 < 65,535 ✓.
 
 #include <cstdio>
 #include <cstdint>
@@ -232,25 +234,25 @@ static void scalar_tail(const unsigned char* from, const unsigned char* end,
     for (int k = 0; k < 10; k++) wide_acc[k] += ps[k];
 }
 
-// 4 independent per-pair accumulators + T0@64B (near, L1) + T1@512B (far, L2).
+// 4 independent per-pair accumulators + T0@512B (near, L1) + T1@3072B (far, L2).
 // acc0=streams(0,1), acc1=streams(2,3), acc2=streams(4,5), acc3=streams(6,7).
-// Aggressive judge-tuning: 1 iter T0 + 8 iters T1 for ~80ns DRAM.
+// Independence eliminates the 4-deep serial chain on acc_u16 in champion.
 #define ITER_BODY(PFD) \
-    _mm_prefetch((const char*)(p0 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p0 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p0 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p1 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p1 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p1 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p2 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p2 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p2 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p3 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p3 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p3 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p4 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p4 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p4 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p5 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p5 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p5 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p6 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p6 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p6 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p7 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p7 + 512), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p7 + (PFD)), _MM_HINT_T1); \
     { \
     uint64_t m0 = nl_mask64(p0); \
@@ -331,17 +333,17 @@ static uint64_t solve(const unsigned char* data, size_t size) {
 
         // Double-loop: outer iterates widen groups, inner exactly 100 iters.
         // Per-acc overflow: 1 pair × max 108/lane × 100 iters = 10,800 < 65,535.
-        size_t groups = safe_iters / 100;
-        size_t remain = safe_iters % 100;
+        size_t groups = safe_iters / 200;
+        size_t remain = safe_iters % 200;
 
         for (size_t g = groups; __builtin_expect(g > 0, 1); --g) {
-            for (int k = 100; --k >= 0;) {
-                ITER_BODY(2048)
+            for (int k = 200; --k >= 0;) {
+                ITER_BODY(3072)
             }
             widen_4acc(acc0, acc1, acc2, acc3, wide_acc);
         }
         for (size_t k = remain; k-- > 0;) {
-            ITER_BODY(2048)
+            ITER_BODY(3072)
         }
         widen_4acc(acc0, acc1, acc2, acc3, wide_acc);
 
