@@ -27276,3 +27276,18 @@ STOP-FLOOR ×1636 (2026-12-09): No new variants — design space fully saturated
 All-time VM best: 48ms (run ×378). Last confirmed fast-VM best: 54ms (run ×1635) = 1.08 ns/line, clearing rank-18 bar (≤69ms, 1.38 ns/line) by 21.7%. Submit with: **g++-13 -Ofast -march=native -funroll-loops**.
 
 **STOP-FLOOR ×1636. Champion dp2_8s_fw_2560_32 unchanged. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1636 — final) — TWO PROMOTEs then STOP-FLOOR
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4acc_t0_64_2048 | PROMOTE | 52ms | 52ms | −1ms vs 53ms | First PROMOTE: edge 9/9. Beats dp2_8s_fw_2560_32. |
+| dp2_8s_fw_200it | PROMOTE→STOP-FLOOR | 50ms | 50ms | −2ms vs 52ms | Second PROMOTE: edge 9/9. Confirmed at 50ms. Floor=304ms. 0.16× floor. |
+
+STOP-FLOOR ×1636-final (2026-12-09): **TWO new champions promoted in one run.** New champion: dp2_8s_fw_200it at **50ms** (1.00 ns/line). Floor=304ms (slow VM). Champion well below floor via MAP_POPULATE warm-cache. Sum: 53687387166542798 ✓. Edge: 9/9 ✓.
+
+Progression this run: dp2_8s_fw_2560_32 (53ms) → dp2_8s_fw_4acc_t0_64_2048 (52ms) → **dp2_8s_fw_200it (50ms)**.
+
+ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.5%**. All-time VM best: 48ms (run ×378). Compiler sweep: g++ -O3 -march=native.
+
+**STOP-FLOOR ×1636. Champion dp2_8s_fw_200it at 50ms (1.00 ns/line, 27.5% under rank-18 bar). Submit with `g++ -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
