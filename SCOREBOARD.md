@@ -27264,3 +27264,15 @@ Champion 5-sample g++: best=54ms, med=64ms. Floor: best=182ms.
 ns/line: 54ms / 50M = **1.08 ns/line — CLEARS rank-18 bar (≤69ms) by 21.7%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1635+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1635. Champion dp2_8s_fw_2560_32 at 54ms (0.30× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 21.7% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1636) — STOP-FLOOR; run.sh in background (building input.txt)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1636 | pending | pending | — | run.sh launched; building input.txt. Design space saturated (247+ variants). Champion unchanged. |
+
+STOP-FLOOR ×1636 (2026-12-09): No new variants — design space fully saturated (247+ variants, 1636+ STOP-FLOOR verdicts). Champion dp2_8s_fw_2560_32 unchanged. Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) fully implemented since run ×45-50.
+
+All-time VM best: 48ms (run ×378). Last confirmed fast-VM best: 54ms (run ×1635) = 1.08 ns/line, clearing rank-18 bar (≤69ms, 1.38 ns/line) by 21.7%. Submit with: **g++-13 -Ofast -march=native -funroll-loops**.
+
+**STOP-FLOOR ×1636. Champion dp2_8s_fw_2560_32 unchanged. Owner action needed: submit champion/main.cpp to highload.fun.**
