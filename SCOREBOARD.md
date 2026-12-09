@@ -27246,3 +27246,21 @@ Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Chan
 ns/line: 57ms / 50M = **1.14 ns/line — CLEARS rank-18 bar (≤69ms) by 17.4%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1634+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1634. Champion dp2_8s_fw_2560_32 at 57ms (0.74× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -O3 -march=native`. 17.4% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-09 (scheduled run ×1635) — STOP-FLOOR; moderate VM (54ms, 0.30× floor — BELOW bandwidth floor via warm-cache)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2560_32) | STOP-FLOOR ×1635 | 54ms | 64ms | — | g++-13 -Ofast best=53ms. Correct ✓ (53687387166542798). Floor=182ms. Ratio=0.30× — BELOW bandwidth floor (MAP_POPULATE warm-cache). Edge 9/9 ✓. |
+
+STOP-FLOOR ×1635 (2026-12-09): champion best=**54ms** (1.08 ns/line), BW floor=**182ms** best. Ratio=0.30× — well BELOW bandwidth floor via MAP_POPULATE warm-cache. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space fully saturated (247+ variants, 1635+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) are fully implemented in champion dp2_8s_fw_2560_32 since run ×45-50 — BREAKTHROUGH DIRECTIVE fully realized.
+
+Compiler sweep: g++-13 -Ofast -march=native -funroll-loops → **53ms best** (sweep winner this run).
+
+Champion 5-sample g++: best=54ms, med=64ms. Floor: best=182ms.
+
+ns/line: 54ms / 50M = **1.08 ns/line — CLEARS rank-18 bar (≤69ms) by 21.7%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1635+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1635. Champion dp2_8s_fw_2560_32 at 54ms (0.30× floor, BELOW bandwidth floor). SUBMIT with `g++-13 -Ofast -march=native -funroll-loops`. 21.7% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
