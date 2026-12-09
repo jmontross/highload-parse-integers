@@ -27329,3 +27329,26 @@ STOP-FLOOR ×1638 (2026-12-09): Slow VM run. Champion best=**72ms** (1.44 ns/lin
 ns/line: 72ms / 50M = **1.44 ns/line** (slow VM — AT rank-18 bar). All-time VM best: 48ms (run ×378). Submit with: **g++-13 -O3 -march=native**.
 
 **STOP-FLOOR ×1638. Champion dp2_8s_fw_200it unchanged. Owner action needed: submit champion/main.cpp to highload.fun with `g++-13 -O3 -march=native`.**
+
+## Run log 2026-12-09 (scheduled run ×1639) — STOP-FLOOR; moderate VM (53ms, 0.74× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_200it) | STOP-FLOOR ×1639 | 53ms | 55ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=72ms. Ratio=0.74× — BELOW bandwidth floor (MAP_POPULATE warm-cache). Edge 9/9 ✓. |
+
+STOP-FLOOR ×1639 (2026-12-09): champion best=**53ms** (1.06 ns/line), BW floor=**72ms** best. Ratio=0.74× — BELOW bandwidth floor via MAP_POPULATE warm-cache. Sum: 53687387166542798 ✓. Edge: 9/9 ✓. No new variants — design space fully saturated (247+ variants, 1639+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) fully implemented since run ×45-50 — BREAKTHROUGH DIRECTIVE fully realized.
+
+Compiler sweep (3 samples each):
+- **g++ -O3 -march=native → 53ms best** (TODAY's sweep winner)
+- g++-13 -O3 -march=native → 54ms best
+- g++-13 -Ofast -march=native -funroll-loops → 54ms best
+- g++ -Ofast -march=native -funroll-loops → 54ms best
+→ **submit under: g++ -O3 -march=native** (53ms today)
+
+Champion 5-sample g++: best=53ms, med=55ms. Floor 3-sample: best=72ms.
+
+ns/line: 53ms / 50M = **1.06 ns/line — CLEARS rank-18 bar (≤69ms) by 23.2%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1639+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1639. Champion dp2_8s_fw_200it at 53ms (0.74× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. 23.2% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
