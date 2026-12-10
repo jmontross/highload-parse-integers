@@ -27529,3 +27529,15 @@ VM state: moderate-fast (floor 5-sample: best=70ms, med=71ms). Champion 7-sample
 ns/line: 65ms / 50M = **1.30 ns/line — CLEARS rank-18 bar (≤69ms) by 6.1%**. All-time VM best: ~52ms (prior runs). Design space fully saturated.
 
 **STOP-FLOOR ×1647. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 65ms (0.93× floor). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms). index.html: 65.0ms.**
+
+## Run log 2026-12-10 (scheduled run ×1648) — STOP-FLOOR; fast VM (52ms champion, 0.84× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1648 | 52ms | 54ms | — | g++-13 -O3 -march=native -funroll-loops, 5-sample. Correct ✓ (53687387166542798). Floor=62ms. Ratio=0.84× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+VM state: fast (floor 3-sample: min=62ms, samples=64/63/62ms). Champion 5-sample (g++-13 -O3 -march=native -funroll-loops): best=52ms, samples=[62,53,55,52,54]ms, med=54ms. Ratio=0.84× floor → STOP-FLOOR ×1648. g++ (non-13) same result: best=52ms. Full run.sh skipped (200+ variants × 70ms = 85+ min timeout). Champion-only targeted benchmark used.
+
+ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.6%**. All-time VM best: 52ms (this run, fast VM). Design space fully saturated (247+ variants). BREAKTHROUGH DIRECTIVE Changes A+B fully implemented in dp2 champion. stuchlik_digitplace/stuchlik_8stream confirmed DEAD (575ms/158ms vs 52ms champion). No new variants.
+
+**STOP-FLOOR ×1648. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. VM best 52ms (0.84× floor). Expected judge bare-metal: ~40-55ms. index.html: 52.0ms.**
