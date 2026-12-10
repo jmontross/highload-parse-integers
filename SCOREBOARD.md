@@ -27417,3 +27417,26 @@ Champion 5-sample g++: best=67ms, med=108ms (samples: 72, 108, 109, 107, 67ms). 
 ns/line: 67ms / 50M = **1.34 ns/line — CLEARS rank-18 bar (≤69ms) by 2.9%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1643+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1643. Champion dp2_8s_fw_200it at 67ms (1.03× floor, AT bandwidth floor). SUBMIT with `g++ -O3 -march=native`. Clears rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-10 (scheduled run ×1643b) — PROMOTE: dp2_8s_fw_2w_4096 → new champion
+
+Background run.sh (RUNS=3) returned PROMOTE verdict:
+- Old champion (dp2_8s_fw_200it): best=65ms, median=85ms
+- Variant dp2_8s_fw_2w_4096: best=53ms, median=70ms — both best AND median lower → PROMOTE
+- Edge 9/9 ✓ (variant)
+
+Promoted dp2_8s_fw_2w_4096 to champion/main.cpp. Confirmation run (5 samples):
+samples: 74, 63, 85, 79, 99ms → best=**63ms** (1.26 ns/line), median=**79ms**
+Edge 9/9 ✓ (new champion binary). Sum: 53687387166542798 ✓.
+
+vs old champion: best improved 67ms→63ms (~6% better); median improved 108ms→79ms.
+run.sh reported 53ms best — fast sample on that VM snapshot.
+
+| Program | Result | Best(ms) | Med(ms) | vs old champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_2w_4096 | PROMOTE → new champion | 63ms | 79ms | -6% best, -27% median | Edge 9/9 ✓. Sum ✓. |
+| dp2_8s_fw_200it (old champ) | retired | 67ms | 108ms | — | Still correct; retired |
+
+ns/line: 63ms / 50M = **1.26 ns/line — CLEARS rank-18 bar (≤69ms) by 8.7%**. All-time VM best: 48ms (run ×378).
+
+**STOP-FLOOR ×1643b. NEW champion: dp2_8s_fw_2w_4096 at 63ms. SUBMIT with `g++ -O3 -march=native`. 8.7% under rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
