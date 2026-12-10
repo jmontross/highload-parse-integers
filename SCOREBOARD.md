@@ -27494,3 +27494,25 @@ ns/line: 76ms / 50M = **1.52 ns/line**. All-time VM best: 48ms (run ×378). Desi
 Compiler sweep (from run.sh): g++ -O3 -march=native → 82ms best.
 
 **PROMOTE ×1645. NEW champion: dp2_8s_fw_4acc_t0_64_1536 at 76ms confirm best / 94ms confirm median. SUBMIT with `g++ -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-10 (scheduled run ×1646) — STOP-FLOOR; moderate-fast VM (62ms champion, ~0.90× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1646 | 0.062 | 0.067 | — | Moderate-fast VM (floor min=0.065s med=0.069s, 7-sample). Ratio≈0.95× floor → STOP-FLOOR. Correct ✓ (53687387166542798). Edge 9/9. |
+
+VM state: moderate-fast (floor 7-sample: min=0.065s med=0.069s). Champion 10-sample (g++ -O3 -march=native): best=0.062s med=0.067s. Champion beats/matches bandwidth floor (mmap MAP_POPULATE pre-fault effect). STOP-FLOOR ×1646.
+
+Git fix (run ×1646): HEAD was detached at cf2ab4c (35 commits ahead of origin/main). Fixed by fast-forwarding main to cf2ab4c and pushing. All prior orphan runs (×1627–×1645) now on origin/main with correct champion dp2_8s_fw_4acc_t0_64_1536.
+
+Also benchmarked dp2_8s_fw_200it (min=0.059s, med=0.095s — high variance) and dp2_8s_fw_2560_32 (min=0.051s, med=0.085s — also high variance) in 3-way interleaved. dp2_8s_fw_4acc_t0_64_1536 has the most consistent median (0.067s). Design space fully saturated.
+
+Compiler sweep (3-sample best):
+- g++ -O3 -march=native → 0.066s best
+- g++ -Ofast -march=native -funroll-loops → not recorded
+- g++-13 -O3 -march=native → **0.061s best** (**BEST**)
+- clang++ -O3 -march=native → 0.065s best
+
+ns/line: 0.062s / 50M = 1.24 ns/line (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar on this VM. index.html: 62.0ms — CLEARS rank-18 bar (62.0ms ≤ 69.3ms).
+
+**STOP-FLOOR ×1646. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 0.062s (~0.95× floor). Expected judge bare-metal: ~50-65ms (CLEARS rank-18 bar ≤69.3ms). index.html: 62.0ms.**
