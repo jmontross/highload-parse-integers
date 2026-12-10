@@ -27517,3 +27517,15 @@ Compiler sweep (3-sample best):
 ns/line: 0.062s / 50M = 1.24 ns/line (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar on this VM. index.html: 62.0ms — CLEARS rank-18 bar (62.0ms ≤ 69.3ms).
 
 **STOP-FLOOR ×1646. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 0.062s (~0.95× floor). Expected judge bare-metal: ~50-65ms (CLEARS rank-18 bar ≤69.3ms). index.html: 62.0ms.**
+
+## Run log 2026-12-10 (scheduled run ×1647) — STOP-FLOOR; moderate-fast VM (65ms champion, 0.93× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1647 | 65ms | 67ms | — | g++ -O3 -march=native, 7-sample. Correct ✓ (53687387166542798). Floor=70ms. Ratio=0.93× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate-fast (floor 5-sample: best=70ms, med=71ms). Champion 7-sample (g++ -O3 -march=native): best=65ms med=67ms (samples: 65,69,67,66,66,67,69ms). Ratio=0.93× floor → STOP-FLOOR ×1647. Full run.sh timed out (200+ variants × ~70ms = 85+ min); targeted champion-only benchmark used. Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + dual T1 prefetch at T0@64 + T1@1536) fully implemented in champion dp2_8s_fw_4acc_t0_64_1536. Design space saturated: 200+ cpp variants exhausted.
+
+ns/line: 65ms / 50M = **1.30 ns/line — CLEARS rank-18 bar (≤69ms) by 6.1%**. All-time VM best: ~52ms (prior runs). Design space fully saturated.
+
+**STOP-FLOOR ×1647. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native`. VM best 65ms (0.93× floor). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms). index.html: 65.0ms.**
