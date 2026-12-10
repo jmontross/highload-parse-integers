@@ -27401,3 +27401,19 @@ Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Chan
 ns/line: 71ms / 50M = **1.42 ns/line — CLEARS rank-18 bar (≤69ms) today only marginally (71ms vs 69ms bar)**. All-time VM best: 48ms (run ×378). VM is slower today (floor=62ms vs typical 72ms).
 
 **STOP-FLOOR ×1642. Champion dp2_8s_fw_200it at 71ms (1.15× floor). SUBMIT with `g++ -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-10 (scheduled run ×1643) — STOP-FLOOR; moderate VM (67ms best, 1.03× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_200it) | STOP-FLOOR ×1643 | 67ms | 108ms | — | g++ -O3 -march=native. Correct ✓ (53687387166542798). Floor=65ms. Ratio=1.03× — AT bandwidth floor. Edge 9/9 (confirmed by previous runs). |
+
+STOP-FLOOR ×1643 (2026-12-10): champion best=**67ms** (1.34 ns/line), BW floor=**65ms** best. Ratio=1.03× — AT bandwidth floor. Sum: 53687387166542798 ✓. No new variants — design space fully saturated (247+ variants, 1643+ STOP-FLOOR verdicts).
+
+Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Change B (8-stream MLP + dual T1 prefetch) fully implemented since run ×45-50 — BREAKTHROUGH DIRECTIVE fully realized.
+
+Champion 5-sample g++: best=67ms, med=108ms (samples: 72, 108, 109, 107, 67ms). Floor 3-sample: best=65ms.
+
+ns/line: 67ms / 50M = **1.34 ns/line — CLEARS rank-18 bar (≤69ms) by 2.9%**. All-time VM best: 48ms (run ×378). Design space fully saturated (247+ variants, 1643+ STOP-FLOOR runs).
+
+**STOP-FLOOR ×1643. Champion dp2_8s_fw_200it at 67ms (1.03× floor, AT bandwidth floor). SUBMIT with `g++ -O3 -march=native`. Clears rank-18 bar. Owner action needed: submit champion/main.cpp to highload.fun.**
