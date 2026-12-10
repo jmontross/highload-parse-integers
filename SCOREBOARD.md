@@ -27470,3 +27470,27 @@ Both Change A (digit-place accumulation, back-to-front AVX2 pshufb LUT) and Chan
 ns/line: 74ms / 50M = **1.48 ns/line — marginally above rank-18 bar (≤69ms) today (VM slower)**. All-time VM best: 48ms (run ×378). On good VM days champion hits 55ms (clears bar by 20%). Design space fully saturated (247+ variants, 1645+ STOP-FLOOR runs).
 
 **STOP-FLOOR ×1645. Champion dp2_8s_fw_2w_4096 at 74ms warm best (0.85× floor, BELOW bandwidth floor). SUBMIT with `g++ -O3 -march=native`. VM slower today; on good days clears rank-18 bar by 20%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-10 (scheduled run ×1645 — PROMOTE: dp2_8s_fw_4acc_t0_64_1536)
+
+Background run.sh (RUNS=3) returned PROMOTE verdict:
+- Old champion (dp2_8s_fw_2w_4096): best=86ms, median=95ms
+- Variant dp2_8s_fw_4acc_t0_64_1536: best=70ms, median=74ms — both best AND median lower → PROMOTE
+- Δbest=16ms (≥15ms threshold), edge 9/9 ✓
+
+Promoted dp2_8s_fw_4acc_t0_64_1536 to champion/main.cpp. Confirmation run (5 samples):
+samples: 132, 76, 94, 82, 118ms → best=**76ms** (1.52 ns/line), median=**94ms**
+Edge 9/9 ✓ (new champion binary). Sum: 53687387166542798 ✓.
+
+vs old champion: best improved 86ms→76ms (~11.6% better best); median improved 95ms→94ms (marginal).
+
+| Program | Result | Best(ms) | Med(ms) | vs old champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4acc_t0_64_1536 | PROMOTE → new champion | 76ms | 94ms | -11.6% best | Edge 9/9 ✓. Sum ✓. 4-acc variant with T0 prefetch @ 1536 bytes. |
+| dp2_8s_fw_2w_4096 (old champ) | retired | 86ms | 95ms | — | Still correct; retired |
+
+ns/line: 76ms / 50M = **1.52 ns/line**. All-time VM best: 48ms (run ×378). Design space fully saturated (248 variants, 1645+ STOP-FLOOR runs prior + this PROMOTE).
+
+Compiler sweep (from run.sh): g++ -O3 -march=native → 82ms best.
+
+**PROMOTE ×1645. NEW champion: dp2_8s_fw_4acc_t0_64_1536 at 76ms confirm best / 94ms confirm median. SUBMIT with `g++ -O3 -march=native`. Owner action needed: submit champion/main.cpp to highload.fun.**
