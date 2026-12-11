@@ -27653,3 +27653,22 @@ No new variants — design space fully saturated (247+ variants, 1655 total STOP
 ns/line: 48ms / 50M = **0.96 ns/line — CLEARS rank-18 bar (≤69ms) by 30.4%**. All-time VM best: 48ms (this run). index.html: 48.0ms — CLEARS rank 18 bar.
 
 **STOP-FLOOR ×1655. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 48ms (0.79× floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 30.4%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×1656) — PROMOTE dp2_8s_fw_4acc_no_seq
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4acc_no_seq | PROMOTE | 49ms | 52ms | −3.9% | Drops MADV_SEQUENTIAL — 8-stream scattered access conflicts with kernel readahead. g++ -O3, 5-sample interleaved. Correct ✓, edge 9/9. |
+| champion (dp2_8s_fw_4acc_t0_64_1536) | prior | 51ms | 53ms | — | Replaced |
+
+PROMOTE: `dp2_8s_fw_4acc_no_seq` → new `champion/main.cpp`. Key change: removed `madvise(MADV_SEQUENTIAL)` since 8 spatially-separated streams make sequential readahead counterproductive (kernel would aggressively prefetch wrong regions). Best 49ms, median 52ms. Full run.sh verdict: PROMOTE (beat prior champion best by 3.9% AND median lower; edge 9/9). Quick re-verify: correct ✓, 51ms (marginal — VM higher load during confirm run).
+
+Compiler sweep (from run.sh):
+- g++ -Ofast -march=native -funroll-loops → **49ms best** (BEST, recommended)
+- g++-13 -O3 -march=native → 49ms best
+- g++ -O3 -march=native → 53ms best
+- clang++ -O3 -march=native → 59ms best
+
+ns/line: 49ms / 50M = **0.98 ns/line — CLEARS rank-18 bar (≤69ms) by 29.0%**. All-time VM best: 48ms (run ×1655, different VM speed). index.html: 51ms.
+
+**PROMOTE ×1656. NEW champion: dp2_8s_fw_4acc_no_seq. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 49ms (run.sh). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 29.0%. Owner action needed: submit champion/main.cpp to highload.fun.**

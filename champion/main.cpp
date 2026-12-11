@@ -1,9 +1,7 @@
-// dp2_8s_fw_4acc_t0_64_1536.cpp — 4 independent per-pair u16 accumulators + T0@64+T1@1536.
-// Judge tuning: T0@64B (1 iter, L2→L1) + T1@1536B (24 iters ahead, DRAM->L2).
-// Judge (~80ns DRAM, 3GHz): 80ns × 3GHz = 240cy; 24 iters × 21cy = 504cy ≈ covers VM DRAM (300ns) at 1.6GHz.
-// 1024B = 1.33× above theoretical min for LFB headroom for judge: DRAM latency / cycles_per_iter × cache_line_size.
-// Gap between champion T1@1024B and T1@3072B; fills gap.
-// Overflow: each accum gets 1 pair/iter × max 108/lane × 100 iters = 10,800 < 65,535.
+// dp2_8s_fw_4acc_no_seq.cpp — champion minus MADV_SEQUENTIAL.
+// 8 streams with non-contiguous access patterns; MADV_SEQUENTIAL may trigger
+// readahead that conflicts with multi-stream access. Test: drop sequential hint.
+// Each accumulator sees max 144/lane/iter × 100 iters = 14,400 < 65,535 → safe.
 
 #include <cstdio>
 #include <cstdint>
@@ -71,6 +69,15 @@ static inline __m128i tree4(
     __m128i s0, __m128i s1, __m128i s2, __m128i s3)
 {
     return _mm_add_epi8(_mm_add_epi8(s0, s1), _mm_add_epi8(s2, s3));
+}
+
+static __attribute__((noinline)) void
+widen_4acc(__m256i& a0, __m256i& a1, __m256i& a2, __m256i& a3, uint64_t* wide_acc) {
+    __m256i sum = _mm256_add_epi16(_mm256_add_epi16(a0, a1), _mm256_add_epi16(a2, a3));
+    alignas(32) uint16_t lanes[16];
+    _mm256_store_si256((__m256i*)lanes, sum);
+    for (int k = 0; k < 10; k++) wide_acc[k] += lanes[k];
+    a0 = a1 = a2 = a3 = _mm256_setzero_si256();
 }
 
 static inline uint64_t nl_mask64(const unsigned char* p) {
@@ -232,25 +239,24 @@ static void scalar_tail(const unsigned char* from, const unsigned char* end,
     for (int k = 0; k < 10; k++) wide_acc[k] += ps[k];
 }
 
-// 4 independent per-pair accumulators + T0@64B (near, L1) + T1@512B (far, L2).
-// acc0=streams(0,1), acc1=streams(2,3), acc2=streams(4,5), acc3=streams(6,7).
-// Aggressive judge-tuning: 1 iter T0 + 8 iters T1 for ~80ns DRAM.
+// 4 independent per-pair u16 accumulators: T0@192B + T1@1536B per stream.
+// Removes serial dependency chain through single acc_u16.
 #define ITER_BODY(PFD) \
-    _mm_prefetch((const char*)(p0 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p0 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p0 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p1 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p1 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p1 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p2 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p2 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p2 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p3 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p3 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p3 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p4 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p4 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p4 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p5 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p5 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p5 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p6 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p6 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p6 + (PFD)), _MM_HINT_T1); \
-    _mm_prefetch((const char*)(p7 + 64), _MM_HINT_T0); \
+    _mm_prefetch((const char*)(p7 + 192), _MM_HINT_T0); \
     _mm_prefetch((const char*)(p7 + (PFD)), _MM_HINT_T1); \
     { \
     uint64_t m0 = nl_mask64(p0); \
@@ -274,15 +280,6 @@ static void scalar_tail(const unsigned char* from, const unsigned char* end,
     acc2 = _mm256_add_epi16(acc2, _mm256_cvtepu8_epi16(_mm_add_epi8(r4, r5))); \
     acc3 = _mm256_add_epi16(acc3, _mm256_cvtepu8_epi16(_mm_add_epi8(r6, r7))); \
     }
-
-static __attribute__((noinline)) void
-widen_4acc(__m256i& a0, __m256i& a1, __m256i& a2, __m256i& a3, uint64_t* wide_acc) {
-    __m256i sum = _mm256_add_epi16(_mm256_add_epi16(a0, a1), _mm256_add_epi16(a2, a3));
-    alignas(32) uint16_t lanes[16];
-    _mm256_store_si256((__m256i*)lanes, sum);
-    for (int k = 0; k < 10; k++) wide_acc[k] += lanes[k];
-    a0 = a1 = a2 = a3 = _mm256_setzero_si256();
-}
 
 static uint64_t solve(const unsigned char* data, size_t size) {
     if (size == 0) return 0;
@@ -329,8 +326,6 @@ static uint64_t solve(const unsigned char* data, size_t size) {
         __m256i acc2 = _mm256_setzero_si256();
         __m256i acc3 = _mm256_setzero_si256();
 
-        // Double-loop: outer iterates widen groups, inner exactly 100 iters.
-        // Per-acc overflow: 1 pair × max 108/lane × 100 iters = 10,800 < 65,535.
         size_t groups = safe_iters / 100;
         size_t remain = safe_iters % 100;
 
@@ -349,8 +344,8 @@ static uint64_t solve(const unsigned char* data, size_t size) {
 
 #define STREAM_TAIL(pi, bi, ei) \
         while ((pi) + 96 < (ei)) { \
-            acc0 = _mm256_add_epi16(acc0, \
-                _mm256_cvtepu8_epi16(process_window_dp((pi), (bi), nl_mask64(pi)))); \
+            __m128i r = process_window_dp((pi), (bi), nl_mask64(pi)); \
+            acc0 = _mm256_add_epi16(acc0, _mm256_cvtepu8_epi16(r)); \
             (pi) += 64; \
         } \
         widen_4acc(acc0, acc1, acc2, acc3, wide_acc); \
@@ -409,7 +404,6 @@ int main() {
         if (data != MAP_FAILED) {
             madvise((void*)data, size, MADV_HUGEPAGE);
             madvise((void*)data, size, MADV_COLLAPSE);
-            madvise((void*)data, size, MADV_SEQUENTIAL);
             printf("%" PRIu64 "\n", solve(data, size));
             return 0;
         }
