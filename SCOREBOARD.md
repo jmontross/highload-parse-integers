@@ -27541,3 +27541,22 @@ VM state: fast (floor 3-sample: min=62ms, samples=64/63/62ms). Champion 5-sample
 ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.6%**. All-time VM best: 52ms (this run, fast VM). Design space fully saturated (247+ variants). BREAKTHROUGH DIRECTIVE Changes A+B fully implemented in dp2 champion. stuchlik_digitplace/stuchlik_8stream confirmed DEAD (575ms/158ms vs 52ms champion). No new variants.
 
 **STOP-FLOOR ×1648. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++-13 -O3 -march=native -funroll-loops`. VM best 52ms (0.84× floor). Expected judge bare-metal: ~40-55ms. index.html: 52.0ms.**
+
+## Run log 2026-12-11 (scheduled run ×1649) — STOP-FLOOR; fast VM (50ms champion, 0.82× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1649 | 50ms | 52ms | — | g++ -O3 -march=native, 7-sample. Correct ✓ (53687387166542798). Floor=61ms. Ratio=0.82× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+VM state: fast (floor 3-sample: 63/61/61ms, best=61ms). Champion 7-sample (g++ -O3 -march=native): 51/50/51/52/52/53/53ms → best=50ms, median=52ms. Ratio=0.82× floor → STOP-FLOOR ×1649.
+
+Compiler sweep:
+- g++ -O3 -march=native → **50ms best** (BEST, recommended)
+- g++-13 -O3 -march=native → 50ms best (same)
+- clang++ -O3 -march=native → 58ms best
+
+No new variants — design space fully saturated (247+ variants, 1649+ STOP-FLOOR). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_1536 since run ×45-50.
+
+ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.7%**. All-time VM best: 50ms (this run, fast VM). index.html: 50.0ms — CLEARS rank 18 bar.
+
+**STOP-FLOOR ×1649. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 50ms (0.82× floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 27.7%. Owner action needed: submit champion/main.cpp to highload.fun.**
