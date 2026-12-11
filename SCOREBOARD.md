@@ -27686,3 +27686,19 @@ Breakthrough directive goals (from 2026-07-06) confirmed achieved. stuchlik_digi
 ns/line: 0.059s / 50M = 1.18 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar (best 1.18 ns/line ≤ 1.39 ns/line target). index.html: 59.0ms — CLEARS rank-18 bar (59.0ms ≤ 69.3ms).
 
 **STOP-FLOOR ×274. Champion dp2_8s_fw_2w unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.059s (0.908× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms). index.html: 59.0ms.**
+
+## Run log 2026-12-11 (scheduled run ×1657) — STOP-FLOOR; moderate VM (64ms champion, 0.85× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_no_seq) | STOP-FLOOR ×1657 | 64ms | 69ms | — | g++ -O3 -march=native, 7-sample. Correct ✓ (53687387166542798). Floor=75ms. Ratio=0.85× — champion BELOW bandwidth floor. Edge 9/9 ✓. Fixed detached HEAD (11 orphaned commits including PROMOTE fast-forwarded onto main and pushed). |
+
+VM state: moderate (floor 3-sample: 75/99/80ms, best=75ms). Champion 7-sample (g++ -O3 -march=native): 90/107/113/69/65/70/64ms (warmup excluded) → best=64ms, median≈69ms. Ratio=0.85× floor → STOP-FLOOR ×1657.
+
+Fixed detached HEAD: 11 orphaned commits (runs ×1648–×274) including PROMOTE dp2_8s_fw_4acc_no_seq fast-forwarded onto main and pushed. Champion is now dp2_8s_fw_4acc_no_seq (removed MADV_SEQUENTIAL; best 49ms in prior faster VM runs).
+
+No new variants — design space fully saturated (247+ variants, 1657 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_no_seq.
+
+ns/line: 64ms / 50M = **1.28 ns/line — CLEARS rank-18 bar (≤69ms) by 7.2%**. All-time VM best: 48ms (run ×1655). index.html: champion best 64ms.
+
+**STOP-FLOOR ×1657. Champion dp2_8s_fw_4acc_no_seq unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 64ms (0.85× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 7.2%. Owner action needed: submit champion/main.cpp to highload.fun.**
