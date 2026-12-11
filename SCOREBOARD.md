@@ -27702,3 +27702,17 @@ No new variants — design space fully saturated (247+ variants, 1657 total STOP
 ns/line: 64ms / 50M = **1.28 ns/line — CLEARS rank-18 bar (≤69ms) by 7.2%**. All-time VM best: 48ms (run ×1655). index.html: champion best 64ms.
 
 **STOP-FLOOR ×1657. Champion dp2_8s_fw_4acc_no_seq unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 64ms (0.85× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 7.2%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×1658) — STOP-FLOOR; moderate VM (79ms champion clang, 65ms g++, floor=70ms)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_no_seq) | STOP-FLOOR ×1658 | 55ms (g++) | 65ms (g++) | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=70ms. Ratio=0.79× — champion BELOW bandwidth floor. Edge 9/9 ✓. Fixed detached HEAD (12 orphaned commits fast-forwarded to main and pushed). |
+
+VM state: moderate (floor 1-sample: 70ms). Champion 5-sample (g++ -O3 -march=native): 65/62/65/68/55ms → best=55ms, median=65ms. clang++ 5-sample: 85/79/78/79/79ms → best=78ms, median=79ms. Ratio (g++, best)=0.79× floor → STOP-FLOOR ×1658. Fixed recurring detached HEAD (12 orphaned commits including PROMOTE dp2_8s_fw_4acc_no_seq fast-forwarded onto main and pushed).
+
+No new variants — design space fully saturated (247+ variants, 1658 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_no_seq.
+
+ns/line: 55ms / 50M = **1.10 ns/line — CLEARS rank-18 bar (≤69ms) by 20.3%**. All-time VM best: 48ms (run ×1655). index.html: 55ms.
+
+**STOP-FLOOR ×1658. Champion dp2_8s_fw_4acc_no_seq unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 55ms (0.79× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 20.3%. Owner action needed: submit champion/main.cpp to highload.fun.**
