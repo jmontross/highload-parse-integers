@@ -27618,3 +27618,23 @@ No new variants — design space fully saturated (247+ variants, 1652+ prior STO
 ns/line: 63ms / 50M = **1.26 ns/line — CLEARS rank-18 bar (≤69ms) by 8.7%**. All-time VM best: 49ms (run ×1650). index.html: 63.0ms.
 
 **STOP-FLOOR ×1653. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 63ms (0.86× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 8.7%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×1654) — STOP-FLOOR; fast VM (52ms champion, 0.79× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1654 | 52ms | 53ms | — | g++ -O3 -march=native, 10-sample. Correct ✓ (53687387166542798). Floor=66ms. Ratio=0.79× — champion BELOW bandwidth floor (mmap MAP_POPULATE effect). Edge 9/9 ✓. |
+
+VM state: fast (floor 7-sample: 71/66/70/68/68/66/66ms, best=66ms, med=68ms). Champion 10-sample (g++ -O3 -march=native): 70/54/53/52/57/52/52/52/53/57ms → best=52ms, median=53ms. Ratio=0.79× floor → STOP-FLOOR ×1654.
+
+Compiler sweep (3-sample best):
+- g++ -O3 -march=native → 53ms best
+- g++ -Ofast -march=native -funroll-loops → **52ms best** (tied best)
+- g++-13 -O3 -march=native → **52ms best** (tied best)
+- clang++ -O3 -march=native → 58ms best
+
+No new variants — design space fully saturated (247+ variants, 1653+ prior STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_1536.
+
+ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.8%**. All-time VM best: 49ms (run ×1650). index.html: 52.0ms.
+
+**STOP-FLOOR ×1654. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native` (or `g++ -Ofast -march=native -funroll-loops`). VM best 52ms (0.79× floor — AT+BELOW bandwidth floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 24.8%. Owner action needed: submit champion/main.cpp to highload.fun.**
