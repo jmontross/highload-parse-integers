@@ -27639,3 +27639,17 @@ No new variants — design space fully saturated (247+ variants, 1653+ prior STO
 ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.8%**. All-time VM best: 49ms (run ×1650). index.html: 52.0ms.
 
 **STOP-FLOOR ×1654. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native` (or `g++ -Ofast -march=native -funroll-loops`). VM best 52ms (0.79× floor — AT+BELOW bandwidth floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 24.8%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×1655) — STOP-FLOOR; moderate-fast VM (48ms champion, 0.79× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1655 | 48ms | 50ms | — | g++ -O3 -march=native, 5-sample. Correct ✓ (53687387166542798). Floor=61ms. Ratio=0.79× — champion BELOW bandwidth floor. Edge 9/9 ✓. Fixed detached HEAD (8 orphaned commits fast-forwarded to main and pushed). |
+
+VM state: moderate-fast (floor 3-sample: 63/62/61ms, best=61ms). Champion 5-sample (g++ -O3 -march=native): 49/50/48/51/51ms → best=48ms, median=50ms. clang++ best=55ms. Ratio=0.79× floor → STOP-FLOOR ×1655. Fixed recurring detached HEAD (committed orphaned runs ×1648–×1654 fast-forwarded onto main and pushed).
+
+No new variants — design space fully saturated (247+ variants, 1655 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_1536 since run ×45-50.
+
+ns/line: 48ms / 50M = **0.96 ns/line — CLEARS rank-18 bar (≤69ms) by 30.4%**. All-time VM best: 48ms (this run). index.html: 48.0ms — CLEARS rank 18 bar.
+
+**STOP-FLOOR ×1655. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 48ms (0.79× floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 30.4%. Owner action needed: submit champion/main.cpp to highload.fun.**
