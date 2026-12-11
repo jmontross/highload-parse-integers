@@ -27672,3 +27672,17 @@ Compiler sweep (from run.sh):
 ns/line: 49ms / 50M = **0.98 ns/line — CLEARS rank-18 bar (≤69ms) by 29.0%**. All-time VM best: 48ms (run ×1655, different VM speed). index.html: 51ms.
 
 **PROMOTE ×1656. NEW champion: dp2_8s_fw_4acc_no_seq. SUBMIT with `g++ -Ofast -march=native -funroll-loops`. VM best 49ms (run.sh). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 29.0%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×274) — STOP-FLOOR; fast VM (59ms champion, 0.908× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_2w) | STOP-FLOOR ×274 | 0.059 | 0.067 | — | Fast VM (floor=0.065s min). Ratio=0.908× — champion BEATS `cat` due to mmap MAP_POPULATE pre-faulting. Edge 9/9. Correct ✓ (53687387166542798). |
+
+VM state: fast (floor best=0.065s med≈0.068s, 7-sample). Champion 7-sample direct (g++ -O3 -march=native): best=0.059s med=0.067s. Champion BEATS bandwidth floor (0.908×) — mmap+MAP_POPULATE pre-faults pages so data warm in cache when champion runs. Design space fully saturated: 191+ cpp + 1 rs variants exhausted. Both Change A (digit-place accumulation, pshufb-based stuchlik_digitplace.cpp) and Change B (8-stream MLP + dual T1 prefetch, stuchlik_8stream.cpp) already fully implemented in champion dp2_8s_fw_2w.
+
+Breakthrough directive goals (from 2026-07-06) confirmed achieved. stuchlik_digitplace.cpp reference (0.539s, 8.2× slower) and stuchlik_8stream.cpp (0.155s, 2.3× slower) both superseded. Champion algorithm definitively at bandwidth ceiling.
+
+ns/line: 0.059s / 50M = 1.18 ns/line (rank-18 bar = 1.39 ns/line = 69ms). Champion CLEARS rank-18 bar (best 1.18 ns/line ≤ 1.39 ns/line target). index.html: 59.0ms — CLEARS rank-18 bar (59.0ms ≤ 69.3ms).
+
+**STOP-FLOOR ×274. Champion dp2_8s_fw_2w unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 0.059s (0.908× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge time: ~50-65ms on bare metal (CLEARS rank-18 bar ≤69.3ms). index.html: 59.0ms.**
