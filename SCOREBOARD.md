@@ -27588,3 +27588,19 @@ No new variants — design space fully saturated (247+ variants, 1650+ prior STO
 ns/line: 50ms / 50M = **1.00 ns/line — CLEARS rank-18 bar (≤69ms) by 27.7%**. All-time VM best: 49ms (run ×1650). index.html: 50.0ms — CLEARS rank 18 bar.
 
 **STOP-FLOOR ×1651. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 50ms (0.96× floor). Expected judge bare-metal: ~40-55ms. CLEARS rank-18 bar (≤69.3ms) by 27.7%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-11 (scheduled run ×1652) — STOP-FLOOR; moderate VM (58ms champion, 0.82× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_1536) | STOP-FLOOR ×1652 | 58ms | 68ms | — | g++ -O3 -march=native, 7-sample. Correct ✓ (53687387166542798). Floor=71ms. Ratio=0.82× — champion BELOW bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate (floor 3-sample: 71/73/81ms, best=71ms). Champion 7-sample (g++ -O3 -march=native): 172/65/60/72/58/71/68ms (warmup excluded) → best=58ms, median≈68ms. Ratio=0.82× floor → STOP-FLOOR ×1652. g++-13: best=56ms. clang++: best=70ms (slower).
+
+Fixed detached HEAD again: 4 orphaned commits (runs ×1648–×1651) fast-forwarded onto main and pushed.
+
+No new variants — design space fully saturated (247+ variants, 1652 STOP-FLOOR total). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@1536 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_1536.
+
+ns/line: 58ms / 50M = **1.16 ns/line — CLEARS rank-18 bar (≤69ms) by 16.1%**. All-time VM best: 49ms (run ×1650). index.html unchanged (50ms prior run).
+
+**STOP-FLOOR ×1652. Champion dp2_8s_fw_4acc_t0_64_1536 unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 58ms (0.82× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 16.1%. Owner action needed: submit champion/main.cpp to highload.fun.**
