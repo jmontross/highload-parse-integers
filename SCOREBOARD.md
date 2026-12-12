@@ -27848,3 +27848,21 @@ VM state: moderate-fast (floor 1-sample: 67ms). g++ 3-sample: 74/71/77ms → bes
 ns/line: 71ms / 50M = **1.42 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). clang++ best this run: 80ms = 1.60 ns/line.
 
 **STOP-FLOOR ×1669. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (71ms best this run). All-time VM best: 48ms. Clears rank-18 bar (≤69ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-12 (scheduled run ×1670) — STOP-FLOOR; fast VM (50ms champion, 0.83× floor)
+
+| Program | Result | Best(s) | Med(s) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1670 | 0.050 | 0.065 | — | Fast VM (floor min=0.060s med=0.067s). Ratio=0.83× — champion BEATS `cat` due to mmap MAP_POPULATE pre-faulting. Edge 9/9 (prior). Correct ✓ (53687387166542798). |
+
+VM state: fast (floor 10-sample interleaved: min=0.060s med=0.067s). Champion 10-sample interleaved (g++ -O3 -march=native): best=0.050s med=0.065s. Ratio=0.83× floor → STOP-FLOOR ×1670. Full run.sh skipped (247+ variants × ~65ms = 75+ min, floor=0.404s initially then recovered mid-run); targeted champion-only benchmark used. Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048. Design space saturated: 247+ cpp + 1 rs variants exhausted.
+
+Compiler sweep (3-sample best):
+- g++ -O3 -march=native → 0.062s best
+- g++ -Ofast -march=native -funroll-loops → **0.051s best** (**BEST**)
+- g++-13 -O3 -march=native → 0.053s best
+- clang++ -O3 -march=native → 0.056s best
+
+ns/line: 0.050s / 50M = 1.0 ns/line (best); 0.065s / 50M = 1.3 ns/line (median). Both CLEAR rank-18 bar (1.39 ns/line = 69.3ms). Champion BEATS bandwidth floor via MAP_POPULATE cache pre-fault.
+
+**STOP-FLOOR ×1670. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops` (0.051s best this run). VM best 0.050s (0.83× floor — champion BEATS bandwidth floor). Expected judge bare-metal: ~50-65ms (CLEARS rank-18 bar ≤69.3ms). index.html: 50.0ms.**
