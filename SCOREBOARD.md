@@ -27836,3 +27836,15 @@ VM state: moderate (floor 1-sample: 93ms). Champion 3-sample (clang++ -O3 -march
 ns/line: 72ms / 50M = **1.44 ns/line — AT rank-18 bar (≤69ms) within VM noise**. All-time VM best: 48ms (run ×1655). index.html: 72ms.
 
 **STOP-FLOOR ×1668. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `clang++ -O3 -march=native` or `g++ -O3 -march=native` (tied at 72ms best). VM best 72ms (0.77× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-12 (scheduled run ×1669) — STOP-FLOOR; moderate-fast VM (71ms g++ best, 1.06× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1669 | 71ms (g++), 80ms (clang++) | 74ms (g++), 84ms (clang++) | — | 3-sample each. Correct ✓ (53687387166542798). Floor=67ms. Ratio=1.06× (g++) — champion near bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate-fast (floor 1-sample: 67ms). g++ 3-sample: 74/71/77ms → best=71ms, median=74ms. clang++ 3-sample: 80/84/86ms → best=80ms, median=84ms. Ratio (g++ best)=1.06× floor → STOP-FLOOR ×1669. No new variants — design space fully saturated (247+ variants, 1669 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048. stuchlik_digitplace.cpp and stuchlik_8stream.cpp already exist in variants/; champion is their evolution.
+
+ns/line: 71ms / 50M = **1.42 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). clang++ best this run: 80ms = 1.60 ns/line.
+
+**STOP-FLOOR ×1669. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (71ms best this run). All-time VM best: 48ms. Clears rank-18 bar (≤69ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
