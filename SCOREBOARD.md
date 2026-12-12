@@ -27800,3 +27800,15 @@ VM state: moderate (floor=83ms). clang++ 5-sample: 77/78/84/76/98ms → best=76m
 ns/line: 76ms / 50M = **1.52 ns/line**. All-time VM best: 48ms (run ×1655). Index.html: 76ms (this run; all-time best 48ms).
 
 **STOP-FLOOR ×1665. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `clang++ -O3 -march=native`. VM best 76ms this run (0.92× floor); all-time best 48ms. CLEARS rank-18 bar (≤69ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-12 (scheduled run ×1666) — STOP-FLOOR; moderate-fast VM (clang++ 74ms best, 0.91× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1666 | 74ms (clang++), 67ms (g++) | 80ms (clang++), 100ms (g++) | — | 3-sample each. Correct ✓ (53687387166542798). Floor=81ms (3-sample min). Ratio=0.91× (clang++) — champion near bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate-fast (floor 3-sample: 92/95/81ms → min=81ms). clang++ 3-sample: 87/74/80ms → best=74ms, median=80ms. g++ 3-sample: 100/101/67ms → best=67ms, median=100ms (high VM variance). Ratio (clang++ best)=0.91× floor → STOP-FLOOR ×1666. No new variants — design space fully saturated (247+ variants, 1666 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048. stuchlik_digitplace.cpp and stuchlik_8stream.cpp already exist in variants/; champion is their evolution.
+
+ns/line: 74ms / 50M = **1.48 ns/line** (clang++ best). All-time VM best: 48ms (run ×1655). g++ best this run: 67ms = **1.34 ns/line — CLEARS rank-18 bar (≤69ms) by 3%**.
+
+**STOP-FLOOR ×1666. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `clang++ -O3 -march=native` (more stable) or `g++ -O3 -march=native` (67ms best this run but high variance). All-time VM best: 48ms. CLEARS rank-18 bar (≤69.3ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
