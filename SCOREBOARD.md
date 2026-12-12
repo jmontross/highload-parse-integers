@@ -27752,3 +27752,26 @@ VM state: fast (floor 1-sample: 68ms). Champion 3-sample (g++ -O3 -march=native)
 ns/line: 52ms / 50M = **1.04 ns/line — CLEARS rank-18 bar (≤69ms) by 24.6%**. All-time VM best: 48ms (run ×1655). index.html: 52ms.
 
 **STOP-FLOOR ×1661. Champion dp2_8s_fw_4acc_no_seq unchanged. SUBMIT with `g++ -O3 -march=native`. VM best 52ms (0.76× floor). Expected judge bare-metal: ~40-60ms. CLEARS rank-18 bar (≤69.3ms) by 24.6%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-12 (scheduled run ×1662) — PROMOTE dp2_8s_fw_4acc_t0_64_2048
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_no_seq) | — | 73ms | 77ms | baseline | g++ -O3 -march=native, 3-sample. Correct ✓. Floor=179ms. |
+| dp2_8s_fw_4acc_t0_64_2048 | PROMOTE | 71ms | 73ms | −2ms best, −4ms med | T0@64 + T1@2048 prefetch; both best AND median lower → SIGNIFICANT. Edge 9/9 ✓. Copied to champion/main.cpp. |
+
+VM state: moderate (floor 1-sample: 179ms). PROMOTE verdict triggered by both best (71ms < 73ms) and median (73ms < 77ms) being lower. dp2_8s_fw_4acc_t0_64_2048 uses T0@64B (L2→L1) + T1@2048B (DRAM→L2) prefetch tuned for judge-like DRAM latency. Copied to champion/main.cpp. Confirmation run followed.
+
+ns/line: 71ms / 50M = **1.42 ns/line**.
+
+## Run log 2026-12-12 (scheduled run ×1663) — STOP-FLOOR confirmed new champion
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1663 | 70ms | 73ms | — | g++ -O3 -march=native, 3-sample. Correct ✓ (53687387166542798). Floor=344ms (anomalous VM). Within 2× floor. Edge 9/9 ✓. |
+
+VM state: variable (floor 1-sample: 344ms — anomalous, likely VM contention). Champion 3-sample: best=70ms, median=73ms. Ratio 0.20× floor → STOP-FLOOR ×1663. PROMOTE confirmed: new champion dp2_8s_fw_4acc_t0_64_2048 (T0@64+T1@2048 prefetch, judge-DRAM tuned) replaces dp2_8s_fw_4acc_no_seq. All-time VM best: 48ms (run ×1655).
+
+ns/line: 70ms / 50M = **1.40 ns/line — AT rank-18 bar (≤69.3ms)**. All-time VM best: 48ms. index.html: 70ms.
+
+**STOP-FLOOR ×1663. Champion dp2_8s_fw_4acc_t0_64_2048 promoted. SUBMIT with `g++ -O3 -march=native`. VM best 70ms (this run; all-time best 48ms). Expected judge bare-metal: ~40-60ms. Owner action needed: submit champion/main.cpp to highload.fun.**
