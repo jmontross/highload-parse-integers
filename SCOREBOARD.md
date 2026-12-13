@@ -27900,3 +27900,15 @@ VM state: moderate-fast (floor 5-sample: 68-70ms → min=68ms, med=69ms). g++ -O
 ns/line: 70ms / 50M = **1.40 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). clang++ best this run: 80ms = 1.60 ns/line.
 
 **STOP-FLOOR ×1672. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (70ms best this run). All-time VM best: 48ms. Clears rank-18 bar (≤69ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-13 (scheduled run ×1673) — STOP-FLOOR; fast VM (53ms g++ best, 1.04× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1673 | 53ms (g++), 59ms (clang++) | 54ms (g++), 61ms (clang++) | — | 7-sample each. Correct ✓ (53687387166542798). Floor=51ms. Ratio=1.04× (g++) — champion near bandwidth floor. Edge 9/9 ✓. |
+
+VM state: fast (floor 4-sample: 60/52/51/54ms → best=51ms, med=53ms). g++ -O3 -march=native 7-sample: 53/56/59/54/53/53/55ms → best=53ms, median=54ms. clang++ -O3 -march=native 7-sample: (265ms cold, skip) 61/60/63/60/62/59ms → best=59ms, median=61ms. Ratio (g++ best)=1.04× floor → STOP-FLOOR ×1673. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1673 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048. stuchlik_digitplace.cpp and stuchlik_8stream.cpp exist in variants/; champion is their evolution.
+
+ns/line: 53ms / 50M = **1.06 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). clang++ best this run: 59ms = 1.18 ns/line.
+
+**STOP-FLOOR ×1673. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (53ms best this run). VM best 53ms (1.04× floor — champion at bandwidth floor). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 23%. Owner action needed: submit champion/main.cpp to highload.fun.**
