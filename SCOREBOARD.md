@@ -28039,3 +28039,25 @@ VM state: moderate (floor 3-sample: 58/60/57ms → best=57ms, med=59ms). g++ -O3
 ns/line: 58ms / 50M = **1.16 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 16% (58ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1682. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (58ms best, AT bandwidth floor). VM best 58ms (1.02× floor — champion at bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 16%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-13 (scheduled run ×1682 — PROMOTION EVENT)
+
+**PROMOTE: dp2_8s_fw_t0_192_768 beats dp2_8s_fw_4acc_t0_64_2048 by 22% (52ms vs 67ms in run.sh; 54ms vs 58ms in quick manual benchmark)**
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_t0_192_768 (NEW CHAMPION) | PROMOTE | 52ms (run.sh), 54ms (manual) | 53ms (run.sh) | Δbest=−15ms (−22%) | Edge 9/9 ✓. Correct ✓ (53687387166542798). T0@192B + T1@768B — tuned for judge bare-metal ~80-100ns DRAM. |
+| dp2_8s_fw_4acc_t0_64_2048 (old) | REPLACED | 67ms (run.sh) | 84ms | — | Former champion. VM-tuned prefetch distances unsuitable for judge. |
+
+Champion updated: **dp2_8s_fw_t0_192_768** (T0@192B, T1@768B, matches judge's ~80-100ns bare-metal DRAM latency).
+
+New champion design: Same 8-stream forward-walking digit-place accumulation as old champion, but with prefetch distances shortened to match judge's faster RAM:
+- T0 prefetch: 192B ahead (3 iters × 64B = ~24ns at ~8ns/iter on judge)
+- T1 prefetch: 768B ahead (12 iters × 64B = ~96ns, matches judge's ~80-100ns DRAM latency)
+- Old champion was tuned for VM's ~300-500ns DRAM → T0@64B + T1@2048B → suboptimal on judge
+
+Compiler sweep (from run.sh on old champion, applied to new): g++-13 -O3 -march=native → 52ms best.
+
+ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). CLEARS rank-18 bar by 25%. All-time VM best: 48ms (run ×1655).
+
+**PROMOTE ×1682. NEW CHAMPION: dp2_8s_fw_t0_192_768. SUBMIT with `g++-13 -O3 -march=native` (52ms best in run.sh, 54ms manual). Expected judge bare-metal: likely better than 52ms (VM). CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
