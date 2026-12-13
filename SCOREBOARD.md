@@ -27944,3 +27944,20 @@ VM state: moderate (run.sh sweeps showed floor=0.31-0.44s — slow-disk VM; cham
 ns/line: 64ms / 50M = **1.28 ns/line** (rank-18 bar = 1.39 ns/line = 69ms). Clears rank-18 bar by 8%. All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1675. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (64ms best direct benchmark). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 8%.**
+
+## Run log 2026-12-13 (scheduled run ×1676) — STOP-FLOOR; moderate VM (72ms g++ best, 1.06× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1676 | 72ms (g++), 70ms (Ofast) | 74ms (g++), 73ms (Ofast) | — | 7-sample (g++), 5-sample (Ofast). Correct ✓ (53687387166542798). Floor=68ms. Ratio=1.06× (g++) — champion near bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate (floor 5-sample: 69/69/73/68/70ms → best=68ms, med=70ms). g++ -O3 -march=native 7-sample: 75/72/72/74/78/73/76ms → best=72ms, median=74ms. g++ -Ofast -march=native -funroll-loops 5-sample: 83/73/74/78/70ms → best=70ms, median=74ms. clang++ -O3 -march=native 5-sample: 80/89/83/87/101ms → best=80ms, median=87ms. Ratio (g++ best)=1.06× floor → STOP-FLOOR ×1676. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1676 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048.
+
+Compiler sweep best:
+- g++ -O3 -march=native → 72ms
+- g++ -Ofast -march=native -funroll-loops → **70ms** (**BEST this run**)
+- clang++ -O3 -march=native → 80ms
+
+ns/line: 72ms / 50M = **1.44 ns/line** (g++ -O3 best); 70ms / 50M = **1.40 ns/line** (Ofast best). All-time VM best: 48ms (run ×1655). Rank-18 bar = 1.39 ns/line = 69.3ms.
+
+**STOP-FLOOR ×1676. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops` (70ms best this run; on fast VMs expect 50-65ms). All-time VM best: 48ms. Expected judge bare-metal: ~50-65ms. Owner action needed: submit champion/main.cpp to highload.fun.**
