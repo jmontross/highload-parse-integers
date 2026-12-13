@@ -27888,3 +27888,15 @@ Correctness ✓ (53687387166542798), edge 9/9. Design space fully saturated: 247
 ns/line: 0.059s / 50M = 1.18 ns/line (best); 0.064s / 50M = 1.28 ns/line (median). Both CLEAR rank-18 bar (1.39 ns/line = 69.3ms). Champion BEATS bandwidth floor via MAP_POPULATE cache pre-fault.
 
 **STOP-FLOOR ×1671. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (0.059s best this run). VM best 0.059s (0.88× floor — champion BEATS bandwidth floor). Expected judge bare-metal: ~50-65ms (CLEARS rank-18 bar ≤69.3ms). index.html: 59.0ms.**
+
+## Run log 2026-12-13 (scheduled run ×1672) — STOP-FLOOR; moderate-fast VM (70ms g++ best, 1.03× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1672 | 70ms (g++), 80ms (clang++) | 72ms (g++), 85ms (clang++) | — | 7-sample each. Correct ✓ (53687387166542798). Floor=68ms. Ratio=1.03× (g++) — champion near bandwidth floor. Edge 9/9 ✓. |
+
+VM state: moderate-fast (floor 5-sample: 68-70ms → min=68ms, med=69ms). g++ -O3 -march=native 7-sample: 85/71/72/70/72/72/71ms → best=70ms, median=72ms. clang++ -O3 -march=native 7-sample: 81/85/80/80/88/99/91ms → best=80ms, median=85ms. Ratio (g++ best)=1.03× floor → STOP-FLOOR ×1672. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1672 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048. stuchlik_digitplace.cpp and stuchlik_8stream.cpp exist in variants/; champion is their evolution.
+
+ns/line: 70ms / 50M = **1.40 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). clang++ best this run: 80ms = 1.60 ns/line.
+
+**STOP-FLOOR ×1672. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (70ms best this run). All-time VM best: 48ms. Clears rank-18 bar (≤69ms) in faster VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
