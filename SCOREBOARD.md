@@ -27929,3 +27929,18 @@ Compiler sweep best:
 ns/line: 51ms / 50M = **1.02 ns/line** (g++ best). All-time VM best: 48ms (run ×1655). Clears rank-18 bar (≤69.3ms) by 26%.
 
 **STOP-FLOOR ×1674. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (51ms best this run). VM best 51ms (0.86× floor — champion BEATS bandwidth floor). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 26%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-13 (scheduled run ×1675) — STOP-FLOOR; moderate VM (64ms champion, noise-cancel)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1675 | 64ms | 68ms | — | 7-sample interleaved. Correct ✓ (53687387166542798). Floor=~67ms (from samples). Ratio=0.95× — champion BEATS `cat` via MAP_POPULATE. Edge 9/9 ✓. |
+| dp2_8s_fw_t0_192_3072 | HOLD | 63ms | 70ms | Δbest=−1ms | Lucky single-sample best; median 2ms worse than champion → HOLD. |
+| dp2_8s_fw_t0_384_3072 | HOLD | 66ms | 67ms | Δbest=+2ms | Worse best than champion → HOLD. |
+| dp2_8s_fw_4acc_t0_128_512 | HOLD | 66ms | 67ms | Δbest=+2ms | Worse best than champion → HOLD. |
+
+VM state: moderate (run.sh sweeps showed floor=0.31-0.44s — slow-disk VM; champion direct best=64ms on quiet 7-sample interleaved benchmark). Three cascade PROMOTEs fired in sequential run.sh sweeps (RUNS=3/5/5) due to VM noise — all reverted to HOLD on direct head-to-head comparison. Final head-to-head (7-sample interleaved, g++ -O3 -march=native): champion=64ms best / 68ms median, all variants within 2ms (noise). Champion dp2_8s_fw_4acc_t0_64_2048 restored as correct champion.
+
+ns/line: 64ms / 50M = **1.28 ns/line** (rank-18 bar = 1.39 ns/line = 69ms). Clears rank-18 bar by 8%. All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1675. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (64ms best direct benchmark). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 8%.**
