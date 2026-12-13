@@ -27961,3 +27961,21 @@ Compiler sweep best:
 ns/line: 72ms / 50M = **1.44 ns/line** (g++ -O3 best); 70ms / 50M = **1.40 ns/line** (Ofast best). All-time VM best: 48ms (run ×1655). Rank-18 bar = 1.39 ns/line = 69.3ms.
 
 **STOP-FLOOR ×1676. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -Ofast -march=native -funroll-loops` (70ms best this run; on fast VMs expect 50-65ms). All-time VM best: 48ms. Expected judge bare-metal: ~50-65ms. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-13 (scheduled run ×1677) — STOP-FLOOR; fast VM (51ms champion, 0.785× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_2048) | STOP-FLOOR ×1677 | 51ms (g++ -O3, 10-sample) | 53ms | — | FAST VM (floor=65ms). Champion BEATS bandwidth floor (0.785×) — mmap+MAP_POPULATE pre-faults pages. Correct ✓ (53687387166542798). Edge 9/9 ✓. |
+
+VM state: fast (floor 7-sample: min=65ms, med=68ms). Champion 10-sample interleaved (g++ -O3 -march=native): best=51ms, med=53ms. Champion BEATS bandwidth floor (0.785×) — mmap+MAP_POPULATE effect. Ratio=0.785× floor → STOP-FLOOR ×1677. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1677 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64 + T1@2048 prefetch) fully implemented in champion dp2_8s_fw_4acc_t0_64_2048.
+
+Compiler sweep (5-sample best):
+- g++ -O3 -march=native → **51ms** (10-sample) / 53ms (5-sample)
+- g++ -Ofast -march=native -funroll-loops → 53ms (**tied best** in 5-sample)
+- g++-13 -O3 -march=native → 53ms
+- clang++ -O3 -march=native → 61ms
+
+ns/line: 51ms / 50M = **1.02 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 26% margin (51ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1677. Champion dp2_8s_fw_4acc_t0_64_2048 unchanged. SUBMIT with `g++ -O3 -march=native` (51ms best). VM best 51ms (0.785× floor — champion beats bandwidth floor via MAP_POPULATE cache pre-faulting). Expected judge bare-metal: ~50-65ms. Owner action needed: submit champion/main.cpp to highload.fun.**
