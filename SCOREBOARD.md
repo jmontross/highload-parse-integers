@@ -28061,3 +28061,14 @@ Compiler sweep (from run.sh on old champion, applied to new): g++-13 -O3 -march=
 ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). CLEARS rank-18 bar by 25%. All-time VM best: 48ms (run ×1655).
 
 **PROMOTE ×1682. NEW CHAMPION: dp2_8s_fw_t0_192_768. SUBMIT with `g++-13 -O3 -march=native` (52ms best in run.sh, 54ms manual). Expected judge bare-metal: likely better than 52ms (VM). CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-13 (run ×1682 re-run confirmation → SECOND PROMOTE)
+
+**PROMOTE #2: dp2_8s_fw_t0_128_768 beats dp2_8s_fw_t0_192_768 (52ms vs 55ms in re-run)**
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_t0_128_768 (NEW CHAMPION) | PROMOTE | 52ms (run.sh), 56ms (manual) | 55ms (run.sh) | Δbest=−3ms | Edge 9/9 ✓. Correct ✓ (53687387166542798). T0@128B + T1@768B. |
+| dp2_8s_fw_t0_192_768 (prev) | REPLACED | 55ms (re-run) | 58ms | — | Was champion for 1 run only. |
+
+Champion updated: **dp2_8s_fw_t0_128_768** (T0@128B, T1@768B). Cascading prefetch-distance optimization. index.html updated: champion=55ms (run.sh median).
