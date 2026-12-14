@@ -28182,3 +28182,18 @@ VM state: moderate (floor 3-sample: 60/66/58ms → best=58ms). Champion 5-sample
 ns/line: 53ms / 50M = **1.06 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 23% (53ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1688. Champion dp2_8s_fw_4acc_t0_64_3072 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops` (53ms best this run, all-time 48ms). VM best 53ms (0.91× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 23%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1689) — PROMOTE; moderate VM (69ms new champion, 0.30× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4096_32 (NEW CHAMPION) | PROMOTE | 69ms | 76ms | Δbest=−2ms (−3%) | Edge 9/9 ✓. Correct ✓ (53687387166542798). Floor=228ms. Beats champ by ≥1.5% AND median lower. |
+| dp2_8s_fw_4acc_t0_64_3072 (old) | REPLACED | 71ms | 79ms | — | Former champion. |
+
+VM state: moderate (floor=228ms). Champion 3-sample best=71ms (old). Variant dp2_8s_fw_4096_32 best=69ms, med=76ms. Δbest=2ms significant vs noise band → PROMOTE issued by run.sh.
+
+Champion updated: **dp2_8s_fw_4096_32**. Design: 8-stream forward-walking digit-place accumulation with 4096B block size and 32B stride (vs prior 64B T0 + 3072B T1 dual-prefetch). Clears rank-18 bar (69.3ms) by 0.4% on this VM (69ms vs 69.3ms).
+
+ns/line: 69ms / 50M = **1.38 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion at the rank-18 bar. All-time VM best: 48ms (run ×1655).
+
+**PROMOTE ×1689. NEW CHAMPION: dp2_8s_fw_4096_32. SUBMIT with `g++ -Ofast -march=native -funroll-loops` (69ms this run, all-time 48ms). AT rank-18 bar (≤69.3ms). Owner action needed: submit champion/main.cpp to highload.fun.**
