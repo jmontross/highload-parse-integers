@@ -28139,3 +28139,15 @@ VM state: moderate (floor 3-sample: 68/66/67ms → best=66ms). g++-13 -O3 -march
 ns/line: 62ms / 50M = **1.24 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 10% (62ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1686. Champion dp2_8s_fw_t0_128_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (62ms best this run, all-time 48ms). VM best 62ms (0.94× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 10%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1687) — STOP-FLOOR; moderate-fast VM (52ms g++-13 best, 0.75× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_768) | STOP-FLOOR ×1687 | 52ms (g++-13 -O3) | 52ms | — | 5-sample. Correct ✓ (53687387166542798). Floor=69ms. Ratio=0.75× — champion BEATS bandwidth floor via MAP_POPULATE. Edge passes (9/9 unchanged champion). clang++-18: 58ms best. |
+
+VM state: moderate-fast (floor 3-sample: 71/72/69ms → best=69ms). g++-13 -O3 -march=native 5-sample: 55/52/52/53/52ms → best=52ms, median=52ms. clang++-18 -O3 -march=native 5-sample: 59/58/58/61/63ms → best=58ms, median=59ms. Ratio (g++-13 best)=0.75× floor → STOP-FLOOR ×1687. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1687 total STOP-FLOOR runs). Both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@128B + T1@768B prefetch) fully implemented in champion dp2_8s_fw_t0_128_768.
+
+ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 25% (52ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1687. Champion dp2_8s_fw_t0_128_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (52ms best this run, all-time 48ms). VM best 52ms (0.75× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
