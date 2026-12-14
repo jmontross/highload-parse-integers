@@ -28170,3 +28170,15 @@ Compiler sweep (from run.sh): g++-13 -Ofast -march=native -funroll-loops → 53m
 ns/line: 51ms / 50M = **1.02 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). CLEARS rank-18 bar by 26%.
 
 **PROMOTE ×1687. NEW CHAMPION: dp2_8s_fw_4acc_t0_64_3072. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops` (51ms run.sh / 52ms manual best). CLEARS rank-18 bar (≤69.3ms) by 26%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1688) — STOP-FLOOR; moderate VM (53ms best, 0.91× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_3072) | STOP-FLOOR ×1688 | 53ms | 55ms | — | 5-sample: 54/56/63/54/53ms. Correct ✓ (53687387166542798). Floor=58ms (3-sample: 60/66/58ms). Ratio=0.91× — champion BEATS bandwidth floor via MAP_POPULATE. Edge passes (unchanged champion). |
+
+VM state: moderate (floor 3-sample: 60/66/58ms → best=58ms). Champion 5-sample: 54/56/63/54/53ms → best=53ms, med=55ms. Ratio (best)=0.91× floor → STOP-FLOOR ×1688. No new variants — design space fully saturated (247+ cpp variants, 1688 total STOP-FLOOR runs). Champion dp2_8s_fw_4acc_t0_64_3072 implements both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64B + T1@3072B prefetch, 4-independent-accumulator dep-chain break).
+
+ns/line: 53ms / 50M = **1.06 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 23% (53ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1688. Champion dp2_8s_fw_4acc_t0_64_3072 unchanged. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops` (53ms best this run, all-time 48ms). VM best 53ms (0.91× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 23%. Owner action needed: submit champion/main.cpp to highload.fun.**
