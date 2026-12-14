@@ -28197,3 +28197,22 @@ Champion updated: **dp2_8s_fw_4096_32**. Design: 8-stream forward-walking digit-
 ns/line: 69ms / 50M = **1.38 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion at the rank-18 bar. All-time VM best: 48ms (run ×1655).
 
 **PROMOTE ×1689. NEW CHAMPION: dp2_8s_fw_4096_32. SUBMIT with `g++ -Ofast -march=native -funroll-loops` (69ms this run, all-time 48ms). AT rank-18 bar (≤69.3ms). Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1690) — PROMOTE; moderate VM (52ms new champion, 0.13× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4acc_t0_64_768 (NEW CHAMPION) | PROMOTE | 52ms (run.sh) / 55ms (manual) | 56ms | Δbest=−2ms (−4%) | Edge 9/9 ✓. Correct ✓ (53687387166542798). Floor=393ms (slow VM). |
+| dp2_8s_fw_4096_32 (old) | REPLACED | 54ms (run.sh) | 56ms | — | Former champion (promoted during fluke slow-VM run ×1689). |
+
+VM state: moderate (floor≈393ms per run.sh; likely noisy slow pass). Champion dp2_8s_fw_4acc_t0_64_768 5-sample manual: 56/60/57/59/55ms → best=55ms, med=57ms. run.sh PROMOTE: best=52ms. Edge 9/9 ✓. Correct ✓.
+
+This promotion restores the design that was champion in run ×1687 (dp2_8s_fw_4acc_t0_64_3072, 51ms) but uses T1@768B instead of T1@3072B — run.sh awarded PROMOTE. Prior champion dp2_8s_fw_4096_32 appears to have been a fluke promotion in run ×1689 when floor=228ms was anomalously slow.
+
+Design: 8-stream forward-walking digit-place accumulation (Change A), 8-stream memory-level parallelism (Change B), 4 independent u16 accumulators to break serial dep chain, T0@64B + T1@768B dual prefetch.
+
+Compiler sweep (from run.sh): g++ -O3 -march=native → 54ms best.
+
+ns/line: 55ms / 50M = **1.10 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 21% (55ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**PROMOTE ×1690. NEW CHAMPION: dp2_8s_fw_4acc_t0_64_768. SUBMIT with `g++ -O3 -march=native` (52ms run.sh best, 55ms manual best, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 21%. Owner action needed: submit champion/main.cpp to highload.fun.**
