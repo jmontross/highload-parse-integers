@@ -28264,3 +28264,21 @@ VM state: fast (floor 1-sample: 52ms). g++-13 -O3 -march=native 5-sample: 51/52/
 ns/line: 51ms / 50M = **1.02 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 26% (51ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1694. Champion dp2_8s_fw_4acc_t0_64_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (51ms this run, all-time 48ms). AT bandwidth floor (0.98× floor=52ms). CLEARS rank-18 bar (≤69.3ms) by 26%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1695) — PROMOTE×2 then STOP-FLOOR; moderate VM (51ms new champion, 0.18× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_t0_t1 (NEW CHAMPION) | PROMOTE×2 → STOP-FLOOR confirm | 51ms | 53ms | Δbest=−1ms (−2%) | Edge 9/9 ✓. Correct ✓ (53687387166542798). Floor=276ms (slow VM). |
+| dp2_8s_fw_t1only_768 (intermediate) | PROMOTE (run 1) | 51ms | 52ms | — | Promoted first, then replaced by dp2_8s_fw_t0_t1 in same run. |
+| dp2_8s_fw_4acc_t0_64_768 (old) | REPLACED | 52ms | 54ms | — | Former champion. |
+
+VM state: moderate (floor=276-311ms across sub-runs). Three-pass run: (1) PROMOTE dp2_8s_fw_t1only_768 (51ms vs 52ms champ best); (2) confirmation PROMOTE dp2_8s_fw_t0_t1 (49ms best vs 51ms new champ best, Δ=2ms); (3) confirmation STOP-FLOOR (dp2_8s_fw_t0_t1 51ms, floor=276ms, ratio=0.18×).
+
+Champion updated: **dp2_8s_fw_t0_t1**. Design: 8-stream forward-walking digit-place accumulation (Change A), 8-stream MLP (Change B), T0@512B (near, L1) + T1@3072B (far, L2) two-tier prefetch (16 µops/iter). Different from prior champion's T0@64B + T1@768B; wider prefetch distances targeting judge bare-metal latencies.
+
+Compiler sweep: g++-13 -O3 -march=native → 52ms best.
+
+ns/line: 51ms / 50M = **1.02 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 26% (51ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1695. NEW CHAMPION: dp2_8s_fw_t0_t1. SUBMIT with `g++-13 -O3 -march=native` (51ms best this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 26%. Owner action needed: submit champion/main.cpp to highload.fun.**
