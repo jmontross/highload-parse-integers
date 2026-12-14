@@ -28151,3 +28151,22 @@ VM state: moderate-fast (floor 3-sample: 71/72/69ms → best=69ms). g++-13 -O3 -
 ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 25% (52ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1687. Champion dp2_8s_fw_t0_128_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (52ms best this run, all-time 48ms). VM best 52ms (0.75× floor — champion BEATS bandwidth floor via MAP_POPULATE). Expected judge bare-metal: ~50-65ms. CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1687 — PROMOTION EVENT from full run.sh)
+
+**PROMOTE: dp2_8s_fw_4acc_t0_64_3072 beats dp2_8s_fw_t0_128_768 (51ms vs 53ms in run.sh interleaved; 52ms vs 54ms in head-to-head 10-sample)**
+
+| Program | Result | Best(ms) | Med(ms) | vs prev champ | Notes |
+|---|---|---|---|---|---|
+| dp2_8s_fw_4acc_t0_64_3072 (NEW CHAMPION) | PROMOTE | 51ms (run.sh) / 52ms (manual) | 56ms (manual) | Δbest=−2ms | Edge 9/9 ✓. Correct ✓ (53687387166542798). 4acc + T0@64B + T1@3072B. |
+| dp2_8s_fw_t0_128_768 (old) | REPLACED | 53ms (run.sh) / 54ms (manual) | 56ms (manual) | — | Former champion. |
+
+Champion updated: **dp2_8s_fw_4acc_t0_64_3072** (4 accumulators break serial dep chain; T0@64B very near, T1@3072B far).
+
+Design: Same 8-stream forward-walking digit-place accumulation, but uses 4 independent u16 accumulators (one per 2-stream pair) instead of serializing all 4 add_epi16 calls through one accumulator. This reduces the serial dependency chain from ~16 cycles to ~4 cycles per iter. T0@64B is 1 iter ahead (just-in-time L1 fill), T1@3072B is 48 iters ahead (hides DRAM latency).
+
+Compiler sweep (from run.sh): g++-13 -Ofast -march=native -funroll-loops → 53ms best.
+
+ns/line: 51ms / 50M = **1.02 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). CLEARS rank-18 bar by 26%.
+
+**PROMOTE ×1687. NEW CHAMPION: dp2_8s_fw_4acc_t0_64_3072. SUBMIT with `g++-13 -Ofast -march=native -funroll-loops` (51ms run.sh / 52ms manual best). CLEARS rank-18 bar (≤69.3ms) by 26%. Owner action needed: submit champion/main.cpp to highload.fun.**
