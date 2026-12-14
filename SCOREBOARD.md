@@ -28228,3 +28228,15 @@ VM state: moderate (floor 3-sample: 71/74/79ms → best=71ms). g++-13 -O3 -march
 ns/line: 69ms / 50M = **1.38 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion AT rank-18 bar (69ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1691. Champion dp2_8s_fw_4acc_t0_64_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (69ms this run, all-time 48ms). AT rank-18 bar (≤69.3ms). Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-14 (scheduled run ×1692) — STOP-FLOOR; moderate-fast VM (54ms g++-13 best, 0.81× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_64_768) | STOP-FLOOR ×1692 | 54ms (g++-13 -O3) | 64ms | — | 5-sample: 64/54/61/67/69ms. Correct ✓ (53687387166542798). Floor=67ms (5-sample: 71/74/69/67/72ms). Ratio=0.81× — champion BEATS bandwidth floor via MAP_POPULATE. Edge passes (9/9). |
+
+VM state: moderate-fast (floor 5-sample: 71/74/69/67/72ms → best=67ms, med=71ms). g++-13 -O3 -march=native 5-sample: 64/54/61/67/69ms → best=54ms, med=64ms. g++-13 -Ofast -funroll-loops: 79/81/73/71/76ms → best=71ms (Ofast worse here). clang++-18 -O3 5-sample: 77/78/73/72/72ms → best=72ms, med=73ms. Best compiler: g++-13 -O3. Ratio (g++-13 best)=0.81× floor → STOP-FLOOR ×1692. No new variants — design space fully saturated (247+ cpp + 1 rs variants, 1692 total STOP-FLOOR runs). Champion dp2_8s_fw_4acc_t0_64_768 unchanged; both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@64B + T1@768B prefetch, 4-independent-accumulator dep-chain break) fully implemented.
+
+ns/line: 54ms / 50M = **1.08 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 22% (54ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1692. Champion dp2_8s_fw_4acc_t0_64_768 unchanged. SUBMIT with `g++-13 -O3 -march=native` (54ms best this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 22%. Owner action needed: submit champion/main.cpp to highload.fun.**
