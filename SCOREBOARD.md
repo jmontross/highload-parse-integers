@@ -28342,3 +28342,19 @@ VM state: moderate-fast (floor 3-sample: 69/58/71ms → best=58ms). g++-13 -O3 -
 ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 25% (52ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1700. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++-13 -O3 -march=native` (52ms this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-15 (scheduled run ×1701) — STOP-FLOOR; slow VM (80ms g++-13 best, 1.10× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_t1) | STOP-FLOOR ×1701 | 80ms (g++-13 -O3) | 86ms | — | 5-sample: 93/86/80/81/95ms. Correct ✓ (53687387166542798). Slow VM (floor 71-74ms). Edge: not re-tested (unchanged champion). |
+| dp2_8s_fw_pdep6 | HOLD | 104ms (clang) | 108ms | +17% slower | PDEP-based parallel bit extraction for cnt=5/6/7. Serial ctz NOT the bottleneck; port-1 throughput unchanged. Correct ✓. |
+| dp2_8s_fw_pf192 | HOLD | 98ms (clang) | 101ms | +10% slower | T0 at 192B instead of 512B. T0@192 too close — data not in L1 in time. Correct ✓. |
+| dp2_8s_fw_split4 | HOLD | 90ms (clang) | 94ms | +4% slower | Split 8-stream ITER_BODY into two 4-stream halves. ROB/register-spill hypothesis not confirmed. Correct ✓. |
+| dp2_8s_fw_4acc | HOLD | 87ms (clang) | 91ms | +1% slower | Four independent accumulators instead of one serial chain. Serial acc chain is NOT on critical path. Correct ✓. |
+
+VM state: slow (floor 3-sample: 71/74/73ms → best=71ms). g++-13 -O3 -march=native 5-sample: 93/86/80/81/95ms → best=80ms, med=86ms. Ratio (g++-13 best)=1.10× floor → STOP-FLOOR ×1701 (slow VM; champion faster on past fast-VM runs). No new variants beat champion. All 4 new variants are HOLD (1-17% slower than champion on clang). Design space remains fully saturated (249+ cpp variants, 1701 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_t1 unchanged.
+
+ns/line: 80ms / 50M = **1.60 ns/line** (slow VM). ns/line on fast VM: 50ms / 50M = **1.00 ns/line**. rank-18 bar = 1.39 ns/line = 69.3ms. All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1701. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++-13 -O3 -march=native`. On fast VM: 48-52ms, CLEARS rank-18 bar (≤69.3ms). Owner action needed: submit champion/main.cpp to highload.fun.**
