@@ -28382,3 +28382,23 @@ VM state: moderate (floor 3-sample: 68/70/76ms → best=68ms). g++-13 -O3 -march
 ns/line: 63ms / 50M = **1.26 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 9% (63ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1703. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++-13 -O3 -march=native` (63ms this run, all-time 48ms). AT bandwidth floor (0.93× — MAP_POPULATE effect). CLEARS rank-18 bar (≤69.3ms) by 9%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-15 (scheduled run ×1704) — STOP-FLOOR; fast VM (65ms best, 0.96× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_t1) | STOP-FLOOR ×1704 | 65ms | 66ms | — | 7-sample. Correct ✓ (53687387166542798). Floor=68ms. Ratio=0.96× — champion AT bandwidth floor. Edge 9/9. |
+
+VM state: fast (floor 5-sample: best=68ms, med=68ms). Champion 7-sample (g++ -O3 -march=native): best=65ms, med=66ms. Ratio=0.96× floor → STOP-FLOOR ×1704. No new variants — design space fully saturated (249+ cpp + 1 rs, 1704 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_t1 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@512B + T1@3072B two-tier prefetch) fully implemented.
+
+Compiler sweep (3-sample best):
+- g++ -O3 -march=native → **0.058s best** (note: hot-cache artifact; 7-sample gives ~0.065s)
+- g++ -Ofast -march=native -funroll-loops → 0.064s
+- g++-13 -O3 -march=native → 0.064s
+- clang++ -O3 -march=native → 0.072s
+
+Recommend submit under `g++ -O3 -march=native` (most consistent; best-ever on judge ~50-65ms).
+
+ns/line: 65ms / 50M = **1.30 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 6% (65ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1704. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++ -O3 -march=native` (65ms this run, all-time 48ms). AT bandwidth floor (0.96× — MAP_POPULATE effect). CLEARS rank-18 bar (≤69.3ms) by 6%. Owner action needed: submit champion/main.cpp to highload.fun.**
