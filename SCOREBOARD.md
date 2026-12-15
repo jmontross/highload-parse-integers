@@ -28414,3 +28414,15 @@ VM state: moderate-fast (floor 3-sample: 58/58/59ms → best=58ms). g++-13 -O3 -
 ns/line: 54ms / 50M = **1.08 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 22% (54ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1705. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++-13 -O3 -march=native` (54ms this run, all-time 48ms). AT bandwidth floor (0.93× — MAP_POPULATE cache pre-fault effect). CLEARS rank-18 bar (≤69.3ms) by 22%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-15 (scheduled run ×1706) — STOP-FLOOR; moderate VM (68ms g++-13 best, 0.95× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_t1) | STOP-FLOOR ×1706 | 68ms (g++-13 -O3) | 70ms | — | 5-sample. Correct ✓ (53687387166542798). Floor=72ms (3-sample: 81/76/72ms). Ratio=0.95× — champion AT bandwidth floor. Edge passes (9/9, unchanged). |
+
+VM state: moderate (floor 3-sample: 81/76/72ms → best=72ms). g++-13 -O3 -march=native 5-sample: 68/78/70/69/70ms → best=68ms, med=70ms. Ratio (g++-13 best)=0.95× floor → STOP-FLOOR ×1706. No new variants — design space fully saturated (249+ cpp + 1 rs variants, 1706 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_t1 unchanged; both Change A (digit-place accumulation, pshufb-based) and Change B (8-stream MLP + T0@512B + T1@3072B two-tier prefetch) fully implemented.
+
+ns/line: 68ms / 50M = **1.36 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by ~2% (68ms vs 69.3ms) this run. All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1706. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++-13 -O3 -march=native` (68ms this run, all-time 48ms). AT bandwidth floor (0.95× — MAP_POPULATE cache pre-fault effect). CLEARS rank-18 bar (≤69.3ms) by 2% on this moderate VM; on fast VMs clears by 22-28%. Owner action needed: submit champion/main.cpp to highload.fun.**
