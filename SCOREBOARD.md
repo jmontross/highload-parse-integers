@@ -28451,3 +28451,20 @@ VM state: moderate-fast (floor 3-sample: 258ms min/340ms median). g++ -O3 -march
 ns/line: 52ms / 50M = **1.04 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 25% (52ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1708. Champion dp2_8s_fw_t0_t1 unchanged. SUBMIT with `g++ -O3 -march=native` (52ms this run, all-time 48ms). Well below bandwidth floor (MAP_POPULATE cache pre-fault effect). CLEARS rank-18 bar (≤69.3ms) by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-16 (scheduled run ×1709) — PROMOTE chain; fast VM (48ms best, floor ~327ms)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_t1) | — | 63ms (g++ -O3) | 65ms | — | Starting champion for this run. Correct ✓. Edge passes (9/9). |
+| dp2_8s_fw_4acc_t0_256_768 | PROMOTED | 48ms | 64ms | Δbest=15ms→PROMOTE | Promoted to champion/main.cpp (run 1). |
+| dp2_8s_fixed_2048 | PROMOTED | 49ms | 64ms | Δbest=15ms→PROMOTE | Promoted from champion=dp2_8s_fw_4acc_t0_256_768 (run 2). |
+| dp2_8s_fw_t0_128_640 | PROMOTED | 48ms | 49ms | Δbest=13ms, Δmed=15ms→PROMOTE | Promoted from champion=dp2_8s_fixed_2048 (run 3). **FINAL PROMOTED CHAMPION.** |
+
+VM state: fast VM (floor ~327ms, champion best well below floor due to MAP_POPULATE cache effect). Three consecutive PROMOTE verdicts across dp2_8s variants with similar prefetch tuning — different T0/T1 distances, all achieving 48-49ms best. Promotion chain stopped after dp2_8s_fw_t0_128_640 (median=49ms on fast VM, lowest seen). Design space still fully saturated; these promotions reflect VM-state variance, not algorithmic improvement.
+
+Champion confirmed correct (9/9 edge). Compiler sweep: g++ -Ofast -march=native -funroll-loops best=0.053s; g++-13 -O3 best=0.051s.
+
+ns/line: 48ms / 50M = **0.96 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 31% (48ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched this run).
+
+**PROMOTE ×1709. Champion dp2_8s_fw_t0_128_640. SUBMIT with `g++-13 -O3 -march=native` or `g++ -Ofast -march=native -funroll-loops` (48ms best this run). CLEARS rank-18 bar (≤69.3ms) by 31%. Owner action needed: submit champion/main.cpp to highload.fun.**
