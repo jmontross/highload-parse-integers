@@ -28530,3 +28530,15 @@ Background run.sh (all 249 variants, RUNS=3 interleaved) issued `PROMOTE variant
 - split4:   min=0.053s, med=0.055s, max=0.081s
 
 Both tied at min=0.053s; Δmedian=0.001s — well within noise. **HOLD. Champion dp2_8s_fw_t0_128_640 unchanged.** This is the same false-PROMOTE pattern documented in run ×393 supplement.
+
+## Run log 2026-12-16 (scheduled run ×1715) — STOP-FLOOR; moderate-fast VM (60ms g++-13 best, 0.84× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1715 | 60ms (g++-13 -O3 -funroll-loops) | 62ms | — | 3-sample: 60/62/70ms. Correct ✓ (53687387166542798). Floor=71ms (2-sample: 71/73ms). Ratio=0.84× — champion BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect). Edge passes (9/9, unchanged). |
+
+VM state: moderate-fast (floor 2-sample: 71/73ms → best=71ms). g++-13 -O3 -march=native -funroll-loops 3-sample: 70/62/60ms → best=60ms, med=62ms. g++ -O3 -funroll-loops best=65ms. Ratio=0.84× floor → STOP-FLOOR ×1715. No new variants — design space fully saturated (249+ cpp + 1 rs variants, 1715 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 60ms / 50M = **1.20 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 13% (60ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1715. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++-13 -O3 -march=native -funroll-loops` (60ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.84×). CLEARS rank-18 bar (≤69.3ms) by 13%. Owner action needed: submit champion/main.cpp to highload.fun.**
