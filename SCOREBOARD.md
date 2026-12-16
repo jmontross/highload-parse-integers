@@ -28542,3 +28542,15 @@ VM state: moderate-fast (floor 2-sample: 71/73ms → best=71ms). g++-13 -O3 -mar
 ns/line: 60ms / 50M = **1.20 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 13% (60ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1715. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++-13 -O3 -march=native -funroll-loops` (60ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.84×). CLEARS rank-18 bar (≤69.3ms) by 13%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-16 (scheduled run ×1716) — STOP-FLOOR; moderate-fast VM (65ms g++ best, 0.96× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1716 | 65ms (g++ -O3 -funroll-loops) | 67ms | — | 5-sample: 67/65/67/75/67ms. Correct ✓ (53687387166542798). Floor=68ms (3-sample: 69/68/69ms). Ratio=0.96× — champion AT bandwidth floor (MAP_POPULATE cache pre-fault effect). Edge passes (9/9, unchanged). |
+
+VM state: moderate-fast (floor 3-sample: 69/68/69ms → best=68ms). g++ -O3 -march=native -funroll-loops 5-sample: 67/65/67/75/67ms → best=65ms, med=67ms. Ratio=0.96× floor → STOP-FLOOR ×1716. No new variants — design space fully saturated (251 cpp + 1 rs variants, 1716 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 65ms / 50M = **1.30 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 6% (65ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1716. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native -funroll-loops` (65ms this run, all-time 48ms). AT bandwidth floor (MAP_POPULATE cache pre-fault, ratio=0.96×). CLEARS rank-18 bar (≤69.3ms) by 6% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
