@@ -28518,3 +28518,15 @@ VM state: fast (floor 5-sample: min=0.059s med=0.063s). g++ -O3 -march=native 7-
 ns/line: 53ms / 50M = **1.06 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **23.5%** (53ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1714. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (53ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.90×). CLEARS rank-18 bar (≤69.3ms) by 23.5%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run ×1714 supplement — full 249-variant PROMOTE caught+suppressed (false positive per 2-way confirmation)
+
+Background run.sh (all 249 variants, RUNS=3 interleaved) issued `PROMOTE variants/dp2_8s_fw_split4`. Investigated per protocol — **rejected as false positive**.
+
+**Why false**: Full 249-variant interleaved sweep inflated champion's apparent median to 0.071s (vs true 2-way median ~0.056s) due to cache pressure from 249 competing binaries. `dp2_8s_fw_split4` happened to run in a favorable cache phase.
+
+**2-way confirmation** (10-round interleaved, champion vs split4):
+- champion: min=0.053s, med=0.056s, max=0.095s
+- split4:   min=0.053s, med=0.055s, max=0.081s
+
+Both tied at min=0.053s; Δmedian=0.001s — well within noise. **HOLD. Champion dp2_8s_fw_t0_128_640 unchanged.** This is the same false-PROMOTE pattern documented in run ×393 supplement.
