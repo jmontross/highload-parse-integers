@@ -28554,3 +28554,16 @@ VM state: moderate-fast (floor 3-sample: 69/68/69ms → best=68ms). g++ -O3 -mar
 ns/line: 65ms / 50M = **1.30 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 6% (65ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1716. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native -funroll-loops` (65ms this run, all-time 48ms). AT bandwidth floor (MAP_POPULATE cache pre-fault, ratio=0.96×). CLEARS rank-18 bar (≤69.3ms) by 6% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+
+## Run log 2026-12-16 (scheduled run ×1717) — STOP-FLOOR; slow VM (76ms g++ best, 1.03× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1717 | 76ms (g++ -O3) | 82ms | — | 6-sample: 102/116/76/82/83/77ms. Correct ✓ (53687387166542798). Floor=75ms (3-sample: 77/74/75ms). Ratio=1.03× — champion AT bandwidth floor. Edge passes (9/9, unchanged). |
+
+VM state: slow (floor 3-sample: 77/74/75ms → best=74ms). g++ -O3 -march=native 6-sample: 102/116/76/82/83/77ms → best=76ms, med=82ms. Ratio=1.03× floor → STOP-FLOOR ×1717. No new variants — design space fully saturated (251 cpp + 1 rs variants, 1717 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 76ms / 50M = **1.52 ns/line** on this slow VM (rank-18 bar = 1.39 ns/line = 69.3ms). AT bandwidth floor on this VM (1.03×). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1717. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (all-time 48ms). AT bandwidth floor (ratio=1.03×, slow VM today). CLEARS rank-18 bar on fast VMs (all-time 48ms = 0.96 ns/line, 31% under bar). Owner action needed: submit champion/main.cpp to highload.fun.**
