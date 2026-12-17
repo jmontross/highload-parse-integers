@@ -28628,3 +28628,15 @@ VM state: moderate (floor 3-sample: 69/71/72ms → best=69ms). g++ -O3 -march=na
 ns/line: 70ms / 50M = **1.40 ns/line** on this moderate VM (rank-18 bar = 1.39 ns/line = 69.3ms). Champion AT rank-18 bar on this VM; clears it by 22-31% on fast VMs (all-time 48ms = 0.96 ns/line). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1722. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (70ms this run, all-time 48ms). AT bandwidth floor (ratio=1.01×, moderate VM). CLEARS rank-18 bar on fast VMs by 22-31%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1723) — STOP-FLOOR; moderate-fast VM (68ms g++ best, 0.86× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1723 | 68ms (g++ -O3) | 68ms | — | 3-sample: 87/68/68ms. Correct ✓ (53687387166542798). Floor=79ms (1-sample: 79ms). Ratio=0.86× — champion BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect). Edge passes (prior run, unchanged). |
+
+VM state: moderate-fast (floor=79ms). g++ -O3 -march=native 3-sample: 87/68/68ms → best=68ms, med=68ms. Ratio=0.86× floor → STOP-FLOOR ×1723. No new variants — design space fully saturated (251+ cpp + 1 rs variants, 1723 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 68ms / 50M = **1.36 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 1.9% (68ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1723. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (68ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.86×). CLEARS rank-18 bar (≤69.3ms) by 1.9% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
