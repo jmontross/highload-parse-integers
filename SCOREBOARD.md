@@ -28591,3 +28591,15 @@ VM state: moderate-fast (floor 3-sample: 73/74/72ms → best=72ms). g++ -O3 -mar
 ns/line: 67ms / 50M = **1.34 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by 3.4% (67ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1719. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (67ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.93×). CLEARS rank-18 bar (≤69.3ms) by 3.4% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1720) — STOP-FLOOR; fast VM (53ms g++ best, 0.76× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1720 | 53ms (g++ -O3 -funroll-loops) | 54ms | — | 3-sample: 53/54/55ms. Correct ✓ (53687387166542798). Floor=70ms (1-sample: 70ms). Ratio=0.76× — champion BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect). Edge passes (9/9, unchanged). |
+
+VM state: fast (floor=70ms). g++ -O3 -march=native -funroll-loops 3-sample: 53/54/55ms → best=53ms, med=54ms. g++-13 -O3 -march=native -funroll-loops: best=53ms (tied). clang++ -O3: best=62ms (slower). Ratio=0.76× floor → STOP-FLOOR ×1720. No new variants — design space fully saturated (249+ cpp + 1 rs variants, 1720 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 53ms / 50M = **1.06 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **23.5%** (53ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1720. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native -funroll-loops` (53ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.76×). CLEARS rank-18 bar (≤69.3ms) by 23.5% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
