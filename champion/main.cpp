@@ -1,6 +1,10 @@
-// dp2_8s_fw_2w_4096 — dual T1@4096 AND T1@4096+32 per stream (from 2w champion).
-// Tests if a longer prefetch distance (4096B vs 3072B) gives better DRAM latency
-// hiding while still covering both sub-loads of nl_mask64 across cache-line bounds.
+// dp2_8s_fw_3072_32.cpp — double-loop structure (from dp2_8s_fixed_3072) +
+// dual T1 prefetch per stream at p+3072 AND p+3072+32 (from dp2_8s_pf3072_32).
+// Untested combination: fixed_3072 used single prefetch; pf3072_32 used single-loop.
+// nl_mask64 does two 32B AVX2 loads at p and p+32; when (p+3072)%64 >= 32,
+// those two loads hit different cache lines at the prefetch target; second
+// prefetch at +3072+32 covers the second sub-load. Double-loop eliminates
+// iter_count branch from inner loop; compiler can unroll with -funroll-loops.
 
 #include <cstdio>
 #include <cstdint>
@@ -336,13 +340,13 @@ static uint64_t solve(const unsigned char* data, size_t size) {
 
         for (size_t g = groups; __builtin_expect(g > 0, 1); --g) {
             for (int k = 100; --k >= 0;) {
-                ITER_BODY(4096)
+                ITER_BODY(3072)
             }
             widen_u16(acc_u16, wide_acc);
         }
         // Remainder (< 100 iterations, safe without widening mid-loop)
         for (size_t k = remain; k-- > 0;) {
-            ITER_BODY(4096)
+            ITER_BODY(3072)
         }
         widen_u16(acc_u16, wide_acc);
 
