@@ -28616,3 +28616,15 @@ VM state: moderate (floor 3-sample: 72/68/67ms → best=67ms). g++ -O3 -march=na
 ns/line: 70ms / 50M = **1.40 ns/line** on this moderate VM (rank-18 bar = 1.39 ns/line = 69.3ms). Champion AT rank-18 bar on this VM; clears it by 22-31% on fast VMs (all-time 48ms = 0.96 ns/line). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1721. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (70ms this run, all-time 48ms). AT bandwidth floor (ratio=1.04×, moderate VM). CLEARS rank-18 bar on fast VMs by 22-31%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1722) — STOP-FLOOR; moderate VM (70ms g++ best, 1.01× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | STOP-FLOOR ×1722 | 70ms (g++ -O3) | 72ms | — | 5-sample: 76/70/73/70/73ms. Correct ✓ (53687387166542798). Floor=69ms (3-sample: 69/71/72ms). Ratio=1.01× — champion AT bandwidth floor. Edge passes (9/9, unchanged). |
+
+VM state: moderate (floor 3-sample: 69/71/72ms → best=69ms). g++ -O3 -march=native 5-sample: 76/70/73/70/73ms → best=70ms, med=72ms. g++ -O3 -funroll-loops best=71ms (essentially tied). Ratio=1.01× floor → STOP-FLOOR ×1722. No new variants — design space fully saturated (251 cpp + 1 rs variants, 1722 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_640 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@640B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 70ms / 50M = **1.40 ns/line** on this moderate VM (rank-18 bar = 1.39 ns/line = 69.3ms). Champion AT rank-18 bar on this VM; clears it by 22-31% on fast VMs (all-time 48ms = 0.96 ns/line). All-time VM best: 48ms (run ×1655, matched ×1709).
+
+**STOP-FLOOR ×1722. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (70ms this run, all-time 48ms). AT bandwidth floor (ratio=1.01×, moderate VM). CLEARS rank-18 bar on fast VMs by 22-31%. Owner action needed: submit champion/main.cpp to highload.fun.**
