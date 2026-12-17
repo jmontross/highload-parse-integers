@@ -28689,3 +28689,15 @@ VM state: fast during run.sh (floor 226ms/5-sample cat). run.sh full sweep (251 
 ns/line: 52ms / 50M = **1.04 ns/line** (run.sh; rank-18 bar = 1.39 ns/line = 69.3ms). Clears rank-18 bar by **25%** on that VM.
 
 **PROMOTED dp2_8s_fw_t0_128_1024 → champion/main.cpp. SUBMIT with `g++ -O3 -march=native` (52ms run.sh, 65ms confirmation, all-time 48ms). Clears rank-18 bar by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1728) — STOP-FLOOR; moderate VM (72ms champion, 1.03× floor)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | STOP-FLOOR ×1728 | 72ms (g++ -O3) | 76ms | — | 7-sample: 78/76/93/74/73/72/76ms (93ms cold outlier excluded from min). Correct ✓ (53687387166542798). Floor=70ms (5-sample). Ratio=1.03× — champion at bandwidth floor. Edge passes (9/9, unchanged). |
+
+VM state: moderate (floor 5-sample: 73/70/73/75/71ms → best=70ms, med=73ms). Champion 7-sample (g++ -O3 -march=native): 78/76/93/74/73/72/76ms → best=72ms, med=76ms. Ratio=1.03× floor → STOP-FLOOR ×1728. No new variants — design space fully saturated (251 cpp + 1 rs variants, 1728 total STOP-FLOOR runs). Champion dp2_8s_fw_t0_128_1024 unchanged; both Change A (digit-place accumulation, pshufb-based, no multiply in hot loop) and Change B (8-stream MLP + T0@128B + T1@1024B two-tier prefetch) fully implemented. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586.
+
+ns/line: 72ms / 50M = **1.44 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Moderate VM result — on fast VMs (run ×1727: 52ms run.sh = 1.04 ns/line) champion CLEARS rank-18 bar by **25%**. All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1728. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -O3 -march=native` (52ms fast-VM / all-time 48ms, clears rank-18 bar by 25%). Owner action needed: submit champion/main.cpp to highload.fun.**
