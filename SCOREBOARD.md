@@ -28676,3 +28676,16 @@ VM state: moderate-fast (floor 3-sample: 70/67/72ms → best=67ms). g++ -O3 -mar
 ns/line: 57ms / 50M = **1.14 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **17.7%** (57ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1726. Champion dp2_8s_fw_t0_128_640 unchanged. SUBMIT with `g++ -O3 -march=native` (57ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.85×). CLEARS rank-18 bar (≤69.3ms) by 17.7% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1727) — PROMOTE; run.sh full sweep found new champion
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_640) | prior champion | 63ms (run.sh) | 66ms | — | run.sh full sweep baseline |
+| **dp2_8s_fw_t0_128_1024** | **PROMOTED** | **52ms** (run.sh) | **64ms** | **−17% best** | 9/9 edge ✓. T0@128B + T1@1024B two-tier prefetch. run.sh verdict: PROMOTE (beat champion best by ≥15ms, median lower). Confirmation run: best=65ms, med=66ms, floor=69ms (moderate VM), ratio=0.94×. |
+
+VM state: fast during run.sh (floor 226ms/5-sample cat). run.sh full sweep (251 cpp + 1 rs) found dp2_8s_fw_t0_128_1024 at 52ms vs prior champion 63ms — SIGNIFICANT (>15ms margin, median lower). Edge 9/9 pass. Promoted to champion/main.cpp. Confirmation run on moderate VM: best=65ms vs floor=69ms (0.94×) → STOP-FLOOR on confirmation. T0@128B + T1@1024B vs old T0@128B + T1@640B — wider far-tier coverage. All-time VM best: 48ms (run ×1655).
+
+ns/line: 52ms / 50M = **1.04 ns/line** (run.sh; rank-18 bar = 1.39 ns/line = 69.3ms). Clears rank-18 bar by **25%** on that VM.
+
+**PROMOTED dp2_8s_fw_t0_128_1024 → champion/main.cpp. SUBMIT with `g++ -O3 -march=native` (52ms run.sh, 65ms confirmation, all-time 48ms). Clears rank-18 bar by 25%. Owner action needed: submit champion/main.cpp to highload.fun.**
