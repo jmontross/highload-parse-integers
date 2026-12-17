@@ -28725,3 +28725,16 @@ VM state: moderate (floor 3-sample: 75/70/69ms → best=69ms, med=70ms). g++ -O3
 ns/line: 63ms / 50M = **1.26 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **9%** (63ms vs 69.3ms). All-time VM best: 48ms (run ×1655, matched ×1709).
 
 **STOP-FLOOR ×1730. Champion dp2_8s_fw_t0_128_1024 unchanged. SUBMIT with `g++ -O3 -march=native` (63ms this run, all-time 48ms). BELOW bandwidth floor (MAP_POPULATE cache pre-fault effect, ratio=0.91×). CLEARS rank-18 bar (≤69.3ms) by 9% on this VM; by 22-31% on fast VMs. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1731) — PROMOTE; dp2_8s_fw_4acc_t0_128_3072 → new champion
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_t0_128_1024) | prior champion | 69ms | 80ms | — | baseline for this run |
+| **dp2_8s_fw_4acc_t0_128_3072** | **PROMOTED** | **67ms** | **72ms** | **−3% best, −10% median** | 9/9 edge ✓. 4-acc digit-place + T0@128B + T1@3072B. PROMOTED to champion/main.cpp. |
+
+VM state: (run.sh full sweep). Verdict: PROMOTE dp2_8s_fw_4acc_t0_128_3072 — beat prior champion best by 2ms (67ms vs 69ms), median by 8ms (72ms vs 80ms). Edge 9/9 ✓. Compiler sweep: g++ -O3 -march=native best=68ms (winner). Promoted to champion/main.cpp. Confirmation run in progress. BREAKTHROUGH DIRECTIVE Changes A+B already in champion since run ×1586; this variant improves prefetch far-tier distance (3072B vs 1024B) and uses 4 accumulators.
+
+ns/line: 67ms / 50M = **1.34 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **3.3%** (67ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**PROMOTED dp2_8s_fw_4acc_t0_128_3072 → champion/main.cpp. SUBMIT with `g++ -O3 -march=native` (67ms this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 3.3% on this VM. Confirmation run pending. Owner action needed: submit champion/main.cpp to highload.fun.**
