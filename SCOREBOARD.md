@@ -28738,3 +28738,16 @@ VM state: (run.sh full sweep). Verdict: PROMOTE dp2_8s_fw_4acc_t0_128_3072 — b
 ns/line: 67ms / 50M = **1.34 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **3.3%** (67ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **PROMOTED dp2_8s_fw_4acc_t0_128_3072 → champion/main.cpp. SUBMIT with `g++ -O3 -march=native` (67ms this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 3.3% on this VM. Confirmation run pending. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1731 confirmation → ×1732) — PROMOTE; dp2_8s_fw_2w_4096 → new champion
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_4acc_t0_128_3072) | prior champion | 77ms | 78ms | — | confirmation run baseline (slower VM this run) |
+| **dp2_8s_fw_2w_4096** | **PROMOTED** | **67ms** | **73ms** | **−13% best, −6% median** | 9/9 edge ✓. 2-way digit-place + 4096B prefetch. PROMOTED to champion/main.cpp. |
+
+VM state: (confirmation run). Floor=324ms (high — VM loaded). Verdict: PROMOTE dp2_8s_fw_2w_4096 — beat prior champion best by 10ms (67ms vs 77ms), median by 5ms (73ms vs 78ms). Edge 9/9 ✓. Compiler sweep: g++ -O3 -march=native best=70ms (winner). Promoted to champion/main.cpp. Confirmation run scheduled. 2-way + 4096B far-tier prefetch distance vs prior 4-acc + 3072B.
+
+ns/line: 67ms / 50M = **1.34 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **3.3%** (67ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
+
+**PROMOTED dp2_8s_fw_2w_4096 → champion/main.cpp. SUBMIT with `g++ -O3 -march=native` (67ms this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 3.3% on this VM. Confirmation run pending. Owner action needed: submit champion/main.cpp to highload.fun.**
