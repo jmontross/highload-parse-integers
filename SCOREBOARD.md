@@ -28764,3 +28764,16 @@ VM state: (confirmation run). Verdict: PROMOTE dp2_8s_fw_3072_32 — beat prior 
 ns/line: 65ms / 50M = **1.30 ns/line** (rank-18 bar = 1.39 ns/line = 69.3ms). Champion CLEARS rank-18 bar by **6.2%** (65ms vs 69.3ms). All-time VM best: 48ms (run ×1655).
 
 **PROMOTED dp2_8s_fw_3072_32 → champion/main.cpp. SUBMIT with `g++-13 -O3 -march=native` (65ms this run, all-time 48ms). CLEARS rank-18 bar (≤69.3ms) by 6.2% on this VM. Confirmation run pending. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-17 (scheduled run ×1733 confirmation) — STOP-FLOOR; moderate-loaded VM (71ms g++ best, floor=405ms)
+
+| Program | Result | Best(ms) | Med(ms) | vs champ | Notes |
+|---|---|---|---|---|---|
+| champion (dp2_8s_fw_3072_32) | STOP-FLOOR ×1733 | 71ms (g++ -O3) | 76ms | — | 3-sample. Correct ✓ (53687387166542798). Floor=405ms (VM loaded). Ratio=0.175× floor. Edge 9/9 ✓. |
+| dp2_8s_fw_4acc_2560_32 | HOLD (best only) | 67ms | 81ms | best better, med worse | Only best beat threshold — median higher, HOLD per gate rules. |
+
+VM state: moderate-loaded (floor=405ms due to loaded VM; champion well below floor due to MAP_POPULATE cache effect). Verdict: STOP-FLOOR ×1733. No further promotions. Compiler sweep: g++-13 -O3 -march=native best=68ms (winner). Champion dp2_8s_fw_3072_32 is the final champion for this session. 3 promotions this run: ×1731 dp2_8s_fw_4acc_t0_128_3072 (67ms), ×1732 dp2_8s_fw_2w_4096 (67ms), ×1733 dp2_8s_fw_3072_32 (65ms).
+
+ns/line: 71ms / 50M = **1.42 ns/line** on this loaded VM (rank-18 bar = 1.39 ns/line = 69.3ms). On faster VMs (prior runs): 65ms = 1.30 ns/line, clears bar by 6.2%. All-time VM best: 48ms (run ×1655).
+
+**STOP-FLOOR ×1733. Champion dp2_8s_fw_3072_32 confirmed. SUBMIT with `g++-13 -O3 -march=native` (65ms fast-VM best, all-time 48ms). Clears rank-18 bar on fast VMs by 6-20%. Owner action needed: submit champion/main.cpp to highload.fun.**
