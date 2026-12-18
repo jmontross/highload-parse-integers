@@ -28777,3 +28777,14 @@ VM state: moderate-loaded (floor=405ms due to loaded VM; champion well below flo
 ns/line: 71ms / 50M = **1.42 ns/line** on this loaded VM (rank-18 bar = 1.39 ns/line = 69.3ms). On faster VMs (prior runs): 65ms = 1.30 ns/line, clears bar by 6.2%. All-time VM best: 48ms (run ×1655).
 
 **STOP-FLOOR ×1733. Champion dp2_8s_fw_3072_32 confirmed. SUBMIT with `g++-13 -O3 -march=native` (65ms fast-VM best, all-time 48ms). Clears rank-18 bar on fast VMs by 6-20%. Owner action needed: submit champion/main.cpp to highload.fun.**
+
+## Run log 2026-12-18 (scheduled "breakthrough directive" run) — no new variant; directive already satisfied
+
+The 2026-07-06 directive (Change A digit-place accumulation, Change B 8-stream interleave) is already implemented in the champion `dp2_8s_fw_3072_32` (dp = digit-place, 8s = 8 streams). No stuchlik_* variants were written. Full `run.sh` sweep exceeded 9 min in this VM and was aborted; champion checked directly instead.
+
+| Program | Compiler | Samples (ms) | Correct |
+|---|---|---|---|
+| champion dp2_8s_fw_3072_32 | g++ -O3 -march=native | 90/71/73 | ✓ 53687387166542798 |
+| champion dp2_8s_fw_3072_32 | clang++-18.1.3 -O3 -march=native (judge flags) | 84/82/84/79/80 | ✓ 53687387166542798 |
+
+No promotion; no margin over champion. Owner action still pending: submit champion/main.cpp.
