@@ -28796,3 +28796,7 @@ Directive A+B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-
 ## Run log 2026-12-18 (third directive firing) — no new variant; champion re-verified
 
 Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18.1.3 -O3 -march=native: 82/80/99/77/80 ms, sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
+
+## Run log 2026-12-18 (fourth directive firing) — no new variant; champion re-verified
+
+Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18 -O3 -march=native: 112/132/100/126/127 ms (slow/noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win. Nothing new to write: stuchlik_* variants would duplicate the existing champion architecture.
