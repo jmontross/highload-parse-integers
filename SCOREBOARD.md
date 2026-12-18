@@ -28792,3 +28792,7 @@ No promotion; no margin over champion. Owner action still pending: submit champi
 ## Run log 2026-12-18 (second directive firing) — no new variant; champion re-verified
 
 Directive A+B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18 -O3 -march=native: 74/80/71/71/70 ms, sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
+
+## Run log 2026-12-18 (third directive firing) — no new variant; champion re-verified
+
+Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18.1.3 -O3 -march=native: 82/80/99/77/80 ms, sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
