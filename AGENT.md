@@ -118,3 +118,7 @@ won't help. Real wins:
 Submitting to highload.fun requires the owner's logged-in browser — you can't. Your job is
 to hand the owner a **ready-to-submit champion** and a clear note of the best local time.
 Flag in your final message when a new champion is ready to submit.
+
+## Run log 2026-12-19 (eighteenth directive firing) — no new variant; champion re-verified
+
+Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18 -O3 -march=native, taskset core 0: 81/75/73/78/80 ms, sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
