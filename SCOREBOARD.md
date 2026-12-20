@@ -28860,3 +28860,7 @@ Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-1
 ## Run log 2026-12-19 (twentieth directive firing) — no new variant; champion re-verified
 
 Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++ -O3 -march=native, taskset core 0: 79/79/64/63/66 ms, sum 53687387166542798 ✓. No promotion, no >=10% win.
+
+## Run log 2026-12-20 (twenty-second directive firing) — no new variant; champion re-verified
+
+Change A + B already live in champion dp2_8s_fw_3072_32. Direct check, clang++-18 -O3 -march=native, taskset core 0: 73/72/72/71/71 ms, sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
