@@ -28877,3 +28877,7 @@ Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=n
 
 ## 2026-12-20 (twenty-sixth directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_3072_32 (variants stuchlik_digitplace/8stream/dp2 exist). run.sh gate: champion 53ms best, sum 53687387166542798 ✓, edge 9/9 ✓, verdict STOP-FLOOR (at memory floor). No promotion, no >=10% win.
+
+## 2026-12-20 (twenty-seventh directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 66/90/89/70/62 ms (noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win. Previous gate verdict: STOP-FLOOR.
+Full run.sh gate (same firing): verdict PROMOTE dp2_8s_fw_4acc_t0_64_1024 (best 52ms vs champion 53ms; median 52 vs 61ms only because champion's jitter band was ±31ms on a noisy VM). Best-vs-best Δ=1ms (~2%), all ~120 dp2 variants cluster at 52-58ms = memory floor. Judged noise, NOT promoted (<10% margin, no reproducible gain).
