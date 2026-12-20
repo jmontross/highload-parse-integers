@@ -28874,3 +28874,6 @@ Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=n
 
 ## 2026-12-20 (twenty-fifth directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 61/62/61/61/61 ms, sum 53687387166542798 ✓. No promotion, no >=10% win.
+
+## 2026-12-20 (twenty-sixth directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_3072_32 (variants stuchlik_digitplace/8stream/dp2 exist). run.sh gate: champion 53ms best, sum 53687387166542798 ✓, edge 9/9 ✓, verdict STOP-FLOOR (at memory floor). No promotion, no >=10% win.
