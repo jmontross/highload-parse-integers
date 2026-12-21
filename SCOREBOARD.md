@@ -28899,3 +28899,6 @@ sum 53687387166542798 OK. Champion best 0.070s (g++-13 -O3 -march=native), noisy
 
 ## 2026-12-21 (directive firing, 12:03 UTC) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 61/56/72/79/71 ms, sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-21 (14:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 58/59/60/58/57 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
