@@ -28891,3 +28891,4 @@ Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=n
 
 ## 2026-12-21 (thirtieth-first directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 88/79/83/85/84 ms (slow VM), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+- 2026-12-21 directive firing: champion re-verified best=0.071s med=0.082s (floor 0.41s noisy VM). Gate PROMOTE dp2_8s_fixed_widen (best 0.064s, med 0.074s, edge 9/9) judged VM noise (near-identical dp2 family; 9.9% < 10% margin) — NOT promoted. Change A (stuchlik_digitplace) and B (stuchlik_8stream) already implemented; dp2 supersedes. STOP-FLOOR. Submit champion/main.cpp with g++ -Ofast -march=native -funroll-loops.
