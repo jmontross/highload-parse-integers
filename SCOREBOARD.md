@@ -28885,3 +28885,6 @@ Full run.sh gate (same firing): verdict PROMOTE dp2_8s_fw_4acc_t0_64_1024 (best 
 
 ## 2026-12-20 (twenty-eighth directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 84/84/78/86/81 ms (noisy VM), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-21 (twenty-ninth directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=native, taskset core 0: 91/81/75/75/77 ms (slow VM), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
