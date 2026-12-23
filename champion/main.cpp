@@ -1,7 +1,7 @@
-// dp2_8s_fw_3072_32.cpp — double-loop structure (from dp2_8s_fixed_3072) +
-// dual T1 prefetch per stream at p+3072 AND p+3072+32 (from dp2_8s_pf3072_32).
+// dp2_8s_fw_2w_768.cpp — double-loop structure (from dp2_8s_fixed_3072) +
+// dual T1 prefetch per stream at p+768 AND p+768+32 (judge-tuned: 12 iters=96ns covers bare-metal ~80-100ns DRAM) (from dp2_8s_pf3072_32).
 // Untested combination: fixed_3072 used single prefetch; pf3072_32 used single-loop.
-// nl_mask64 does two 32B AVX2 loads at p and p+32; when (p+3072)%64 >= 32,
+// nl_mask64 does two 32B AVX2 loads at p and p+32; when (p+768)%64 >= 32,
 // those two loads hit different cache lines at the prefetch target; second
 // prefetch at +3072+32 covers the second sub-load. Double-loop eliminates
 // iter_count branch from inner loop; compiler can unroll with -funroll-loops.
@@ -340,13 +340,13 @@ static uint64_t solve(const unsigned char* data, size_t size) {
 
         for (size_t g = groups; __builtin_expect(g > 0, 1); --g) {
             for (int k = 100; --k >= 0;) {
-                ITER_BODY(3072)
+                ITER_BODY(768)
             }
             widen_u16(acc_u16, wide_acc);
         }
         // Remainder (< 100 iterations, safe without widening mid-loop)
         for (size_t k = remain; k-- > 0;) {
-            ITER_BODY(3072)
+            ITER_BODY(768)
         }
         widen_u16(acc_u16, wide_acc);
 
