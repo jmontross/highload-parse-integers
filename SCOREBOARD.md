@@ -28947,3 +28947,6 @@ Change A + B already live in champion dp2_8s_fw_2w_768. clang++-18 -O3 -march=na
 
 ## 2026-12-23 (10:03 UTC directive firing) — PROMOTE dp2_8s_fw_4acc_t0_64_1024 (marginal, ~2%)
 Change A + B already live. Gate: best 51ms / median 52ms vs champion 53ms median, edge 9/9, sum 53687387166542798 ✓. Copied to champion/main.cpp (previous: dp2_8s_fw_2w_768). Gain ~2% — well under 10%; at memory floor (champion within 2x of floor).
+
+## 2026-12-23 (12:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live (dp2_8s_fw_4acc_t0_64_1024). Direct check, core 0: 77/74/74/72/73 ms (slow VM), sum 53687387166542798 ✓. Full run.sh exceeded 500s timeout on this VM. No promotion.
