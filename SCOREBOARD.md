@@ -28941,3 +28941,6 @@ Change A + B already live in champion dp2_8s_fw_3072_32. clang++-18 -O3 -march=n
 
 ## 2026-12-23 (04:03 UTC directive firing) — PROMOTE dp2_8s_fw_2w_768 (marginal, ~3%)
 Change A + B already live (digit-place + 8-stream). Full run.sh gate: variants/dp2_8s_fw_2w_768 best 61ms / median 63ms vs champion median 66ms → PROMOTE, edge 9/9, sum 53687387166542798 ✓. Copied to champion/main.cpp (previous: dp2_8s_fw_3072_32). Spot check taskset core 0: 88/81/126/80 ms (noisy VM). Gain ~3% — well under 10%, so not a big win. Compiler sweep: g++-13 -Ofast -march=native -funroll-loops best 62ms (judge must use clang++18 per directive; clang here 71-72ms). At memory floor.
+
+## 2026-12-23 (06:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_2w_768. clang++-18 -O3 -march=native, taskset core 0: 60/59/59/59/58 ms, sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
