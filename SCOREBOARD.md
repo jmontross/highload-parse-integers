@@ -28944,3 +28944,6 @@ Change A + B already live (digit-place + 8-stream). Full run.sh gate: variants/d
 
 ## 2026-12-23 (06:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_2w_768. clang++-18 -O3 -march=native, taskset core 0: 60/59/59/59/58 ms, sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-23 (10:03 UTC directive firing) — PROMOTE dp2_8s_fw_4acc_t0_64_1024 (marginal, ~2%)
+Change A + B already live. Gate: best 51ms / median 52ms vs champion 53ms median, edge 9/9, sum 53687387166542798 ✓. Copied to champion/main.cpp (previous: dp2_8s_fw_2w_768). Gain ~2% — well under 10%; at memory floor (champion within 2x of floor).
