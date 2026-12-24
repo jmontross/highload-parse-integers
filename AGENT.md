@@ -144,3 +144,6 @@ Change A + B already live in champion. clang++-18 -O3 -march=native, taskset cor
 
 ## 2026-12-23 (16:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 62/61/74/60/74 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-24 (02:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 80/75/73/74/75 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
