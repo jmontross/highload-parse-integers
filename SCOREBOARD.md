@@ -28978,3 +28978,6 @@ Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 
 
 ## 2026-12-24 (20:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 77/87/78/76/75 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-24 (22:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion (stuchlik_digitplace.cpp variant is dead at 0.455s). run.sh RUNS=3 SWEEP=0: champion best 0.062s (floor 0.151s), sum 53687387166542798 ✓, edge 9/9 ✓. Gate STOP-FLOOR/HOLD (best variant 0.049s single-sample, median 0.063s vs 0.062s — noise). No promotion, no >=10% win.
