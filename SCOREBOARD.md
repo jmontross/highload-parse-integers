@@ -7,6 +7,7 @@ Champion metric: best-of-N wall-clock of `./prog < input.txt` on this Linux box.
 > reported time here. Local times are for relative ranking between runs.
 
 Bandwidth floor (`cat input.txt > /dev/null`, page-cached) ≈ **0.084s** on the ARM
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 2026-12-25 18:03 run: champion best 0.059 (med 0.061). Gate PROMOTE dp2_8s_fw_4acc_t0_256_512 best 0.055 (6.8%, medians 0.060 vs 0.061 = noise; <10%), NOT promoted. Change A+B already implemented; sum ✓ edge 9/9 ✓.
 2026-12-25 00:03 directive run (Change A/B already implemented: stuchlik_digitplace/8stream/dp2 exist; stuchlik_digitplace 0.58s = slow). run.sh gate said PROMOTE dp2_8s_fw_t0_384_1536 (best 0.061 vs champ 0.075, noisy VM, champ median 0.105), but 7x interleaved clang++-18 A/B: champion best 0.0788s vs candidate best 0.0771s (~2%, medians ~0.081 vs ~0.088) = noise, NOT promoted. Sum ✓ edge 9/9 ✓. Champion stays; no >=10% win.
 STOP-FLOOR ×1647 (2026-12-21, 3-sample direct timing): g++-13 -O3 -march=native → 0.060s best (0.079/0.061/0.060, 0.94× cat floor 0.064s). Sum: 53687387166542798 ✓. Change A + Change B already implemented in champion; at bandwidth ceiling, no variant can beat it by ≥10%. 1.20 ns/line, clears rank-18 bar (≤69ms). Submit `champion/main.cpp` with g++-13 -O3 -march=native.
@@ -19498,6 +19499,7 @@ STOP-FLOOR ×972. Fast VM today (floor min=66ms; champion g++ -O3 best=69ms = 1.
 
 Timings (5 runs): 75ms, 110ms, 87ms, 77ms, 69ms → **best=69ms** (exactly meets rank-18 bar 69.3ms)
 Bandwidth floor (cat): 113ms, 66ms, 66ms → **floor=66ms min**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Edge: 9/9. Correctness ✓ (53687387166542798). No new variants — design space fully saturated.
 
@@ -19592,6 +19594,7 @@ STOP-FLOOR ×976. Fast VM today (floor min=69ms; champion g++ -O3 best=58ms = 0.
 
 Timings (5 runs, g++ -O3 -march=native): 65ms, 65ms, 58ms, 63ms, 60ms → **best=58ms**
 Bandwidth floor (cat, 5 runs): 69ms, 69ms, 74ms, 73ms, 74ms → **floor=69ms min**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Edge: 9/9. Correctness ✓ (53687387166542798). No new variants — design space fully saturated.
 
@@ -19613,6 +19616,7 @@ STOP-FLOOR ×977. Moderate VM today (floor min=66ms; champion g++ -O3 best=79ms 
 
 Timings (3 runs, g++ -O3 -march=native): 99ms, 94ms, 88ms → **best=88ms**
 Bandwidth floor (cat, 3 runs): 70ms, 66ms, 66ms → **floor=66ms min**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 (Note: 79ms below from 2-sample compiler sweep run)
 
 Compiler sweep (2 samples each, moderate VM):
@@ -19641,6 +19645,7 @@ STOP-FLOOR ×978. Fast VM today (floor min=69ms; champion g++ -O3 best=73ms = 1.
 Timings (5 runs, g++ -O3 -march=native; run 1 cold=131ms excluded): 77ms, 74ms, 79ms, 73ms → **best=73ms, med=76ms**
 Timings (5 runs, g++-13 -O3 -march=native; cold=115ms, outlier=117ms): 81ms, 71ms, 84ms → **best=71ms (noisy)**
 Bandwidth floor (cat, 5 runs): 73ms, 70ms, 69ms, 70ms, 77ms → **floor min=69ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Edge: 9/9. Correctness ✓ (53687387166542798). No new variants — design space fully saturated.
 
@@ -19660,6 +19665,7 @@ STOP-FLOOR ×979. Moderate VM today (floor min=72ms; champion g++-13 -O3 9-sampl
 
 Timings (9 samples, g++-13 -O3 -march=native): 88ms, 81ms, 85ms, 82ms, 83ms, 80ms, 98ms, 80ms, 82ms → **best=80ms, med=82ms**
 Bandwidth floor (cat, 5 samples): 99ms(cold), 72ms, 77ms, 75ms, 73ms → **floor min=72ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Edge: 9/9. Correctness ✓ (53687387166542798). No new variants — design space fully saturated.
 
@@ -19694,6 +19700,7 @@ PROMOTE conditions met: new best (74ms) beats old best (77ms) by 3.9% > 1.5% gat
 Note: dp2_8s_fw_t0_128_512 uses T0@128B + T1@512B (shorter prefetch distances than old champion T0@256B+T1@3072B). Original file comment said "VM DRAM too slow for T1@512" but today's VM shows it performs better — consistent with the new champion having lower DRAM latency today or the shorter prefetch generating less memory-bus contention under load. Post-promote sweep was very stable (g++-13 3×76ms).
 
 Bandwidth floor (cat, 3 samples): 72ms, 75ms, 70ms → **floor min=70ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 STOP-FLOOR: 76ms < 2×70ms=140ms ✓ (1.09× floor).
 
 Post-promote compiler sweep (3 samples each):
@@ -19742,6 +19749,7 @@ STOP-FLOOR ×982. Fast VM today (floor min=72ms; champion g++-13 -Ofast best=62m
 
 Targeted benchmark (champion, 5 warm samples): 322ms(cold), 63ms, 68ms, 82ms, 69ms → **best=63ms, med=69ms**
 Bandwidth floor (cat, 5 samples): 72ms, 78ms, 75ms, 74ms, 73ms → **floor min=72ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each):
 - g++ -O3 -march=native → 0.065s best
@@ -19795,6 +19803,7 @@ STOP-FLOOR ×983. Fast VM today (floor min=65ms; champion g++-13 -O3 best=64ms =
 
 Targeted benchmark (champion, 5 warm samples): 64ms, 66ms, 95ms(cold skip), 76ms, 65ms → **best=64ms**
 Bandwidth floor (cat, 3 samples): 98ms(cold), 65ms, 66ms → **floor min=65ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (5 samples each):
 - g++-13 -O3 -march=native: 64ms, 66ms, 95ms(cold), 76ms, 65ms → **best=64ms**
@@ -19822,6 +19831,7 @@ STOP-FLOOR ×984. Fast VM today (floor min=63ms; champion g++-13 best=63ms = 1.0
 
 Targeted benchmark (champion g++-13 -O3, 5 warm samples): 75ms(cold?), 63ms, 63ms, 64ms, 96ms(jitter) → **best=63ms, med≈64ms**
 Bandwidth floor (cat, 3 samples): 63ms, 64ms, 69ms → **floor min=63ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each):
 - g++-13 -O3 -march=native: 65ms best
@@ -19849,6 +19859,7 @@ STOP-FLOOR ×986. Fast VM today (floor min=72ms; champion g++-13 -O3 best=71ms =
 
 Targeted benchmark (champion g++-13 -O3, 7 warm samples): 86ms, 81ms, 78ms, 107ms, 89ms, 75ms, 83ms → **best=75ms, med≈83ms**
 Bandwidth floor (cat, 5 samples): 111ms(cold), 74ms, 72ms, 75ms, 77ms → **floor min=72ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each):
 - g++ -O3 -march=native: 75ms best
@@ -19875,6 +19886,7 @@ STOP-FLOOR ×987. Fast VM today (floor min=75ms warm; champion g++ -O3 best=58ms
 
 Targeted benchmark (champion g++-13 -O3, 5 warm samples): 60ms, 70ms, 78ms, 68ms, 67ms → **best=60ms, med≈68ms**
 Bandwidth floor (cat, 3 samples): 75ms, 75ms, 80ms → **floor min=75ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each):
 - g++ -O3 -march=native: **58ms** best ← TODAY's sweep winner (0.77× floor — hugepage bypass)
@@ -19923,6 +19935,7 @@ Targeted benchmark (3 warm samples):
 - g++ -O3: 81ms, 78ms, 83ms → best=78ms
 - g++-13 -O3: 89ms, 84ms, 64ms → **best=64ms** ← TODAY's winner (0.96× floor, hugepage)
 Bandwidth floor (cat, 3 warm): 76ms, 72ms, 67ms → **floor min=67ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (64ms today) or **clang++-18 -O3 -march=native** (68ms, more stable)
 
@@ -19959,6 +19972,7 @@ STOP-FLOOR ×991. Fast VM today (floor min=68ms warm; champion g++ -O3 best=70ms
 
 Targeted benchmark (g++ -O3, 5 warm samples): 70ms, 71ms, 70ms, 71ms, 71ms → **best=70ms, med=71ms**
 Bandwidth floor (cat, 5 warm): 72ms, 68ms, 69ms, 68ms, 70ms → **floor min=68ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each, fast VM):
 - g++ -O3 -march=native → **70ms** best ← TODAY's best (1.03× floor, very consistent)
@@ -19986,6 +20000,7 @@ STOP-FLOOR ×992. Fast VM today (floor min=77ms warm; champion g++-13 best=65ms 
 
 Targeted benchmark (g++-13 -O3, 5 warm samples): 75ms, 76ms, 89ms, 68ms, 70ms → **best=68ms, med=75ms**
 Bandwidth floor (cat, 5 warm): 79ms, 79ms, 81ms, 77ms, 83ms → **floor min=77ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Compiler sweep (3 samples each, fast VM):
 - g++-13 -O3 -march=native → **65ms** best ← TODAY's best (0.84× floor, mmap+hugepages)
@@ -20012,6 +20027,7 @@ Targeted benchmark (5 warm samples):
 - g++-13 -O3 -march=native → **74ms best, 83ms med** (1.09× floor)
 - g++ -O3 -march=native → 76ms best, 84ms med
 Bandwidth floor (cat, 5 warm): **68ms min, 69ms med**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Edge: 9/9. Correctness ✓ (53687387166542798). No new variants — design space fully saturated at 240+ cpp variants.
 
@@ -20032,6 +20048,7 @@ Targeted benchmark (5 warm samples each):
 - g++-13 -O3 -march=native: 100ms, 78ms, 87ms, 84ms, 94ms → **best=78ms, med≈88ms**
 - clang++-18 -O3 -march=native: 95ms, 104ms, 88ms, 100ms, 88ms → **best=88ms, med≈96ms**
 Bandwidth floor (cat, 3 warm samples): 71ms, 74ms warm → **floor min=71ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (77ms today; this VM is slower than historical — judge bare-metal expected ~45-65ms)
 
@@ -20056,6 +20073,7 @@ Targeted benchmark (5 warm samples each):
 - g++ -O3 -march=native → 86ms best (noisy: 86-123ms range)
 - clang++-18 -O3 -march=native → 94ms best, 99ms med (1.34× floor)
 Bandwidth floor (cat, 3 warm samples): 70ms, 72ms, 71ms → **floor min=70ms (warm)**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (85ms today, most consistent)
 
@@ -20080,6 +20098,7 @@ Targeted benchmark (5 warm samples each):
 - g++ -O3 -march=native: 0.078, 0.077, 0.062, 0.074, 0.067, 0.066, 0.075 → best=62ms, med~74ms
 - clang++-18 -O3 -march=native: 0.090, 0.075, 0.075, 0.101, 0.073 → best=73ms, med=75ms
 Bandwidth floor (cat, 5 warm samples): 0.076, 0.071, 0.075, 0.076, 0.074 → **floor min=71ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (56ms best today)
 
@@ -20133,6 +20152,7 @@ Targeted benchmark (5 interleaved samples each, moderate VM):
 - g++ -O3 -march=native: 77ms, 150ms, 80ms, 85ms, 74ms → best=74ms (one outlier), med≈80ms
 - clang++-18 -O3 -march=native: 85ms, 91ms, 85ms → best=85ms
 Bandwidth floor (cat, interleaved): 87ms, 73ms, 69ms, 73ms, 73ms → **floor min=69ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 Fixed detached HEAD: 51 commits (runs ×975–×996) were on detached HEAD, not pushed. Rebased onto main and pushed.
 
@@ -20159,6 +20179,7 @@ Targeted benchmark (5 warm samples each, moderate VM):
 - g++ -O3 -march=native: 117ms, 113ms, 97ms, 96ms, 102ms → best=96ms, med=102ms (1.17× floor)
 - clang++-18 -O3 -march=native: 100ms, 111ms, 117ms, 99ms, 134ms → best=99ms, med=111ms (1.21× floor)
 Bandwidth floor (cat, 5 warm samples): 89ms, 83ms, 82ms, 85ms, 82ms → **floor min=82ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (90ms today on moderate VM; fast-VM canonical best from prior run ×995/×996 was 51ms = 26% BELOW rank-18 bar)
 
@@ -20192,6 +20213,7 @@ Targeted benchmark (5 warm samples each, moderate VM):
 - g++ -O3 -march=native: 101ms, 131ms, 111ms, 118ms, 124ms → best=101ms, med=118ms (1.40× floor)
 - clang++-18 -O3 -march=native: 99ms, 114ms, 106ms, 108ms, 138ms → best=99ms, med=108ms (1.38× floor)
 Bandwidth floor (cat, 5 warm samples): 96ms, 75ms, 78ms, 74ms, 72ms → **floor min=72ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (88ms today on moderate VM; fast-VM canonical best from prior run ×995/×996 was 51ms = 26% BELOW rank-18 bar)
 
@@ -20216,6 +20238,7 @@ Targeted benchmark (5 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 110ms, 77ms, 90ms, 76ms, 89ms → best=76ms, med=89ms (1.07× floor)
 - clang++-18 -O3 -march=native: 91ms, 82ms, 82ms, 81ms, 83ms → best=81ms, med=82ms (1.14× floor)
 Bandwidth floor (cat, 5 warm samples): 80ms, 74ms, 71ms, 78ms, 87ms → **floor min=71ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (74ms today on moderate VM; fast-VM canonical best from prior run ×995/×996 was 51ms = 26% BELOW rank-18 bar)
 
@@ -20240,6 +20263,7 @@ Targeted benchmark (5 warm samples each, moderate VM):
 - g++ -O3 -march=native: 107ms, 121ms, 94ms, 90ms, 132ms → best=90ms, med=107ms (1.06× floor)
 - clang++-18 -O3 -march=native: 153ms, 106ms, 101ms, 139ms, 121ms → best=101ms, med=121ms (1.19× floor)
 Bandwidth floor (cat, 5 warm samples): 88ms, 99ms, 107ms, 85ms, 111ms → **floor min=85ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (88ms today on moderate VM; fast-VM canonical best from prior run ×995/×996 was 51ms = 26% BELOW rank-18 bar)
 
@@ -20264,6 +20288,7 @@ Targeted benchmark (3 warm samples each, fast VM):
 - g++ -O3 -march=native: 80ms, 79ms, 96ms → best=79ms, med=80ms (1.05× floor)
 - clang++-18 -O3 -march=native: 85ms, 84ms, 87ms → best=84ms, med=85ms (1.12× floor)
 Bandwidth floor (cat, 3 warm samples): 77ms, 75ms, 77ms → **floor min=75ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (77ms today on fast VM; 1.03× floor = AT bandwidth ceiling)
 
@@ -20288,6 +20313,7 @@ Targeted benchmark (3 warm samples each, fast VM):
 - g++ -O3 -march=native: 87ms, 81ms, 93ms → best=81ms, med=87ms (1.05× floor)
 - clang++-18 -O3 -march=native: 88ms, 116ms, 89ms → best=88ms, med=89ms (1.14× floor)
 Bandwidth floor (cat, 3 warm samples): 82ms, 79ms, 77ms → **floor min=77ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (75ms today on fast VM — champion FASTER than cat via mmap+hugepage)
 
@@ -20312,6 +20338,7 @@ Targeted benchmark (3 warm samples each, fast VM):
 - g++ -O3 -march=native: 69ms, 124ms, 73ms → best=69ms, med=73ms (0.99× floor)
 - clang++-18 -O3 -march=native: 76ms, 79ms, 81ms → best=76ms, med=79ms (1.09× floor)
 Bandwidth floor (cat, 3 warm samples): 78ms, 70ms, 70ms → **floor min=70ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (69ms today on fast VM — champion AT bandwidth ceiling, 0.99× floor)
 
@@ -20336,6 +20363,7 @@ Targeted benchmark (3 warm samples each, moderate-fast VM):
 - g++-13 -O3 -march=native: 102ms, 86ms, 82ms → best=82ms, med=86ms (1.06× floor)
 - clang++-18 -O3 -march=native: 89ms, 90ms, 91ms → best=89ms, med=90ms (1.16× floor)
 Bandwidth floor (cat, 3 warm samples): 78ms, 77ms, 77ms → **floor min=77ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (76ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20360,6 +20388,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 97ms, 85ms, 77ms → **best=77ms, med=85ms** (0.89× floor — FASTER than cat)
 - clang++-18 -O3 -march=native: 106ms, 111ms, 97ms → best=97ms, med=106ms (1.11× floor)
 Bandwidth floor (cat, 3 warm samples): 88ms, 87ms, 101ms → **floor min=87ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** or **g++-13 -O3 -march=native** (both 77ms today; both FASTER than cat via mmap+hugepage)
 
@@ -20384,6 +20413,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 97ms, 84ms, 81ms → best=81ms, med=84ms (1.16× floor)
 - clang++-18 -O3 -march=native: 93ms, 87ms, 98ms → best=87ms, med=93ms (1.24× floor)
 Bandwidth floor (cat, 3 warm samples): 87ms, 80ms, 70ms → **floor min=70ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (77ms today — best compiler on this VM)
 
@@ -20408,6 +20438,7 @@ Targeted benchmark (3 warm samples each, fast VM):
 - g++-13 -O3 -march=native: 90ms, 69ms, 68ms → best=68ms, med=69ms (0.92× floor — FASTER than cat)
 - clang++-18 -O3 -march=native: 81ms, 87ms, 78ms → best=78ms, med=81ms (1.05× floor)
 Bandwidth floor (cat, 3 warm samples): 76ms, 74ms, 76ms → **floor min=74ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (67ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20430,6 +20461,7 @@ STOP-FLOOR ×1009. Moderate VM today (floor min=68ms warm; g++ best=76ms = 1.12�
 Targeted benchmark (3 warm samples each, moderate VM):
 - g++ -O3 -march=native: 78ms, 79ms, 76ms → **best=76ms, med=78ms** (1.12× floor)
 Bandwidth floor (cat, 3 warm samples): 101ms, 68ms, 69ms → **floor min=68ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (76ms today — champion near bandwidth ceiling)
 
@@ -20454,6 +20486,7 @@ Targeted benchmark (3 warm samples each, slow VM):
 - g++-13 -O3 -march=native: 0.105s, 0.109s, 0.094s → **best=0.094s (BEST)**, med=0.105s (0.19× floor — FASTER than cat)
 - clang++-18 -O3 -march=native: 0.100s, 0.097s, 0.104s → best=0.097s, med=0.100s (0.19× floor)
 Bandwidth floor (cat, warm samples): 0.500s, 0.660s → **floor min=0.500s** (slow VM, kernel read path)
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (0.094s today — champion FASTER than cat via mmap+hugepage)
 
@@ -20478,6 +20511,7 @@ Targeted benchmark (3 warm samples each):
 - g++ -O3 -march=native: 86ms, 136ms, 151ms → **best=86ms** (high jitter)
 - g++-13 -O3 -march=native: 82ms, 106ms, 84ms → **best=82ms (BEST)**, med=91ms (1.22× floor)
 Bandwidth floor (cat, warm samples): 100ms, 67ms, 67ms → **floor min=67ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (82ms today)
 
@@ -20502,6 +20536,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 109ms, 74ms, 79ms → **best=74ms**, med=84ms (1.01× floor)
 - clang++-18 -O3 -march=native: 84ms, 93ms, 81ms → **best=81ms**, med=84ms (1.11× floor)
 Bandwidth floor (cat, 3 warm samples): 73ms, 76ms, 73ms → **floor min=73ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (70ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20526,6 +20561,7 @@ Targeted benchmark (3 warm samples each):
 - g++-13 -O3 -march=native: 96ms, 109ms, 87ms → best=87ms, med=97ms
 - clang++-18 -O3 -march=native: 121ms, 96ms, 130ms → best=96ms
 Bandwidth floor (cat, warm): 105ms → **floor=105ms** (moderate VM)
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (76ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20550,6 +20586,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 0.088s, 0.078s, 0.079s → **best=0.078s**
 - clang++-18 -O3 -march=native: 0.105s, 0.088s, 0.091s → best=0.088s
 Bandwidth floor (cat, 3 warm samples): 0.087s, 0.076s, 0.079s → **floor min=0.076s**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (74ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20574,6 +20611,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 109ms, 107ms, 92ms → best=92ms
 - clang++-18 -O3 -march=native: 101ms, 92ms, 89ms → best=89ms
 Bandwidth floor (cat, 3 warm samples): 91ms, 81ms, 77ms → **floor min=77ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (74ms today — champion FASTER than cat via mmap+hugepage)
 
@@ -20598,6 +20636,7 @@ Targeted benchmark (3 warm samples each, moderate VM):
 - g++-13 -O3 -march=native: 73ms, 79ms, 73ms → **best=73ms (BEST)**, med=76ms (1.09× floor)
 - clang++-18 -O3 -march=native: 115ms, 100ms, 115ms → best=100ms
 Bandwidth floor (cat, 3 warm samples): 68ms, 67ms, 69ms → **floor min=67ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (73ms today — champion 1.09× floor)
 
@@ -20626,6 +20665,7 @@ Compiler sweep (direct timing, 8-10 warm samples across all compilers):
 - clang++ -O3 -march=native → 0.070s best (5 runs: 0.070, 0.073, 0.082, 0.084, 0.085, 0.088)
 - g++ -O3 -march=native → 0.086s best (2 runs)
 Bandwidth floor (cat, 5 warm samples): 0.074, 0.074, 0.075, 0.075, 0.075 → **floor min=0.074s**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (0.054s best = 0.72× floor = 1.08 ns/line)
 
@@ -20651,6 +20691,7 @@ Compiler sweep (direct timing, 3 warm samples, moderate VM):
 - g++-13 -O3 -march=native → 105ms, 93ms, 70ms → **best=70ms**
 - clang++-18 -O3 -march=native → 88ms, 61ms, 94ms → **best=61ms (BEST)**
 Bandwidth floor (cat, 3 warm samples): 81ms, 82ms, 83ms → **floor min=81ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: clang++-18 -O3 -march=native** (61ms today = 0.75× floor = 1.22 ns/line)
 
@@ -20676,6 +20717,7 @@ Compiler sweep (direct timing, 3 warm samples, moderate VM):
 - g++-13 -O3 -march=native → 79ms, 82ms, 84ms → **best=79ms (BEST)**
 - clang++-18 -O3 -march=native → 90ms, 83ms, 99ms → **best=83ms**
 Bandwidth floor (cat, 3 warm samples): 73ms, 75ms, 70ms → **floor min=70ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (79ms today = 1.13× floor = 1.58 ns/line)
 
@@ -20701,6 +20743,7 @@ Compiler sweep (direct timing, 3 warm samples, moderate VM):
 - g++-13 -O3 -march=native → 88ms, 85ms, 84ms → **best=84ms**
 - clang++-18 -O3 -march=native → 92ms, 90ms, 113ms → **best=90ms**
 Bandwidth floor (cat, 3 warm samples): 85ms, 78ms, 87ms → **floor min=78ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++ -O3 -march=native** (83ms today = 1.06× floor = 1.66 ns/line)
 
@@ -20770,6 +20813,7 @@ Compiler sweep (direct timing, 3 warm samples, moderate VM):
 - g++-13 -O3 -march=native → 83ms, 77ms, 74ms → **best=74ms (BEST)**
 - clang++-18 -O3 -march=native → 99ms, 86ms, 83ms → **best=83ms**
 Bandwidth floor (cat, 3 warm samples): 77ms, 81ms, 73ms → **floor min=73ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → **submit under: g++-13 -O3 -march=native** (74ms today = 1.01× floor = 1.48 ns/line)
 
@@ -20796,6 +20840,7 @@ Direct timing (3 samples, moderate VM, g++ -O3 -march=native):
 - Champion: 145ms, 90ms, 118ms → **best=90ms**
 
 Bandwidth floor (cat, 3 warm samples): 90ms, 91ms, 92ms → **floor min=90ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → Champion at 1.0× floor. Definitively memory-bandwidth bound.
 
@@ -20840,6 +20885,7 @@ Direct timing (5 samples, fast VM, g++-13 -O3 -march=native):
 - Champion: 72ms, 58ms, 62ms, 65ms, 64ms → **best=58ms**, median≈64ms
 
 Bandwidth floor (cat, 5 warm samples): 77ms, 84ms, 84ms, 71ms, 84ms → **floor min=71ms**
+2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 
 → Champion at 0.82× floor (mmap faster than cat read). ns/line: 58ms / 50M = **1.16 ns/line** (rank-18 bar = 1.39 ns/line = 69ms).
 
