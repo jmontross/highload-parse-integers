@@ -29027,3 +29027,6 @@ Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 
 Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 102/90/85/83/75 ms (noisy VM), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
 - 2026-12-26 22:03 directive firing (stale: Change A digit-place + Change B 8-stream already in champion). clang++-18 -O3 -march=native champion best 0.070s (3 samples 0.073/0.070/0.070) vs cat floor 0.069s = 1.01x; sum 53687387166542798 ✓, edge 9/9 ✓. No new variant; no promotion.
 2026-12-27 00:03 directive run: run.sh timed out on slow VM (cat floor 0.22s in-script). Direct: champion clang++ -O3 -march=native best 0.0717s (5 runs), cat floor 0.068s (1.05x), sum 53687387166542798 OK. Change A+B already implemented; no variant can win >=10%; no promotion.
+
+## 2026-12-27 (02:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 62/62/61/61/61 ms vs cat floor 62ms (1.0x), sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
