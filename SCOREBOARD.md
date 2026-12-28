@@ -29100,3 +29100,6 @@ Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 
 
 ## 2026-12-28 (06:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 80/76/75/76/74 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor (prior runs ~1.0-1.05x cat floor); no promotion, no >=10% win.
+
+## 2026-12-28 (12:03 UTC directive firing) — no new variant; promotion not confirmed
+Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. First run gate said PROMOTE dp2_8s_fw_200it on one lucky best (median 60 vs 62 ms, ~3%); on confirm re-run medians were identical (63 vs 63 ms) → reverted, champion unchanged. Sum 53687387166542798 ✓, edge 9/9 ✓. Noisy VM (cat floor 0.18-0.41 s). At memory floor; no >=10% win.
