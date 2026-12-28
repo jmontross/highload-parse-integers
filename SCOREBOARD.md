@@ -29109,3 +29109,6 @@ Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 
 
 ## 2026-12-28 (16:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 119/81/93/86/95 ms (noisy VM) vs cat floor 71-83 ms, sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-28 (18:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 92/89/88/88/87 ms vs cat floor 66-69 ms (~1.3x, noisy VM), sum 53687387166542798 ✓. No new variant; no promotion, no >=10% win.
