@@ -29096,3 +29096,4 @@ Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 
 
 ## 2026-12-28 (02:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion dp2_8s_fw_4acc_t0_64_1024. clang++-18 -O3 -march=native, taskset core 0: 73/71/70/70/70 ms vs cat floor 68-69 ms (~1.02x), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+2026-12-28 04:03 directive run: Change A+B already implemented in champion (dp2_8s_fw_4acc_t0_64_1024). Direct clang++-18 -O3 -march=native taskset core0: best 0.057s (5 runs), cat floor 0.052s (1.10x), sum 53687387166542798 OK, edge 9/9. At memory floor; no promotion, no >=10% win.
