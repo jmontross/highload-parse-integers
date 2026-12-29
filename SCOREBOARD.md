@@ -29136,3 +29136,6 @@ Change A + B already live in champion. run.sh: champion best 76 ms (floor 158 ms
 
 ## 2026-12-29 (14:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 86/88/90/87/85 ms vs cat floor 57-59 ms (~1.5x, noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. No promotion, no >=10% win.
+
+## 2026-12-29 (16:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion. run.sh: champion best 64 ms (cat floor 204 ms, noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. Gate: STOP-FLOOR; best variant dp2_8s_fw_4acc_t0_64_768 63 ms (Δ1 ms, noise). No promotion, no >=10% win.
