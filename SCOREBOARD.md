@@ -29145,3 +29145,6 @@ Change A + B already live in champion. run.sh: champion best 65 ms / median 67 (
 
 ## 2026-12-29 (20:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 76/79/76/117/80 ms, sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-29 (22:03 UTC directive firing) — no new variant; promotion not taken
+Change A + B already live in champion. run.sh: champion best 72 ms / median 73 (cat floor 141 ms), sum 53687387166542798 ✓, edge 9/9 ✓. Gate said PROMOTE dp2_8s_fw_t0_128_2048 (best 70, median 72: Δ2 ms ~3%, noise class) — not a >=10% win, champion unchanged. Compiler sweep: g++ -O3 -march=native best (72 ms). STOP-FLOOR; no BIG WIN.
