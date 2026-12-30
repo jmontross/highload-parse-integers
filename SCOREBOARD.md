@@ -7,6 +7,7 @@ Champion metric: best-of-N wall-clock of `./prog < input.txt` on this Linux box.
 > reported time here. Local times are for relative ranking between runs.
 
 Bandwidth floor (`cat input.txt > /dev/null`, page-cached) ≈ **0.084s** on the ARM
+2026-12-30 00:03 directive firing (stale: Change A=dp2 digit-place and Change B=8-stream already in champion since July; no new variant). Direct clang++-18 -O3 -march=native, taskset core 0: 64/74/59/74/63 ms (best 0.059s) vs cat floor 68-73 ms (~0.87x); sum 53687387166542798 ✓. At memory-bandwidth floor, no variant can give >=10%; no promotion.
 2026-12-27 08:03 directive run: Change A+B already implemented (dp2_* / champion). Full run.sh timed out (slow VM, cat floor 0.083-0.197s). Direct clang++-18 champion: sum ✓ edge 9/9 ✓, best 0.124s (slow noisy VM, 0.169/0.124/0.134/0.143/0.135), no new variant, no promotion.
 2026-12-25 18:03 run: champion best 0.059 (med 0.061). Gate PROMOTE dp2_8s_fw_4acc_t0_256_512 best 0.055 (6.8%, medians 0.060 vs 0.061 = noise; <10%), NOT promoted. Change A+B already implemented; sum ✓ edge 9/9 ✓.
 2026-12-25 00:03 directive run (Change A/B already implemented: stuchlik_digitplace/8stream/dp2 exist; stuchlik_digitplace 0.58s = slow). run.sh gate said PROMOTE dp2_8s_fw_t0_384_1536 (best 0.061 vs champ 0.075, noisy VM, champ median 0.105), but 7x interleaved clang++-18 A/B: champion best 0.0788s vs candidate best 0.0771s (~2%, medians ~0.081 vs ~0.088) = noise, NOT promoted. Sum ✓ edge 9/9 ✓. Champion stays; no >=10% win.
