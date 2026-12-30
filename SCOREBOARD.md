@@ -29152,3 +29152,6 @@ Change A + B already live in champion. run.sh: champion best 72 ms / median 73 (
 
 ## 2026-12-30 (02:03 UTC directive firing) — no new variant; promotion not taken
 Change A + B already live in champion. run.sh: champion best 58 ms; gate said PROMOTE dp2_8s_fw_t0_384_3072 (best 50 vs 58, edge 9/9) but a 7-round interleaved A/B (taskset core 0, clang++-18) gave medians ~77 ms vs ~77 ms — noise. Sum 53687387166542798 ✓. Champion unchanged; no >=10% win.
+
+## 2026-12-30 (04:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion. run.sh: champion best 68 ms (cat floor 186 ms, noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. Gate: STOP-FLOOR/HOLD (best variant dp2_8s_fw_4096_64 67 ms, noise). No promotion, no >=10% win.
