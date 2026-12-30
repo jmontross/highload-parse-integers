@@ -29155,3 +29155,6 @@ Change A + B already live in champion. run.sh: champion best 58 ms; gate said PR
 
 ## 2026-12-30 (04:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. run.sh: champion best 68 ms (cat floor 186 ms, noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. Gate: STOP-FLOOR/HOLD (best variant dp2_8s_fw_4096_64 67 ms, noise). No promotion, no >=10% win.
+
+## 2026-12-30 (06:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 86/75/117/80/84 ms (noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
