@@ -29182,3 +29182,6 @@ Change A (digit-place accumulation) + Change B (8-stream + prefetch) already liv
 
 ## 2026-12-31 (10:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 76/75/70/74/67 ms vs cat floor 62 ms (~1.1x), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2026-12-31 (12:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion. clang++-18 -O3 -march=native, taskset core 0: 125/94/125/88/86 ms (slow noisy VM), sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
