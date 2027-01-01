@@ -29207,3 +29207,5 @@ Change A + B already live in champion. clang++ -O3 -march=native, taskset core 0
 
 ## 2027-01-01 (12:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion (stuchlik_digitplace / stuchlik_8stream / dp2_*). clang++-18 -O3 -march=native, taskset core 0: 119/88/102/102/94 ms (slow noisy VM) vs cat floor 78-81 ms; sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
+
+- 2027-01-01 14:03 directive firing — HOLD/false-PROMOTE: run.sh gate issued PROMOTE for dp2_8s_fw_t0_256_768 (best 0.070 vs 0.073s, noise). Direct 7-round interleaved (g++-13 -O3 -march=native): cand min/med 78/78ms vs champion 79/79ms — tie, no promotion. Change A (stuchlik_digitplace, dp2) and Change B (stuchlik_8stream, dp2_8stream) already exist in variants/; champion is at ~73ms local, 1.1× off rank-18 bar, at cat floor. Sum 53687387166542798 ✓, edge 9/9 ✓.
