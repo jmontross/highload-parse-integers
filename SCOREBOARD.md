@@ -29215,3 +29215,6 @@ Change A + B already live in champion. clang++ -O3 -march=native, taskset core 0
 
 ## 2027-01-01 (18:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion. clang++ -O3 -march=native, taskset core 0: 59/59/59/59/59 ms vs cat floor 59-62 ms (1.0x), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2027-01-01 (20:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion (stuchlik_digitplace / stuchlik_8stream / dp2_*). Full run.sh timed out (slow VM, cat floor 0.159s min). Direct clang++-18 -O3 -march=native, taskset core 0: 110/81/83/84/138 ms vs cat floor 73-78 ms (~1.1x), sum 53687387166542798 ✓. At memory floor; no promotion, no >=10% win.
