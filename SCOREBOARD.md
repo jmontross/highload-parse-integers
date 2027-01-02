@@ -29242,3 +29242,6 @@ Change A + B already live in champion. clang++ -O3 -march=native, taskset core 0
 
 ## 2027-01-02 (14:03 UTC directive firing) — gate PROMOTE: dp2_8s_fw_4acc_t0_64_2048 (prefetch T1 1024B→2048B)
 Change A + B already live in champion (stuchlik_digitplace / stuchlik_8stream / dp2 family). run.sh: champion best 54.0ms, variant best 52.0ms (median 56 vs 82 champion median, noisy VM); sum 53687387166542798 ✓, edge 9/9 ✓. Promoted per gate; margin ~4% on best, well under 10% → NOT a big win, likely within noise at the memory floor (cat floor ~71-133ms on this VM). Compiler sweep best: g++-13 -Ofast -march=native -funroll-loops 52ms; clang++ -O3 -march=native 59ms (judge uses clang++18 -O3 -march=native; still correct).
+
+## 2027-01-02 (16:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion (dp2_8s_fw_4acc_t0_64_2048). clang++-18 -O3 -march=native, taskset core 0: 63/61/65/61/61 ms vs cat floor 63 ms (~1.0x), sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
