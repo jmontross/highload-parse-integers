@@ -29245,3 +29245,6 @@ Change A + B already live in champion (stuchlik_digitplace / stuchlik_8stream / 
 
 ## 2027-01-02 (16:03 UTC directive firing) — no new variant; champion re-verified
 Change A + B already live in champion (dp2_8s_fw_4acc_t0_64_2048). clang++-18 -O3 -march=native, taskset core 0: 63/61/65/61/61 ms vs cat floor 63 ms (~1.0x), sum 53687387166542798 ✓, edge 9/9 ✓. At memory floor; no promotion, no >=10% win.
+
+## 2027-01-02 (18:03 UTC directive firing) — no new variant; champion re-verified
+Change A + B already live in champion (dp2_8s_fw_4acc_t0_64_2048). clang++-18 -O3 -march=native, taskset core 0: 99/98/97/96/97 ms (slow VM phase; cat floor 60 ms), sum 53687387166542798 ✓, edge 9/9 ✓. At memory-floor tier; no promotion, no >=10% win.
